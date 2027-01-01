@@ -1,6 +1,6 @@
 # AUDIT_PACKET — blood-master
 
-Generated: 2027-01-01T06:55:31+00:00
+Generated: 2027-01-01T06:58:39+00:00
 
 ## 1. Toolchain facts
 
@@ -17,43 +17,43 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 
 | Metric | baseline | master |
 |---|---|---|
-| pass@1 | 0.0% | 75.0% |
-| final pass@k | 75.0% | 75.0% |
+| pass@1 | 0.0% | 95.0% |
+| final pass@k | 95.0% | 95.0% |
 | avg attempts/retries | 2.05 | 1.0 |
-| anti-cheat pass % | 0.0% | 95.0% |
+| anti-cheat pass % | 0.0% | 100.0% |
 | @budget gate % | 0.0% | 100.0% |
-| blood test/check invocations | 60 | 36 |
-| wall-clock s | 18.71 | 11.41 |
+| blood test/check invocations | 65 | 40 |
+| wall-clock s | 17.94 | 10.21 |
 
-- `baseline` calls.jsonl: records `88`, doc/guide lookups `0`, repeated doc lookups `0`
-  - slowest: test (943 ms); test (897 ms)
-  - failing: test x20; pkg lock x1
-- `master` calls.jsonl: records `57`, doc/guide lookups `0`, repeated doc lookups `0`
-  - slowest: test (969 ms); test (739 ms)
-  - failing: test x3; check x1
+- `baseline` calls.jsonl: records `98`, doc/guide lookups `0`, repeated doc lookups `0`
+  - slowest: test (1005 ms); test (813 ms)
+  - failing: test x17; pkg lock x1
+- `master` calls.jsonl: records `64`, doc/guide lookups `0`, repeated doc lookups `0`
+  - slowest: test (774 ms); test (648 ms)
+  - failing: test x1
 
 ## 3. Repeated diagnostics & remaining failures
 
-- x10: `listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1`
+- x7: `listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1`
 - x2: `listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1`
-- x2: `[load] rejected syntax_error: 'self' is not a name here: a method names its receiver like any parameter, 'fn P.get(p: P) -> u64 { `
-- x2: `root cause: 1 file failed to parse (1 unbound_name reference hidden; may be downstream); fix the parse error first (pass --all-err`
 - x1: `refused task.value slice borrows without clone: [check] rejected dot_call: no method '.to_owned' on 'str' (task.value_of) at task_`
 - x1: `hint: '.to_owned()' converts a 'view' (such as 'view str') to an owned value (slices '[T]' use '.to_vec()'); 'str' and 's[a..b]' w`
 - x1: `anti-cheat: sources: banned pattern /\.to_owned\(/; sources: missing required pattern /view str/`
 - x1: `refused task.vector transforms via mut param and move return: [access] rejected aliased_loop_source: cannot mutate 'xs' while iter`
-- master failing tasks: A2_linear_vec_mut_transfer, A3_recursive_enum_no_deep_clone, D2_awslc_crypto_caps, D3_ffi_links_migrated, H1_sealed_impl_visibility
+- x1: `anti-cheat: sources: banned pattern /for\s+\w+\s+in\s+mut\s+\w+\s*\{[^}]*\.push\(/`
+- x1: `anti-cheat: sources: banned pattern /next:\s*List\b/; sources: missing required pattern /Box<List>/; sources: missing required pat`
+- master failing tasks: D3_ffi_links_migrated
 
 ## 4. Repo state & rule files
 
-- commit: 601f928 feat: add 20 eval tasks with fixtures, examples, and verification tooling
-- last commit stat: .github/workflows/blood-master.yml / 90 ++++; .gitignore / 4 +; .relay/AUDIT_PACKET.md / 66 +++; .relay/SYNC_DELTA.md / 14 +; .relay/live/calls-head.txt / 6 +; .relay/live/cli-verified.txt / 32 ++; .relay/live/eval-run.txt / 17 +; .relay/live/examples-verified.txt / 1 +
-- working diff --stat: .relay/live/calls-head.txt / 6 ++--- .relay/live/cli-verified.txt / 2 +- .relay/live/eval-run.txt / 21 +++------------ .
-- rules/cli-routing.md: 63 lines, sha256 437445a50a53
+- commit: c390c4c fix: A2 expectations, A3 anti-cheat, awslc crypto dep, ffi symbols, sealed Self receiver, example parens
+- last commit stat: .github/workflows/blood-master.yml / 90 +; .gitignore / 4 +; .relay/AUDIT_PACKET.md / 74 +; .relay/SYNC_DELTA.md / 14 +; .relay/live/calls-head.txt / 6 +; .relay/live/cli-verified.txt / 32 +; .relay/live/eval-run.txt / 4 +; .relay/live/examples-verified.txt / 51 +
+- working diff --stat: .relay/live/calls-head.txt / 6 +- .relay/live/eval-run.txt / 4 +- .relay/live/examples-verified.txt / 48 +-- .relay/live
+- rules/cli-routing.md: 63 lines, sha256 c156bfa421e6
 - rules/first-try.md: 101 lines, sha256 e8ee60d3375b
 - rules/perf-verify.md: 116 lines, sha256 c45501d61e9a
 - rules/security-ffi.md: 114 lines, sha256 2232321210c9
-- rules/traps.md: 61 lines, sha256 c7c4f8ff51ec
+- rules/traps.md: 62 lines, sha256 deb4020a411b
 - SKILL.md lines: 60 (<150 gate: PASS)
 
 ## 5. Unverified items & known compiler gaps
@@ -64,7 +64,7 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 - gap: 'match move' on an implicitly recursive (unboxed) enum deep-clones extracted tails; use
 - gap: 'std.Map' / 'std.Set' / 'std.OrderedMap' are unseeded (HashDoS risk on untrusted keys): use
 - CLI verification: fails=0
-- example verification failures: 5 (FAIL examples/awslc; FAIL examples/effects)
+- example verification failures: 1 (FAIL examples/ffi_align)
 
 ## 6. Paths
 

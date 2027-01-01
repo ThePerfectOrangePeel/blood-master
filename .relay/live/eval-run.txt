@@ -1,4 +1,4 @@
 master first-try failures present
 wrote evals/report.json and evals/report.md
-[baseline] pass@1=0/20 pass@k=15/20 avg_iters=2.05 anti_cheat=0.0 wall=18.71s
-[master] pass@1=15/20 pass@k=15/20 avg_iters=1.0 anti_cheat=0.95 wall=11.41s
+[baseline] pass@1=0/20 pass@k=19/20 avg_iters=2.05 anti_cheat=0.0 wall=17.94s
+[master] pass@1=19/20 pass@k=19/20 avg_iters=1.0 anti_cheat=1.0 wall=10.21s
