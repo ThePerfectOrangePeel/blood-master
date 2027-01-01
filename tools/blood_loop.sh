@@ -51,6 +51,9 @@ run_stage() {
   return 0
 }
 
+if [ ! -f package.lock ] && [ -f package.blood ] && grep -Eq '(deps|test_deps)[[:space:]]*:[[:space:]]*\[' package.blood 2>/dev/null; then
+  run_stage pkg_lock blood pkg lock
+fi
 run_stage test blood test
 run_stage check blood check
 run_stage lint_fix blood lint --fix --dry-run
@@ -84,7 +87,7 @@ if [ "$FAILS" -eq 0 ]; then
   extra=""
   [ "$BUDGET" -eq 1 ] && extra="$extra budget-ok"
   [ "$PKG_VERIFY" -eq 1 ] && extra="$extra pkg-verify-ok"
-  echo "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit$extra calls=$calls_delta"
+  echo "BLOOD_LOOP PASS stages=$([ -f "$TMP/pkg_lock.out" ] && echo pkg-lock,)test,check,lint-fix,lint-dead,audit$extra calls=$calls_delta"
   exit 0
 fi
 
@@ -94,6 +97,7 @@ report="$TMP/report.txt"
   echo "BLOOD_LOOP FAIL stage=$FAIL_STAGE failures=$FAILS calls=$calls_delta"
   first_out=""
   case "$FAIL_STAGE" in
+    pkg_lock) first_out="$TMP/pkg_lock.out" ;;
     test) first_out="$TMP/test.out" ;;
     check) first_out="$TMP/check.out" ;;
     lint_fix) first_out="$TMP/lint_fix.out" ;;
