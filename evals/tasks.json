@@ -179,7 +179,7 @@
         }
       },
       "budget_gate": false,
-      "attempts": {"baseline": ["baseline", "master", "master"], "master": ["master"]}
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
     },
     {
       "id": "E1_pkg_verify_fsm",

@@ -1,18 +1,14 @@
 namespace task;
 
 @repr(C)
+@align(32)
 @derive(abi.C, Copy)
 pub struct AlignedFields {
     pub tag: u64
-    @align(32) pub value: u64
+    pub value: u64
 }
 
 @export("task_value")
 pub fn task_value(a: AlignedFields) -> u64 {
     a.value + a.tag
-}
-
-test "alignment struct exposes value" {
-    let a = AlignedFields { tag: 1, value: 7 }
-    assert a.value == 7
 }

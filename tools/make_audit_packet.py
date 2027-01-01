@@ -93,7 +93,6 @@ def main():
     )
     add("- RAM cap applied: MAX_BUILD_JOBS=2, BLOOD_JOBS=2, sequential `blood load .`")
     add("")
-
     # 2. A/B table
     add("## 2. Baseline vs blood-master A/B")
     add("")
@@ -128,7 +127,7 @@ def main():
         add(
             f"- `{mode}` calls.jsonl: records `{calls.get('records', 0)}`, doc/guide lookups "
             f"`{calls.get('doc_lookup_calls', 0)}`, repeated doc lookups "
-            f"`{len(calls.get('repeated_doc_lookups', {}))}`"
+            f"`{len(calls.get('repeated_doc_lookups', {}))}` (context-bloat waste)"
         )
         slow = calls.get("slowest", [])[:2]
         if slow:
@@ -178,6 +177,8 @@ def main():
     _, head = sh("git log --oneline -4")
     for line in head.splitlines()[:4]:
         add(f"- commit: {clean(line, 120)}")
+    _, ratchet = sh("git log --oneline -4 -- rules/traps.md evals/tasks.json SKILL.md rules/")
+    add("- ratchet rounds (rules/traps.md, rules/, evals/tasks.json): " + clean(" | ".join(ratchet.splitlines()[:3]) or "initial", 180))
     _, stat = sh("git show --stat --format= HEAD")
     stat_lines = [l for l in stat.splitlines() if l.strip()][:8]
     add("- last commit stat: " + ("; ".join(clean(l, 60) for l in stat_lines) or "n/a"))
@@ -193,8 +194,11 @@ def main():
     # 5. Unverified / gaps
     add("## 5. Unverified items & known compiler gaps")
     add("")
-    unverified = re.findall(r"\[UNVERIFIED\][^\n]*", traps)
-    add(f"- rules/traps.md entries marked [UNVERIFIED]: {len(unverified)}")
+    unverified = re.findall(r"\| `[^`]+`[^|]*\[UNVERIFIED\]", traps)
+    table_rows = sum(1 for l in traps.splitlines() if l.startswith("| ") and not l.startswith("| Diagnostic") and not l.startswith("|---") and not l.startswith("| Trap"))
+    add(f"- rules/traps.md rows marked [UNVERIFIED]: {len(unverified)} of {table_rows} diagnostic rows")
+    for u in unverified[:4]:
+        add(f"  - {clean(u.strip('| '), 110)}")
     gaps = []
     in_gaps = False
     for line in traps.splitlines():

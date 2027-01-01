@@ -255,6 +255,25 @@ def verify_eval_fixtures():
     print(f"checked fixtures for {len(tasks)} tasks")
 
 
+def capture_h2_cascade():
+    """Record live diagnostics of the deliberately broken H2 base package (non-fatal probe)."""
+    src = FIXTURES / "H2_callee_facts_cascade_fix" / "base"
+    if not src.is_dir():
+        return
+    with tempfile.TemporaryDirectory(prefix="bm-h2-") as td:
+        dest = Path(td) / "pkg"
+        shutil.copytree(src, dest)
+        lines = []
+        for cmd in ("blood check --all-errors", "blood check", "blood test"):
+            rc, out = run(cmd, dest, timeout=180)
+            lines.append(f"$ {cmd} (exit {rc})")
+            lines.extend(out.strip().splitlines()[:40])
+            lines.append("")
+        LIVE.mkdir(parents=True, exist_ok=True)
+        (LIVE / "h2-cascade.txt").write_text("\n".join(lines) + "\n")
+        print("captured H2 cascade diagnostics -> .relay/live/h2-cascade.txt")
+
+
 def run_eval():
     rc, out = run("python3 evals/run_eval.py --mode both", timeout=4200)
     LIVE.mkdir(parents=True, exist_ok=True)
@@ -279,6 +298,7 @@ def main():
     write_upstream_pin(version)
     check_skill_budget()
     verify_eval_fixtures()
+    capture_h2_cascade()
     verify_examples()
     run_eval()
     make_packet()

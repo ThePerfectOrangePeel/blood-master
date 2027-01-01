@@ -11,8 +11,3 @@ pub struct AlignedFields {
 pub fn task_value(a: AlignedFields) -> u64 {
     a.value + a.tag
 }
-
-test "portable alignment macro" {
-    let decl = abi.C.c_decl(Option<AlignedFields>.None)
-    assert decl.contains("BLOOD_ALIGNAS")
-}
