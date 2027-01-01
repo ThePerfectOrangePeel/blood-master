@@ -135,6 +135,8 @@ jobs:
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/v2-hardening' && contains(github.event.head_commit.message, '[tag v2-rc2]')
         run: |
           set -e
+          git config user.name "blood-master-bot"
+          git config user.email "blood-master-bot@users.noreply.github.com"
           git fetch --tags --force || true
           if git rev-parse -q --verify refs/tags/blood-master-v2-rc2 >/dev/null; then
             echo "tag_exists blood-master-v2-rc2 $(git rev-list -n 1 blood-master-v2-rc2)"
@@ -143,8 +145,6 @@ jobs:
             git push origin refs/tags/blood-master-v2-rc2
             echo "tag_created blood-master-v2-rc2 $GITHUB_SHA"
           fi
-          git config user.name "blood-master-bot"
-          git config user.email "blood-master-bot@users.noreply.github.com"
           git add -A .relay/live .relay/traps-mining.json evals/report.json evals/report.md evals/live_eval_report.json evals/blind_gauntlet/scoreboard.json evals/COLD_PROMPTS rules/traps.md 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: record blood-master v2 rc2 verification evidence [skip ci]"
