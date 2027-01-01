@@ -1,46 +1,22 @@
 ### blind_gauntlet (rc=1)
-GAUNTLET_REF G03_framed_codec FAIL rc=1
-  REFDIAG BLOOD_LOOP FAIL stage=test failures=5 calls=4
-  REFDIAG errors=3 (first root fault only; ignore cascade echoes)
-  REFDIAG blood test exit 2 = zero tests matched (NOT green)
-  REFDIAG refused request: package.lock: external dependency 'verify' in package 'framecodec' (package.blood) needs blood pkg lock
-  REFDIAG listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
-  REFDIAG audit:
-  REFDIAG listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
-  REFDIAG audit:
 GAUNTLET_REF G04_scheduler_model FAIL rc=1
-  REFDIAG BLOOD_LOOP FAIL stage=test failures=5 calls=4
-  REFDIAG errors=3 (first root fault only; ignore cascade echoes)
+  REFDIAG BLOOD_LOOP FAIL stage=test failures=5 calls=5
+  REFDIAG errors=5 (first root fault only; ignore cascade echoes)
   REFDIAG blood test exit 2 = zero tests matched (NOT green)
-  REFDIAG refused request: package.lock: external dependency 'verify' in package 'schedmodel' (package.blood) needs blood pkg lock
-  REFDIAG listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+  REFDIAG refused schedmodel.bounded scheduler model is proved: [check] rejected undeclared_dep: `verify.Model` belongs to package `verify`, which package `schedmodel`'s `package.blood` lists only in `test_deps
+  REFDIAG listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1
   REFDIAG audit:
-  REFDIAG listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+  REFDIAG listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1
   REFDIAG audit:
 GAUNTLET_REF G07_legacy_refactor FAIL rc=1
-  REFDIAG BLOOD_LOOP FAIL stage=test failures=4 calls=4
-  REFDIAG errors=3 (first root fault only; ignore cascade echoes)
-  REFDIAG blood test exit 2 = zero tests matched (NOT green)
-  REFDIAG refused request: package.lock: external dependency 'abi' in package 'legacyrefactor' (package.blood) needs blood pkg lock
-  REFDIAG listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+  REFDIAG BLOOD_LOOP FAIL stage=lint_dead failures=1 calls=5
+  REFDIAG errors=1 (first root fault only; ignore cascade echoes)
+  REFDIAG sealed.blood:8:1: advice lint[unmarked_copy] (legacyrefactor.Tag): `struct` holds only values that copy, and is not declared `@derive(Copy)` | fix: add `@derive(Copy)` if copying is intended; to keep 
+  REFDIAG dead (2 definitions, 5 lines):
+  REFDIAG   legacyrefactor.Marker  sealed.blood:3 (4 lines)
+  REFDIAG   legacyrefactor.Tag  sealed.blood:8 (1 lines)
+  REFDIAG total: 2 dead (5 lines), 0 only tests use it (0 lines)
+  REFDIAG dead: 2 definitions with no live caller
   REFDIAG audit:
-  REFDIAG listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
-  REFDIAG audit:
-GAUNTLET_REF G08_c_interop_align FAIL rc=1
-  REFDIAG BLOOD_LOOP FAIL stage=test failures=4 calls=4
-  REFDIAG errors=3 (first root fault only; ignore cascade echoes)
-  REFDIAG blood test exit 2 = zero tests matched (NOT green)
-  REFDIAG refused request: package.lock: external dependency 'abi' in package 'cinterop' (package.blood) needs blood pkg lock
-  REFDIAG listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
-  REFDIAG audit:
-  REFDIAG listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
-  REFDIAG audit:
-GAUNTLET_REF G09_secret_signer FAIL rc=1
-  REFDIAG BLOOD_LOOP FAIL stage=test failures=4 calls=4
-  REFDIAG errors=3 (first root fault only; ignore cascade echoes)
-  REFDIAG blood test exit 2 = zero tests matched (NOT green)
-  REFDIAG refused request: package.lock: external dependency 'crypto' in package 'secretsign' (package.blood) needs blood pkg lock
-  REFDIAG listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
-  REFDIAG audit:
-  REFDIAG listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+  REFDIAG dead: 2 definitions with no live caller
   REFDIAG audit:
