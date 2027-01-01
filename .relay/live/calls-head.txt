@@ -1,6 +1,6 @@
-{"v":2,"ts":"2027-01-01T06:39:34.341Z","trace_id":"b39a64f70513b62e6fd311b09c8129b3","host":"runnervmdxvd2","pid":2993,"cwd":"/home/runner/work/blood-master/blood-master","argv":["guide","list"],"verb":"guide","db":"","branch":"main","compiler":"#01000000","exit":0,"wall_ms":0,"compiler_version":"0.0.30","unaccounted_ms":0}
-{"v":2,"ts":"2027-01-01T06:39:34.347Z","trace_id":"9d2a15ba6b8086628bc4acc21665dce5","host":"runnervmdxvd2","pid":2996,"cwd":"/home/runner/work/blood-master/blood-master","argv":["rewrite","--list"],"verb":"rewrite","db":"","branch":"main","compiler":"#01000000","exit":0,"wall_ms":0,"compiler_version":"0.0.30","unaccounted_ms":0}
-{"v":2,"ts":"2027-01-01T06:39:34.35Z","trace_id":"e93ca92f3a54a5c47b136670a6ea3cec","host":"runnervmdxvd2","pid":2998,"cwd":"/tmp/tmp.Gm2BHxJOrn","argv":["new","_smoke"],"verb":"new","db":"","branch":"main","compiler":"#01000000","exit":2,"wall_ms":0,"faults":{"new_failed":1},"compiler_version":"0.0.30","unaccounted_ms":0}
-9 /home/runner/.blood/calls.jsonl
+{"v":2,"ts":"2027-01-01T06:43:02.015Z","trace_id":"81520946c045b9ec089d033a1c12256f","host":"runnervmdxvd2","pid":2775,"cwd":"/home/runner/work/blood-master/blood-master","argv":["guide","list"],"verb":"guide","db":"","branch":"main","compiler":"#01000000","exit":0,"wall_ms":0,"compiler_version":"0.0.30","unaccounted_ms":0}
+{"v":2,"ts":"2027-01-01T06:43:02.02Z","trace_id":"955ac78058e894e32cd2597c17a80b5b","host":"runnervmdxvd2","pid":2778,"cwd":"/home/runner/work/blood-master/blood-master","argv":["rewrite","--list"],"verb":"rewrite","db":"","branch":"main","compiler":"#01000000","exit":0,"wall_ms":0,"compiler_version":"0.0.30","unaccounted_ms":0}
+{"v":2,"ts":"2027-01-01T06:43:02.023Z","trace_id":"1a40f7d9ca487606e11e954b0a366fad","host":"runnervmdxvd2","pid":2780,"cwd":"/tmp/tmp.P5MNNAfizN","argv":["new","_smoke","--name","smoke"],"verb":"new","db":"","branch":"main","compiler":"#01000000","exit":0,"wall_ms":2,"compiler_version":"0.0.30","unaccounted_ms":2}
+15 /home/runner/.blood/calls.jsonl
 /home/runner/.blood/calls.jsonl
 /home/runner/.blood/calls.jsonl.lock

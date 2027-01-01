@@ -1,0 +1,32 @@
+[0] version :: blood --version
+[0] help :: blood --help
+[0] help_all :: blood --help-all
+[0] guide_list :: blood guide list
+[0] guide_effects :: blood guide effects
+[0] test :: blood test
+[0] check :: blood check
+[0] check_all_errors :: blood check --all-errors
+[0] check_json :: blood --json check
+[0] lint :: blood lint
+[0] lint_fix_dry :: blood lint --fix --dry-run
+[0] lint_dead :: blood lint --dead
+[0] test_list :: blood test --list
+[2] test_k_no_match :: blood test -k zzz_no_match_xyz
+[0] test_slowest :: blood test --slowest 5
+[0] test_engine_vm :: blood test --engine vm
+[0] test_all_reaching :: blood test --all-reaching
+[2] test_seeds :: blood test --seeds 0:1
+[0] map_sig :: blood map --sig std.*
+[0] map_sig_text :: blood map --sig std.text.*
+[0] show_docs :: blood show --docs std.text.join
+[0] show_sig :: blood show --sig std.text.join
+[0] pkg_search :: blood pkg search verify
+[0] pkg_add_dry :: blood pkg add csv --dry-run
+[0] rewrite_list :: blood rewrite --list
+[0] cache_prune_dry :: blood cache prune --dry-run
+[0] toolchain_list :: blood toolchain list
+[0] load_dot :: blood load .
+[0] update_check :: blood update --check
+[0] build :: blood build smoke.main -o ./demo
+[0] run :: blood run smoke.main
+fails=0

@@ -1,2 +1,32 @@
-new_exit=2
+new_exit=0
+_smoke/.gitattributes
+_smoke/.gitignore
+_smoke/AGENTS.md
+_smoke/main.blood
+_smoke/package.blood
 --- package.blood
+Package {
+    name: "smoke"
+    version: "0.1.0"
+    entry: "smoke.main"
+}
+=== _smoke/main.blood
+namespace smoke
+
+pub fn greet() -> str {
+    "hello from smoke\n"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(greet())?
+}
+
+test "greets" {
+    assert greet() == "hello from smoke\n"
+}
+=== _smoke/package.blood
+Package {
+    name: "smoke"
+    version: "0.1.0"
+    entry: "smoke.main"
+}

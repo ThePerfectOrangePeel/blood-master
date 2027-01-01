@@ -1,0 +1,4 @@
+query-v2 test scope=workspace
+smoke.greets (depth 0, Direct)
+ok listed=1 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=0
+list_exit=0

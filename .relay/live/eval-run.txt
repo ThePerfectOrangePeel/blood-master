@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/runner/work/blood-master/blood-master/evals/run_eval.py", line 524, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/blood-master/blood-master/evals/run_eval.py", line 463, in main
+    tasks = load_tasks()
+            ^^^^^^^^^^^^
+  File "/home/runner/work/blood-master/blood-master/evals/run_eval.py", line 142, in load_tasks
+    data = json.loads((EVALS / "tasks.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/blood-master/blood-master/evals/tasks.json'

@@ -1,1 +1,7 @@
-error: invalid Blood package name '_smoke': binary entry requires the final segment to start with a lowercase ASCII letter ('a'-'z') (pass --name PKG to choose a valid identifier)
+created Blood package 'smoke' in _smoke
+
+Next steps:
+  cd ./_smoke
+  blood check
+  blood test
+  blood run

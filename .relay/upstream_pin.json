@@ -1,0 +1,13 @@
+{
+  "repo": "anomalyco/blood",
+  "repo_url": "https://github.com/anomalyco/blood",
+  "tag": "v0.0.30",
+  "version": "0.0.30",
+  "commit": "c28f09053cb2fdabfd3bd6ee6aa8222ad3614309",
+  "released_at": "2027-01-01T02:42:17Z",
+  "installed_version": "0.0.30",
+  "official_skill_sha256": "ddf990fdcd3b6954d68ced200714067e38cd4de005b2ad1c4ba00a7b4b846565",
+  "official_skill_lines": 239,
+  "official_skill_path": "~/.blood/toolchains/v0.0.30/share/skill/SKILL.md",
+  "verified_at": "2027-01-01T06:43:12+00:00"
+}
