@@ -11,11 +11,11 @@ pub fn Token.new(id: u64) -> Token {
 
 @sealed
 pub trait Marker {
-    fn tag(self) -> u64;
+    fn tag(x: Self) -> u64;
 }
 
 pub struct Tag {}
 
 pub impl Marker for Tag {
-    fn tag(self) -> u64 { 7 }
+    fn tag(x: Self) -> u64 { 7 }
 }

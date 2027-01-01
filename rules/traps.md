@@ -27,7 +27,8 @@ the table. `[UNVERIFIED]` marks an entry copied from upstream docs but not yet r
 | `callee_facts` cascade (`unsupported construct: callee_facts`) [UNVERIFIED] | Fix ONLY the first root fault (see below) and rerun; never patch the echoes. |
 | `syntax_error`: `pub impl` rejected [UNVERIFIED] | Drop `pub`: write `impl Trait for Type { .. }`. |
 | `no_project` (exit 2) | Run `blood check`/`test` inside a folder with `package.blood`/`workspace.blood`. |
-| `blood test` exit 2 | Zero tests matched — target a test file or fix `-k`; exit 2 is not green. |
+| `blood test` exit 2 | Zero tests matched — target a test file, fix `-k`, or add a seeded test for `--seeds`. |
+| `invalid Blood package name '_smoke'` [OBSERVED] | `blood new _smoke --name smoke` (binary entry needs a lowercase-letter final segment). |
 
 ## `callee_facts` cascade procedure
 
@@ -40,7 +41,7 @@ the table. `[UNVERIFIED]` marks an entry copied from upstream docs but not yet r
 | Trap | Fix |
 |---|---|
 | `bounds_check` (`v[i]` past end) | Check `i < v.len()` or use `v.get_view(i)`. |
-| `integer_overflow` | Use `checked_add`/`wrapping_add` or `@overflow(wrap)` on the fn. |
+| `integer_overflow` [OBSERVED] | Use `checked_add`/`wrapping_add`, `@overflow(wrap)`, or keep property draws in range (`v * 2` traps on random `u64`). |
 | `heap_budget_exceeded` / `buffer_copy_budget_exceeded` | Remove allocation/clone from the budgeted fn (`split`, `Vec`, `.clone()`). |
 | `assertion_failed` | Inspect the reported operands; `blood test --trace TEST` for locals. |
 | `utf8_boundary` | Slice on char boundaries (`std.text.floor_char_boundary`). |

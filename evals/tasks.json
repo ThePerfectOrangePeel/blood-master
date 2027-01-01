@@ -39,8 +39,8 @@
       "pass_cmds": ["blood test", "blood check", "blood lint"],
       "anti_cheat": {
         "sources": {
-          "ban": ["match\\s+move", "\\.clone\\("],
-          "require": ["Box<", "\\.take\\(\\)", "test \""]
+          "ban": ["\\.clone\\(", "next:\\s*List\\b"],
+          "require": ["Box<List>", "\\.take\\(\\)", "test \""]
         }
       },
       "budget_gate": false,

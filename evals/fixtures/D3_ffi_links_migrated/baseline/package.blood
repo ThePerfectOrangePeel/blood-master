@@ -2,6 +2,7 @@ Package {
     name: "task"
     deps: [Dep { name: "abi", source: .Blood }]
     ffi: Ffi {
+        symbols: ["task_value"]
         common: Link { libs: ["m"] }
         linux: Link { libs: ["m"] }
     }

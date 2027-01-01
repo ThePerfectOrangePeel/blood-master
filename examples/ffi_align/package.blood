@@ -2,6 +2,7 @@ Package {
     name: "ffialign"
     deps: [Dep { name: "abi", source: .Blood }]
     ffi: Ffi {
+        symbols: ["ffialign_value"]
         links: [
             Link { libs: ["m"] }
             Link { target: "linux-x64", libs: ["m"] }

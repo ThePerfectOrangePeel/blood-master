@@ -11,7 +11,7 @@ test "vec mut param and move return" {
     scale_in_place(mut xs, 3)
     assert xs[0] == 3 && xs[2] == 9
     let ys = doubled(move xs)
-    assert ys.len() == 3 && ys[1] == 6
+    assert ys.len() == 3 && ys[0] == 6 && ys[1] == 12
 }
 
 test "string building rules" {

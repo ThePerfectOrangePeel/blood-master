@@ -15,7 +15,7 @@ test "exhaustive qualified catch arms" {
 }
 
 test "three stage failures handled by catch and default" {
-    assert stage(5) ?? 0 == 10
+    assert (stage(5) ?? 0) == 10
     assert relaxed(0) == 0
     assert relaxed(200) == 0
     assert (stage(0) ?? 7) == 7

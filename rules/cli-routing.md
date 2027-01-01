@@ -16,7 +16,7 @@ Every command and flag listed below is executed by `tools/verify_cli.sh` inside 
 
 | Need | Command |
 |---|---|
-| Start a package | `blood new _smoke` (or `--lib` / `--workspace`) |
+| Start a package | `blood new _smoke --name smoke` (dir names starting with `_` need `--name`; also `--lib` / `--workspace`) |
 | Learn / list guides | `blood guide list`, `blood guide <topic>` |
 | Bind a checkout / refresh store | `blood load .` (re-run after upgrades: `CACHE_FORMAT` 47->52) |
 | Check | `blood check`, `blood check --all-errors`, `blood check --json` |
