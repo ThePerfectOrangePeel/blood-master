@@ -1,19 +1,19 @@
 # blood-master A/B report
 
-- Generated: 2027-01-01T07:04:05+00:00
+- Generated: 2027-01-01T07:07:38+00:00
 - Blood: `blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)`
 - Partial: `False`
 - Harness: deterministic compiler-backed replay of authored baseline vs master first-try attempts (see README).
 
 | Metric | baseline | master |
 |---|---|---|
-| pass@1 | 0.00% | 95.00% |
-| pass@k | 95.00% | 95.00% |
-| avg iterations | 2.05 | 1.0 |
+| pass@1 | 0.00% | 100.00% |
+| pass@k | 100.00% | 100.00% |
+| avg iterations | 2.0 | 1.0 |
 | anti-cheat pass rate | 0.00% | 100.00% |
 | @budget gate pass rate | 0.00% | 100.00% |
-| blood test/check invocations | 67 | 41 |
-| wall-clock s | 19.35 | 10.89 |
+| blood test/check invocations | 64 | 41 |
+| wall-clock s | 21.56 | 14.37 |
 
 ## baseline per-task
 
@@ -30,7 +30,7 @@
 | C3_generic_clone_and_defer | no | yes | 2 | 4 | blood test exit 2: refused task.generic clone and defer cleanup: [check] rejected type_mismatch: expected `T`, found `view T`; th |
 | D1_secure_map_untrusted_keys | no | yes | 2 | 4 | blood test exit 2: refused task.frequency counts untrusted keys: [check] rejected unhandled_failure: `std.Map.get` raises `std.No |
 | D2_awslc_crypto_caps | no | yes | 2 | 6 | pkg lock exit 1 |
-| D3_ffi_links_migrated | no | no | 3 | 15 | bash verify.sh exit 1: deps: [Dep { name: "abi", source: .Blood }] |
+| D3_ffi_links_migrated | no | yes | 2 | 7 | blood test exit 1: fail cases=1: blood failure: assert failed in task:task.portable alignment macro (task_tests.blood:5) |
 | E1_pkg_verify_fsm | no | yes | 2 | 5 | blood test exit 2: refused request: [load] rejected unbound_name: verify.Named (task_tests.blood) at task_tests.blood:12:6 |
 | E2_pkg_verify_shrinking | no | yes | 2 | 7 | anti-cheat: sources: missing required pattern /verify\.property/; sources: missing required pattern /trials:/; manifest: m |
 | F1_budget_zero_heap | no | yes | 2 | 4 | blood test exit 1: fail cases=1: blood trap: heap_budget_exceeded in std.Vec.with_capacity at std/vec.blood:172 |
@@ -55,7 +55,7 @@
 | C3_generic_clone_and_defer | yes | yes | 1 | 3 | pass |
 | D1_secure_map_untrusted_keys | yes | yes | 1 | 3 | pass |
 | D2_awslc_crypto_caps | yes | yes | 1 | 4 | pass |
-| D3_ffi_links_migrated | no | no | 1 | 5 | bash verify.sh exit 1: error: no @export functions found in package 'task' for --cdylib/--staticlib |
+| D3_ffi_links_migrated | yes | yes | 1 | 5 | pass |
 | E1_pkg_verify_fsm | yes | yes | 1 | 4 | pass |
 | E2_pkg_verify_shrinking | yes | yes | 1 | 4 | pass |
 | F1_budget_zero_heap | yes | yes | 1 | 3 | pass |
