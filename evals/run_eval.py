@@ -17,6 +17,7 @@ import datetime
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -221,7 +222,7 @@ def extract_diags(output):
 def run_cmd(cmd, cwd, timeout_s):
     t0 = time.time()
     try:
-        proc = subprocess.run(
+        proc = subprocess.Popen(
             cmd,
             cwd=str(cwd),
             shell=True,
@@ -229,16 +230,25 @@ def run_cmd(cmd, cwd, timeout_s):
             env=blood_env(),
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
-            timeout=timeout_s,
             text=True,
             errors="replace",
+            start_new_session=True,
         )
-        return proc.returncode, proc.stdout or "", time.time() - t0
-    except subprocess.TimeoutExpired as exc:
-        out = exc.stdout if isinstance(exc.stdout, str) else ""
-        return 124, out + f"\n[TIMEOUT after {timeout_s}s]", time.time() - t0
     except OSError as exc:
         return 127, f"[spawn error] {exc}", time.time() - t0
+    try:
+        out, _ = proc.communicate(timeout=timeout_s)
+        return proc.returncode, out or "", time.time() - t0
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        except OSError:
+            proc.kill()
+        try:
+            out, _ = proc.communicate(timeout=10)
+        except Exception:  # noqa: BLE001
+            out = ""
+        return 124, (out or "") + f"\n[TIMEOUT after {timeout_s}s]", time.time() - t0
 
 
 def eval_attempt(task, variant, timeout_s):

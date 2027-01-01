@@ -59,10 +59,32 @@ if [ -f "$VER_DIR/share/guide/topics.tsv" ]; then
   add "- guide/topics.tsv sha256: \`$(sha256sum "$VER_DIR/share/guide/topics.tsv" | awk '{print $1}')\`"
 fi
 
+# Keep a pinned snapshot of the upstream skill/migration/guide files for future drift diffs.
+SNAP="$REPO/.relay/upstream"
+mkdir -p "$SNAP"
+[ -f "$VER_DIR/share/skill/SKILL.md" ] && [ ! -f "$SNAP/SKILL.md" ] && cp "$VER_DIR/share/skill/SKILL.md" "$SNAP/SKILL.md" || true
+[ -f "$VER_DIR/share/migrations/UPGRADE.md" ] && [ ! -f "$SNAP/UPGRADE.md" ] && cp "$VER_DIR/share/migrations/UPGRADE.md" "$SNAP/UPGRADE.md" || true
+[ -f "$VER_DIR/share/migrations/api-diff.txt" ] && [ ! -f "$SNAP/api-diff.txt" ] && cp "$VER_DIR/share/migrations/api-diff.txt" "$SNAP/api-diff.txt" || true
+[ -f "$VER_DIR/share/guide/topics.tsv" ] && [ ! -f "$SNAP/topics.tsv" ] && cp "$VER_DIR/share/guide/topics.tsv" "$SNAP/topics.tsv" || true
+
 if [ -n "$PIN_VER" ] && [ "$VER" != "$PIN_VER" ]; then
   add ""
   add "## Drift actions"
-  add "- diff old vs new: share/skill/SKILL.md, share/migrations/UPGRADE.md, api-diff.txt, guide/topics.tsv"
+  add "- diff old pin vs installed: share/skill/SKILL.md, share/migrations/UPGRADE.md, api-diff.txt, guide/topics.tsv"
+  for pair in \
+    "SKILL.md:$VER_DIR/share/skill/SKILL.md" \
+    "UPGRADE.md:$VER_DIR/share/migrations/UPGRADE.md" \
+    "api-diff.txt:$VER_DIR/share/migrations/api-diff.txt" \
+    "topics.tsv:$VER_DIR/share/guide/topics.tsv"; do
+    name=${pair%%:*}
+    newp=${pair#*:}
+    if [ -f "$SNAP/$name" ] && [ -f "$newp" ]; then
+      add "### $name (first 14 diff lines)"
+      diff -u "$SNAP/$name" "$newp" 2>/dev/null | head -n 14 | while IFS= read -r dl; do
+        add "  - \`$(printf '%s' "$dl" | tr '`' "'" | cut -c1-140)\`"
+      done
+    fi
+  done
   TMP=$(mktemp -d)
   cat > "$TMP/package.blood" <<EOF
 Package {

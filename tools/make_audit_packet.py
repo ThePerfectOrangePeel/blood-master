@@ -202,7 +202,7 @@ def main():
     gaps = []
     in_gaps = False
     for line in traps.splitlines():
-        if line.startswith("## Known compiler gaps"):
+        if line.lower().startswith("## known compiler gaps"):
             in_gaps = True
             continue
         if in_gaps and line.startswith("## "):

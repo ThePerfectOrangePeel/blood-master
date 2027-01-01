@@ -55,7 +55,10 @@ from upstream docs that the harness has not reproduced yet.
 | `assertion_failed` [OBSERVED] | Inspect the reported operands (`12 != 6`); `blood test --trace TEST` shows locals. |
 | `utf8_boundary` [UNVERIFIED] | Slice on char boundaries (`std.text.floor_char_boundary`). |
 
-## Known compiler gaps / pre-alpha limitations
+## Known Compiler Gaps
+
+Pre-alpha limitations and upstream doc drift observed against the pinned binary (not hidden
+with invented rules):
 
 - Crypto and TLS are unaudited pre-alpha (`std.crypto`, `crypto.Unaudited`, `BLAKE3`, `bls`,
   `kzg`, `merkle`, `secp256k1`); use `crypto.awslc` + `tls.awslc` for production paths.

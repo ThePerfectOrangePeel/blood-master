@@ -15,6 +15,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -48,7 +49,7 @@ def env():
 
 def run(cmd, cwd=None, timeout=600):
     try:
-        p = subprocess.run(
+        proc = subprocess.Popen(
             cmd,
             shell=True,
             executable="/bin/bash",
@@ -58,13 +59,23 @@ def run(cmd, cwd=None, timeout=600):
             stderr=subprocess.STDOUT,
             text=True,
             errors="replace",
-            timeout=timeout,
+            start_new_session=True,
         )
-        return p.returncode, p.stdout or ""
-    except subprocess.TimeoutExpired as exc:
-        return 124, (exc.stdout if isinstance(exc.stdout, str) else "") + "\n[TIMEOUT]"
     except OSError as exc:
         return 127, f"[spawn error] {exc}"
+    try:
+        out, _ = proc.communicate(timeout=timeout)
+        return proc.returncode, out or ""
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        except OSError:
+            proc.kill()
+        try:
+            out, _ = proc.communicate(timeout=10)
+        except Exception:  # noqa: BLE001
+            out = ""
+        return 124, (out or "") + "\n[TIMEOUT]"
 
 
 def sha256_file(path):
@@ -264,8 +275,12 @@ def capture_h2_cascade():
         dest = Path(td) / "pkg"
         shutil.copytree(src, dest)
         lines = []
-        for cmd in ("blood check --all-errors", "blood check", "blood test"):
-            rc, out = run(cmd, dest, timeout=180)
+        for cmd in (
+            "blood test",
+            "timeout -k 3 25 blood check --all-errors",
+            "timeout -k 3 25 blood check",
+        ):
+            rc, out = run(cmd, dest, timeout=60)
             lines.append(f"$ {cmd} (exit {rc})")
             lines.extend(out.strip().splitlines()[:40])
             lines.append("")
