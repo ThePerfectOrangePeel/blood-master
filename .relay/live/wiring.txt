@@ -1,0 +1,13 @@
+WIRE_REPO path=/home/runner/work/blood-master/blood-master SKILL.md_lines=62 AGENT_LOOP.md_lines=31 entry=AGENTS.md->SKILL.md->AGENT_LOOP.md
+UPSTREAM untouched=/home/runner/.blood/toolchains/v0.0.30/share/skill/SKILL.md sha256=ddf990fdcd3b6954d68ced200714067e38cd4de005b2ad1c4ba00a7b4b846565
+WIRE_OK /home/runner/.blood/toolchains/v0.0.30/share/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
+WIRE_TEST /home/runner/.blood/toolchains/v0.0.30/share/skills/blood-master SKILL.md=62l AGENT_LOOP.md=31l READABLE
+WIRE_DISCOVERED_MISSING /home/runner/.codex/skills
+WIRE_DISCOVERED_MISSING /home/runner/.config/opencode/skills
+WIRE_DISCOVERED_MISSING /home/runner/.config/opencode/skill
+WIRE_DISCOVERED_MISSING /home/runner/.hermes/skills
+WIRE_DISCOVERED_MISSING /home/runner/.claude/skills
+WIRE_DISCOVERED_MISSING /home/runner/.agents/skills
+WIRE_DISCOVERED_MISSING /home/runner/.local/share/freemilk/skills
+WIRE_DISCOVERED_MISSING /home/runner/.freemilk/skills
+WIRE_SUMMARY fails=0

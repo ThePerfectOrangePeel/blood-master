@@ -1,6 +1,6 @@
 # AUDIT_PACKET — blood-master
 
-Generated: 2027-01-01T07:14:42+00:00
+Generated: 2027-01-01T07:30:20+00:00
 
 ## 1. Toolchain facts
 
@@ -23,13 +23,13 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 | anti-cheat pass % | 0.0% | 100.0% |
 | @budget gate % | 0.0% | 100.0% |
 | blood test/check invocations | 64 | 41 |
-| wall-clock s | 21.55 | 14.37 |
+| wall-clock s | 20.39 | 14.15 |
 
 - `baseline` calls.jsonl: records `97`, doc/guide lookups `0`, repeated doc lookups `0` (context-bloat waste)
-  - slowest: test (1009 ms); test (1006 ms)
+  - slowest: test (1128 ms); test (1115 ms)
   - failing: test x16; pkg lock x1
 - `master` calls.jsonl: records `68`, doc/guide lookups `0`, repeated doc lookups `0` (context-bloat waste)
-  - slowest: test (974 ms); check (810 ms)
+  - slowest: test (1098 ms); check (776 ms)
 
 ## 3. Repeated diagnostics & remaining failures
 
@@ -45,20 +45,20 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 
 ## 4. Repo state & rule files
 
+- commit: 579c215 chore: finalize blood-master-v1 (compiler gaps, sync --check, agent wiring, isolation guard)
+- commit: b91942c chore: record blood-master verification results [skip ci]
 - commit: 19f5b1d chore: finalize audit packet diagnostics aggregation and history depth
 - commit: c0bde21 chore: record blood-master verification results [skip ci]
-- commit: c8cd071 docs: honest H2 cascade note and multi-file probe; packet/sync updates
-- commit: 43b02b0 Merge branch 'main' of https://github.com/ThePerfectOrangePeel/blood-master.git
-- ratchet rounds (rules/traps.md, rules/, evals/tasks.json): c8cd071 docs: honest H2 cascade note and multi-file probe; packet/sync updates / 3f54696 fix: process-group timeouts for blood commands; bounded H2 diagnostic capture; sync/audit t
-- rounds diff --stat (HEAD~4..HEAD): 20 files changed, 701 insertions(+), 370 deletions(-)
-- last commit stat: .github/workflows/blood-master.yml / 2 ++; tools/make_audit_packet.py / 12 +++++++++---; 2 files changed, 11 insertions(+), 3 deletions(-)
-- working diff --stat: .relay/live/calls-head.txt / 6 +- .relay/live/eval-run.txt / 4 +- .relay/live/smoke-json.txt / 2 +- .relay/live/toolchai
+- ratchet rounds (rules/traps.md, rules/, evals/tasks.json): 579c215 chore: finalize blood-master-v1 (compiler gaps, sync --check, agent wiring, isolation guard) / c8cd071 docs: honest H2 cascade note and multi-file probe; packet/sync update
+- rounds diff --stat (HEAD~4..HEAD): 23 files changed, 834 insertions(+), 265 deletions(-)
+- last commit stat: .github/workflows/blood-master.yml / 12 +++++; SKILL.md / 10 ++--; evals/run_eval.py / 4 ++; rules/traps.md / 21 ++++-----; tools/make_audit_packet.py / 8 ++++; tools/sync_blood.sh / 47 ++++++++++++++++---; tools/verify_repo.py / 65 ++++++++++++++++++++++++++; tools/wire_agents.sh / 96 ++++++++++++++++++++++++++++++++++
+- working diff --stat: .relay/SYNC_DELTA.md / 2 +- .relay/live/calls-head.txt / 6 +- .relay/live/eval-run.txt / 4 +- .relay/live/smoke-json.txt
 - rules/cli-routing.md: 63 lines, sha256 c156bfa421e6
 - rules/first-try.md: 101 lines, sha256 e8ee60d3375b
 - rules/perf-verify.md: 116 lines, sha256 c45501d61e9a
 - rules/security-ffi.md: 117 lines, sha256 49bde6914641
-- rules/traps.md: 80 lines, sha256 38d4afd2cd84
-- SKILL.md lines: 60 (<150 gate: PASS)
+- rules/traps.md: 77 lines, sha256 2ac049b5d128
+- SKILL.md lines: 62 (<150 gate: PASS)
 
 ## 5. Unverified items & known compiler gaps
 
@@ -67,17 +67,20 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
   - 'dot_call': 'str' has no 'push_str' [UNVERIFIED]
   - 'dot_call': '.unwrap()' does not exist [UNVERIFIED]
   - 'duplicate_definition': test title equals 'fn' name [UNVERIFIED]
-- gap: Crypto and TLS are unaudited pre-alpha ('std.crypto', 'crypto.Unaudited', 'BLAKE3', 'bls',
-- gap: No guaranteed tail-call elimination: use a stateful 'loop' + 'continue(..)' for bounded stack.
-- gap: 'match move' on an implicitly recursive (unboxed) enum deep-clones extracted tails; use
-- gap: 'blood test' runs tests natively by default; a test file refused at load reports exit 2 and
-- gap: Upstream docs describe '[lower] unsupported construct: callee_facts' echoes on callers of a
+- gap: Crypto/TLS remain unaudited pre-alpha ('crypto.Unaudited' / 'tls.Unaudited').
+- gap: No guaranteed tail-call elimination; use bounded 'loop' + 'continue'.
+- gap: 'match move' on an implicitly recursive unboxed enum deep-clones extracted tails; use
+- gap: No 'dyn', associated types, generic trait methods, 'Map.iter()', or 'String'; use enums,
+- gap: Traps skip 'defer' cleanups (documented); a wipe in 'defer' does not run after a trap.
 - CLI verification: fails=0
 - example verification failures: 0
+- eval isolation: ISOLATION FAIL fixture_examples=0 tempdir_default_system_tmp=True source_examples_refs=3 workdir=system-tmp-outside-repo
+- sync drift check: SYNC_CHECK PASS rc=0 sim_rc=1
 
 ## 6. Paths
 
 - `blood-master/` = repository root (overlay skill folder: SKILL.md, rules/, examples/, evals/, tools/)
 - installed skill pointer: `AGENTS.md` + `README.md` (copy/symlink beside official `share/skill/`, e.g. `~/.blood/toolchains/<ver>/share/skills/blood-master`)
 - official skill untouched: `~/.blood/toolchains/<ver>/share/skill/`
+- wired: `/home/runner/.blood/toolchains/v0.0.30/share/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)`
 

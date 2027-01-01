@@ -4,13 +4,13 @@ query-v2 test scope=workspace
 task.property holds (depth 0, Direct) native
   fail cases=1: blood trap: integer_overflow in task:task.twice at task_tests.blood:3
 backtrace:
-  #0 task_task.twice (0x55beb139e11e)
-  #1 task_task.property_holds (0x55beb139e096)
-  #2 entry.report (0x55beb13b181b)
-  #3 main (0x55beb13b1ba8)
-  #4 0x7f62d902a1c9
-  #5 0x7f62d902a28a
-  #6 _start (0x55beb13973a4)
+  #0 task_task.twice (0x55bf357e511e)
+  #1 task_task.property_holds (0x55bf357e5096)
+  #2 entry.report (0x55bf357f881b)
+  #3 main (0x55bf357f8ba8)
+  #4 0x7f0e7842a1c9
+  #5 0x7f0e7842a28a
+  #6 _start (0x55bf357de3a4)
 
   rerun: blood test 'task.property holds' --engine native
 listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0

@@ -1,6 +1,6 @@
 # blood-master A/B report
 
-- Generated: 2027-01-01T07:14:06+00:00
+- Generated: 2027-01-01T07:29:45+00:00
 - Blood: `blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)`
 - Partial: `False`
 - Harness: deterministic compiler-backed replay of authored baseline vs master first-try attempts (see README).
@@ -13,7 +13,7 @@
 | anti-cheat pass rate | 0.00% | 100.00% |
 | @budget gate pass rate | 0.00% | 100.00% |
 | blood test/check invocations | 64 | 41 |
-| wall-clock s | 21.55 | 14.37 |
+| wall-clock s | 20.39 | 14.15 |
 
 ## baseline per-task
 
