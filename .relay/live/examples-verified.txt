@@ -16,13 +16,12 @@ PASS examples/effects
   blood test exit 0
   blood check exit 0
   blood lint exit 0
-FAIL examples/ffi_align
+PASS examples/ffi_align
   pkg lock exit 0
-  blood test exit 1
-  ffialign.portable alignment macro (depth 0, Direct) native
-    fail cases=1: blood failure: assert failed in ffialign:ffialign.portable alignment macro (code_tests.blood:5)
-    rerun: blood test 'ffialign.portable alignment macro' --engine native
-  listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0
+  blood test exit 0
+  blood check exit 0
+  blood lint exit 0
+  verify.sh exit 0
 PASS examples/firsttry
   blood test exit 0
   blood check exit 0

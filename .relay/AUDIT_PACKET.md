@@ -1,6 +1,6 @@
 # AUDIT_PACKET — blood-master
 
-Generated: 2027-01-01T06:58:39+00:00
+Generated: 2027-01-01T07:04:35+00:00
 
 ## 1. Toolchain facts
 
@@ -22,15 +22,15 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 | avg attempts/retries | 2.05 | 1.0 |
 | anti-cheat pass % | 0.0% | 100.0% |
 | @budget gate % | 0.0% | 100.0% |
-| blood test/check invocations | 65 | 40 |
-| wall-clock s | 17.94 | 10.21 |
+| blood test/check invocations | 67 | 41 |
+| wall-clock s | 19.35 | 10.89 |
 
-- `baseline` calls.jsonl: records `98`, doc/guide lookups `0`, repeated doc lookups `0`
-  - slowest: test (1005 ms); test (813 ms)
-  - failing: test x17; pkg lock x1
-- `master` calls.jsonl: records `64`, doc/guide lookups `0`, repeated doc lookups `0`
-  - slowest: test (774 ms); test (648 ms)
-  - failing: test x1
+- `baseline` calls.jsonl: records `106`, doc/guide lookups `0`, repeated doc lookups `0`
+  - slowest: test (1426 ms); test (890 ms)
+  - failing: test x15; pkg lock x1
+- `master` calls.jsonl: records `68`, doc/guide lookups `0`, repeated doc lookups `0`
+  - slowest: test (849 ms); test (634 ms)
+  - failing: build task --emit cdylib --emit-header header.h -o libtask.so x1
 
 ## 3. Repeated diagnostics & remaining failures
 
@@ -46,25 +46,25 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 
 ## 4. Repo state & rule files
 
-- commit: c390c4c fix: A2 expectations, A3 anti-cheat, awslc crypto dep, ffi symbols, sealed Self receiver, example parens
-- last commit stat: .github/workflows/blood-master.yml / 90 +; .gitignore / 4 +; .relay/AUDIT_PACKET.md / 74 +; .relay/SYNC_DELTA.md / 14 +; .relay/live/calls-head.txt / 6 +; .relay/live/cli-verified.txt / 32 +; .relay/live/eval-run.txt / 4 +; .relay/live/examples-verified.txt / 51 +
-- working diff --stat: .relay/live/calls-head.txt / 6 +- .relay/live/eval-run.txt / 4 +- .relay/live/examples-verified.txt / 48 +-- .relay/live
+- commit: 2335343 fix: D3 field alignment macro, H2 access-fault cascade, observed trap fixes
+- last commit stat: .github/workflows/blood-master.yml / 90 +; .gitignore / 4 +; .relay/AUDIT_PACKET.md / 74 +; .relay/SYNC_DELTA.md / 14 +; .relay/live/calls-head.txt / 6 +; .relay/live/cli-verified.txt / 32 +; .relay/live/eval-run.txt / 4 +; .relay/live/examples-verified.txt / 43 +
+- working diff --stat: .relay/live/calls-head.txt / 6 +- .relay/live/eval-run.txt / 4 +- .relay/live/examples-verified.txt / 11 +- .relay/live/
 - rules/cli-routing.md: 63 lines, sha256 c156bfa421e6
 - rules/first-try.md: 101 lines, sha256 e8ee60d3375b
 - rules/perf-verify.md: 116 lines, sha256 c45501d61e9a
-- rules/security-ffi.md: 114 lines, sha256 2232321210c9
-- rules/traps.md: 62 lines, sha256 deb4020a411b
+- rules/security-ffi.md: 117 lines, sha256 49bde6914641
+- rules/traps.md: 73 lines, sha256 2f7dfb1e7341
 - SKILL.md lines: 60 (<150 gate: PASS)
 
 ## 5. Unverified items & known compiler gaps
 
-- rules/traps.md entries marked [UNVERIFIED]: 12
+- rules/traps.md entries marked [UNVERIFIED]: 11
 - gap: Crypto and TLS are unaudited pre-alpha ('std.crypto', 'crypto.Unaudited', 'BLAKE3', 'bls',
 - gap: No guaranteed tail-call elimination: use a stateful 'loop' + 'continue(..)' for bounded stack.
 - gap: 'match move' on an implicitly recursive (unboxed) enum deep-clones extracted tails; use
 - gap: 'std.Map' / 'std.Set' / 'std.OrderedMap' are unseeded (HashDoS risk on untrusted keys): use
 - CLI verification: fails=0
-- example verification failures: 1 (FAIL examples/ffi_align)
+- example verification failures: 0
 
 ## 6. Paths
 
