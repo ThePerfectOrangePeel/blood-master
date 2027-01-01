@@ -1,0 +1,89 @@
+name: blood-master verify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  BLOOD_CALLS: "1"
+  BLOOD_VERSION: "0.0.30"
+  BLOOD_TOOLCHAIN: "local"
+  BLOOD_JOBS: "2"
+  MAX_BUILD_JOBS: "2"
+  BLOOD_TOOLCHAIN_AUTO: "0"
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Clang, lld, wasm-ld and Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm python3 curl git
+          if ! command -v wasm-ld >/dev/null 2>&1; then
+            ld=$(ls /usr/bin/wasm-ld* 2>/dev/null | head -n 1 || true)
+            [ -n "$ld" ] && sudo ln -sf "$ld" /usr/local/bin/wasm-ld
+          fi
+          clang --version | head -n 2
+          (wasm-ld --version || true) | head -n 1
+          python3 --version
+
+      - name: Install Blood ${{ env.BLOOD_VERSION }}
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/anomalyco/blood/v${BLOOD_VERSION}/tools/install/install.sh" -o /tmp/blood-install.sh
+          sh /tmp/blood-install.sh --version "${BLOOD_VERSION}"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+
+      - name: Probe toolchain and environment
+        run: |
+          export PATH="$HOME/.blood/bin:$PATH"
+          bash tools/probe.sh
+
+      - name: Verify CLI flags
+        run: |
+          export PATH="$HOME/.blood/bin:$PATH"
+          bash tools/verify_cli.sh
+
+      - name: Verify repo (examples, eval fixtures, A/B eval, audit packet)
+        run: |
+          export PATH="$HOME/.blood/bin:$PATH"
+          python3 tools/verify_repo.py
+
+      - name: Sync delta (upstream drift)
+        if: always()
+        run: |
+          export PATH="$HOME/.blood/bin:$PATH"
+          bash tools/sync_blood.sh || true
+
+      - name: Upload relay artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relay
+          path: |
+            .relay/
+            evals/report.json
+            evals/report.md
+
+      - name: Print audit packet
+        if: always()
+        run: |
+          if [ -f .relay/AUDIT_PACKET.md ]; then cat .relay/AUDIT_PACKET.md; fi
+
+      - name: Commit generated results
+        if: always()
+        run: |
+          git config user.name "blood-master-bot"
+          git config user.email "blood-master-bot@users.noreply.github.com"
+          git add .relay evals/report.json evals/report.md 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: record blood-master verification results [skip ci]"
+            git push
+          fi
