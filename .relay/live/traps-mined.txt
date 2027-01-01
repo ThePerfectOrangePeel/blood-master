@@ -1,0 +1,8 @@
+upstream_sparse {"diagnostic_snippets": 0, "files": 20, "top_codes": [["this", 1]]}
+calls_jsonl {"failing": 1, "records": 29}
+candidates=4 verified=4 promoted_this_run=4
+TRAP unwrap_method verified=True bad_rc=1 good_rc=0 matched=True diag=[check] rejected dot_call: no method `.unwrap` on `std.Option<u64>` (probe.pick) at code.blood:4:5 (expr 0)
+TRAP str_push_str verified=True bad_rc=1 good_rc=0 matched=True diag=[check] rejected dot_call: no method `.push_str` on `str` (probe.add) at code.blood:5:5 (expr 3)
+TRAP duplicate_test_fn_name verified=True bad_rc=1 good_rc=0 matched=True diag=[load] rejected duplicate_definition: probe.foo (first declared at code.blood:3:1, duplicate at code.blood:5:1) (code.blood) at code.blood:5:1
+TRAP moved_read_param verified=True bad_rc=1 good_rc=0 matched=True diag=[access] rejected moved_read_param: cannot move out of read parameter `xs`; parameter 1 is a read borrow; its value is moved into an owned result here
+callee_facts_preserved_unverified=False

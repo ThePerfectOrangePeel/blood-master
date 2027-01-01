@@ -1,0 +1,11 @@
+rules/first-try.md:block1 PASS check_rc=0 test_rc=0 :: ok: check
+rules/first-try.md:block2 REJECTED check_rc=1 test_rc=0 ::    | | 12 | pub fn bad(x: u64) needs { Clock } fails { BadError } -> u64 {
+rules/perf-verify.md:block1 PASS check_rc=0 test_rc=0 :: ok: check
+rules/perf-verify.md:block2 PASS check_rc=0 test_rc=0 :: ok: check
+rules/perf-verify.md:block3 PASS check_rc=0 test_rc=0 :: ok: check
+rules/perf-verify.md:block4 PASS check_rc=0 test_rc=0 :: ok: check
+rules/security-ffi.md:block1 PASS check_rc=0 test_rc=0 :: ok: check
+rules/security-ffi.md:block2 PASS check_rc=0 test_rc=0 :: ok: check
+rules/security-ffi.md:block3 PASS check_rc=0 test_rc=0 :: ok: check
+rules/security-ffi.md:block4 PASS check_rc=0 test_rc=0 :: ok: check
+rules/security-ffi.md:block5 PASS check_rc=0 test_rc=0 :: ok: check

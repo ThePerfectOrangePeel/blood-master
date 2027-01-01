@@ -1,0 +1,3 @@
+wrote evals/report.json and evals/report.md
+COMPILER_SMOKE [baseline] pass@1=0/20 pass@k=20/20 avg_iters=2.0 anti_cheat=0.0 wall=20.17s
+COMPILER_SMOKE [master] pass@1=20/20 pass@k=20/20 avg_iters=1.0 anti_cheat=1.0 wall=12.2s

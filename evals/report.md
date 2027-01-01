@@ -1,9 +1,9 @@
-# blood-master A/B report
+# blood-master compiler smoke report (SCRIPTED_FIXTURE / COMPILER_SMOKE)
 
-- Generated: 2027-01-01T07:31:50+00:00
+- Generated: 2027-01-01T08:37:25+00:00
 - Blood: `blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)`
 - Partial: `False`
-- Harness: deterministic compiler-backed replay of authored baseline vs master first-try attempts (see README).
+- Harness: SCRIPTED_FIXTURE — deterministic compiler-backed replay of authored baseline vs master first-try attempts (not REAL_LLM; live LLM harness = evals/live_eval.py).
 
 | Metric | baseline | master |
 |---|---|---|
@@ -13,7 +13,7 @@
 | anti-cheat pass rate | 0.00% | 100.00% |
 | @budget gate pass rate | 0.00% | 100.00% |
 | blood test/check invocations | 64 | 41 |
-| wall-clock s | 22.03 | 14.59 |
+| wall-clock s | 20.17 | 12.2 |
 
 ## baseline per-task
 

@@ -1,4 +1,4 @@
-V2_SUMMARY generated_at=2027-01-01T08:29:05+00:00
+V2_SUMMARY generated_at=2027-01-01T08:38:52+00:00
 V2_SUMMARY blood=blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)
 V2_SUMMARY gauntlet=GAUNTLET_REF G01_log_analyzer PASS rc=0
 V2_SUMMARY traps=TRAPS_MINE candidates=4 verified=4 promoted=4 upstream_files=20 calls_failing=1
@@ -9,7 +9,7 @@ V2_GATE audit_examples PASS
 V2_GATE extract_traps PASS
 V2_GATE verify_skill PASS
 V2_GATE smoke_compiler PASS
-V2_GATE blind_gauntlet FAIL :: GAUNTLET_MUTANT G12_api_discovery/m1_uppercase_digit KILLED rc=1 | GAUNTLET_MUTANT G12_api_discovery/m2_hand_rolled_nibble KILLED rc=1 | GAUNTLET refs=10/12 mutants_killed=24/24 kill_rate=100.00%
+V2_GATE blind_gauntlet PASS
 V2_GATE wire_idempotency PASS
 V2_GATE live_eval_status PASS
 V2_GATE examples PASS

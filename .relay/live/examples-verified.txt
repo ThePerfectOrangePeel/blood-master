@@ -1,42 +1,9 @@
-PASS examples/awslc
-  pkg lock exit 0
-  blood test exit 0
-  blood check exit 0
-  blood lint exit 0
-PASS examples/budget_bench
-  blood test exit 0
-  blood check exit 0
-  blood lint exit 0
-  verify.sh exit 0
-PASS examples/clijson
-  blood test exit 0
-  blood check exit 0
-  blood lint exit 0
-PASS examples/effects
-  blood test exit 0
-  blood check exit 0
-  blood lint exit 0
-PASS examples/ffi_align
-  pkg lock exit 0
-  blood test exit 0
-  blood check exit 0
-  blood lint exit 0
-  verify.sh exit 0
-PASS examples/firsttry
-  blood test exit 0
-  blood check exit 0
-  blood lint exit 0
-PASS examples/sealed
-  pkg lock exit 0
-  blood test exit 0
-  blood check exit 0
-  blood lint exit 0
-PASS examples/security
-  blood test exit 0
-  blood check exit 0
-  blood lint exit 0
-PASS examples/verifylog
-  pkg lock exit 0
-  blood test exit 0
-  blood check exit 0
-  blood lint exit 0
+PASS awslc
+PASS budget_bench
+PASS clijson
+PASS effects
+PASS ffi_align
+PASS firsttry
+PASS sealed
+PASS security
+PASS verifylog
