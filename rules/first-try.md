@@ -12,7 +12,7 @@ pub struct TagError {
     pub code: u64
 }
 
-pub fn stamp(x: u64) -> u64 fails { TagError } {
+priv fn stamp(x: u64) -> u64 fails { TagError } {
     if x == 0 { fail TagError { code: 1 } }
     x + 1
 }

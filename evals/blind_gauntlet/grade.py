@@ -108,7 +108,7 @@ def main(argv=None):
     ap.add_argument("--tasks", default="", help="comma-separated task ids")
     ap.add_argument("--write-cold-prompts", action="store_true")
     args = ap.parse_args(argv)
-    tasks = sorted([p for p in GAUNTLET.glob("G[0-9][0-9]") if p.is_dir()])
+    tasks = sorted([p for p in GAUNTLET.glob("G[0-9][0-9]*") if p.is_dir()])
     only = {x.strip() for x in args.tasks.split(",") if x.strip()}
     if only:
         tasks = [t for t in tasks if t.name in only]

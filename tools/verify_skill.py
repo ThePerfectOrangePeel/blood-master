@@ -211,7 +211,7 @@ def check_flags():
                         dead.append(f"{src.relative_to(ROOT)}: subcommand blood pkg {sub} in `{cmd}`")
             for tok in toks[i + 1:]:
                 for part in tok.split("|"):
-                    if not part.startswith("-") or part == "-":
+                    if part in ("-", "--") or not part.startswith("-"):
                         continue
                     flag = part.split("=", 1)[0].rstrip(".,;:)")
                     if flag.startswith("--") or len(flag) == 2:
@@ -251,7 +251,8 @@ def check_versions():
         for i, line in enumerate(src.read_text(errors="replace").splitlines(), 1):
             for m in stale_re.finditer(line):
                 if m.group(1) != pinned and not allow_re.search(line):
-                    hits.append(f"{src.relative_to(ROOT)}:{i}: stale claim {m.group(1)} (pinned {pinned})")    if not re.search(rf"v?{re.escape(pinned)}", SKILL.read_text(errors="replace")):
+                    hits.append(f"{src.relative_to(ROOT)}:{i}: stale claim {m.group(1)} (pinned {pinned})")
+    if not re.search(rf"v?{re.escape(pinned)}", SKILL.read_text(errors="replace")):
         hits.append(f"SKILL.md does not mention pinned {pinned}")
     LIVE.mkdir(parents=True, exist_ok=True)
     (LIVE / "verify-skill-versions.txt").write_text(

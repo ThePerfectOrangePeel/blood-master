@@ -270,7 +270,7 @@ def main(argv=None):
         print(f"LIVE_EVAL status={status}")
         return 0
 
-    tasks = sorted([p for p in GAUNTLET.glob("G[0-9][0-9]") if p.is_dir()])
+    tasks = sorted([p for p in GAUNTLET.glob("G[0-9][0-9]*") if p.is_dir()])
     only = {x.strip() for x in args.tasks.split(",") if x.strip()}
     if only:
         tasks = [t for t in tasks if t.name in only]
