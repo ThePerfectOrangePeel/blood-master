@@ -1,0 +1,20 @@
+namespace security;
+
+priv fn counts(keys: [str]) -> std.SecureMap<str, u64> needs { std.sys.Random } fails { std.sys.IoError } {
+    let m: std.SecureMap<str, u64> = std.SecureMap.new<str, u64>()?
+    for i in 0..keys.len() {
+        let k = keys[i]
+        let cur: u64 = m.get_cloned_str(k) ?? 0
+        m.insert(k.clone(), cur + 1)
+    }
+    m
+}
+
+priv fn consume(mut key: [u8; 32]) -> u64 {
+    let secret: std.crypto.Secret<[u8; 32]> = std.crypto.Secret.from_mut(mut key)
+    let n: u64 = std.crypto.Secret.with_bytes(secret, { b => b.len() })
+    let scratch: [u8; 32] = [1u8; 32]
+    std.mem.volatile_zero(mut scratch)
+    secret.wipe()
+    n
+}

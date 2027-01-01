@@ -1,0 +1,16 @@
+namespace task;
+
+priv fn consume(mut key: [u8; 32]) -> u64 {
+    let secret: std.crypto.Secret<[u8; 32]> = std.crypto.Secret.from_mut(mut key)
+    let n: u64 = std.crypto.Secret.with_bytes(secret, { b => b.len() })
+    let scratch: [u8; 32] = [1u8; 32]
+    std.mem.volatile_zero(mut scratch)
+    secret.wipe()
+    n
+}
+
+test "secret consumed and wiped" {
+    let key: [u8; 32] = [7u8; 32]
+    assert consume(mut key) == 32
+    assert key[0] == 0u8
+}

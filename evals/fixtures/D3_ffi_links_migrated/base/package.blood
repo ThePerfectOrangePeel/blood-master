@@ -1,0 +1,10 @@
+Package {
+    name: "task"
+    deps: [Dep { name: "abi", source: .Blood }]
+    ffi: Ffi {
+        links: [
+            Link { libs: ["m"] }
+            Link { target: "linux-x64", libs: ["m"] }
+        ]
+    }
+}

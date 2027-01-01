@@ -1,0 +1,26 @@
+namespace task;
+
+priv struct Issued {
+    pub token: Vec<u8>
+    pub mac: [u8; 32]
+}
+
+priv fn issue(secret: [u8]) -> Issued needs { std.sys.Random, crypto.Crypto } fails { std.os.Errno, crypto.Error } {
+    let token = std.sys.Random.bytes(32)?
+    let mac = crypto.hmac.sha256(secret, token)?
+    Issued { token: move token, mac }
+}
+
+priv fn verify(secret: [u8], msg: [u8], mac: [u8; 32]) -> bool needs { crypto.Crypto } {
+    let want: [u8; 32] = crypto.hmac.sha256(secret, msg) ?? [0u8; 32]
+    std.crypto.ct_eq(want, mac)
+}
+
+test "awslc hmac token" {
+    provide { std.sys.Random.Live, crypto.awslc.Sys, crypto.awslc.Live } {
+        let issued = issue(b"secret-key")?
+        assert issued.token.len() == 32
+        assert verify(b"secret-key", issued.token, issued.mac)
+        assert !verify(b"other-key", issued.token, issued.mac)
+    }
+}

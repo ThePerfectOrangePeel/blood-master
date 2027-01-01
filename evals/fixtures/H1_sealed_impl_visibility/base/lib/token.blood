@@ -1,0 +1,21 @@
+namespace lib;
+
+@sealed
+pub struct Token {
+    pub id: u64
+}
+
+pub fn Token.new(id: u64) -> Token {
+    Token { id }
+}
+
+@sealed
+pub trait Marker {
+    fn tag(self) -> u64;
+}
+
+pub struct Tag {}
+
+impl Marker for Tag {
+    fn tag(self) -> u64 { 7 }
+}

@@ -256,7 +256,7 @@ def verify_eval_fixtures():
 
 
 def run_eval():
-    rc, out = run("python3 evals/run_eval.py --mode both", timeout=5400)
+    rc, out = run("python3 evals/run_eval.py --mode both", timeout=4200)
     LIVE.mkdir(parents=True, exist_ok=True)
     (LIVE / "eval-run.txt").write_text(out[-12000:])
     print(out.strip()[-3000:])

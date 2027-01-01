@@ -1,0 +1,20 @@
+namespace task;
+
+priv fn counts(keys: [str]) -> Map<str, u64> {
+    let m: Map<str, u64> = Map.new<str, u64>()
+    for i in 0..keys.len() {
+        let k = keys[i]
+        let cur: u64 = m.lookup(k) ?? 0
+        m.insert(k.clone(), cur + 1)
+    }
+    m
+}
+
+test "frequency counts untrusted keys" {
+    provide { std.sys.Random.Live } {
+        let keys: Vec<str> = ["a", "b", "a"]
+        let m = counts(keys)
+        assert m.len() == 2
+        assert m.get("a") == 2
+    }
+}

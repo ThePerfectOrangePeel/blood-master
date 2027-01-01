@@ -1,0 +1,7 @@
+namespace ffialign;
+
+test "portable alignment macro" {
+    let decl = abi.C.c_decl(Option<Aligned32>.None)
+    assert decl.contains("BLOOD_ALIGNAS")
+    assert Aligned32 { value: 7 }.value == 7
+}

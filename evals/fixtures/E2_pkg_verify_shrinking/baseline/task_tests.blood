@@ -1,0 +1,27 @@
+namespace task;
+
+@derive(Eq)
+priv struct Blob { pub data: Vec<u8> }
+
+priv fn encode(b: Blob) -> Vec<u8> {
+    let out: Vec<u8> = Vec.with_capacity<u8>(b.data.len() + 1)
+    out.push(b.data.len().to_u8())
+    out.push_bytes(b.data)
+    move out
+}
+
+priv fn decode(raw: [u8]) -> Blob fails { std.Malformed } {
+    if raw.len() == 0 { fail std.Malformed { at: 0 } }
+    let n: u64 = raw[0].to_u64()
+    if raw.len() != n + 1 { fail std.Malformed { at: 0 } }
+    let copy: Vec<u8> = Vec.with_capacity<u8>(n)
+    for i in 0..n { copy.push(raw[i + 1]) }
+    Blob { data: move copy }
+}
+
+test "codec round-trips with tape" (seed: u64, mut t: std.Tape) {
+    let raw = t.vec<u8>(16) { mut t => t.draw<u8>() }
+    let b = Blob { data: move raw }
+    let back = decode(encode(b)) ?? Blob { data: Vec.new<u8>() }
+    assert back.data == b.data
+}

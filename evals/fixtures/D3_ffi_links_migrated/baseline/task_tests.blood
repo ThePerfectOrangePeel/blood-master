@@ -1,0 +1,18 @@
+namespace task;
+
+@repr(C)
+@align(32)
+@derive(abi.C, Copy)
+pub struct Aligned32 {
+    pub value: u64
+}
+
+@export("task_value")
+pub fn task_value(a: Aligned32) -> u64 {
+    a.value
+}
+
+test "alignment struct exposes value" {
+    let a = Aligned32 { value: 7 }
+    assert a.value == 7
+}

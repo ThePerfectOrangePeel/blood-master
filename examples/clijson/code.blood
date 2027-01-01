@@ -1,0 +1,15 @@
+namespace clijson;
+
+@derive(std.Json, Eq, Show)
+priv struct Point {
+    pub x: i64
+    pub y: i64
+}
+
+@derive(cli.Command)
+priv struct Orbit {
+    @cli.Command(short: "n", help: "how many orbits", default: "1")
+    pub count: u64
+    @cli.Command(positional: true, help: "target name")
+    pub target: str
+}

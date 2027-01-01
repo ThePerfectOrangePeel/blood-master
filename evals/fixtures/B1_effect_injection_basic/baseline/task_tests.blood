@@ -1,0 +1,36 @@
+namespace task;
+
+pub struct StoreError { pub key: str }
+
+pub service Store {
+    fn load(key: str) -> u64 fails { StoreError };
+}
+
+pub service Clock {
+    fn now_ms() -> u64;
+}
+
+pub layer Store.Memory: Store {
+    fn load(key: str) -> u64 fails { StoreError } {
+        if key == "alpha" { return 1 }
+        if key == "beta" { return 2 }
+        fail StoreError { key: key.clone() }
+    }
+}
+
+pub layer Clock.Fixed: Clock {
+    fn now_ms() -> u64 { 42 }
+}
+
+priv fn stamp(key: str) needs { Store, Clock } fails { StoreError } -> u64 {
+    let v = Store.load(key)?
+    Clock.now_ms() + v
+}
+
+test "effect injection with provide layers" {
+    provide { Store.Memory, Clock.Fixed } {
+        assert stamp("alpha")? == 43
+        let bad: bool = try { stamp("nope")?; false } catch { StoreError { .. } => true }
+        assert bad
+    }
+}

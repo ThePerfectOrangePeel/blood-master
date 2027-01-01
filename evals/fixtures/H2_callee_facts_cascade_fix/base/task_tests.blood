@@ -1,0 +1,5 @@
+namespace task;
+
+test "chain result" {
+    assert top(3) == 9
+}

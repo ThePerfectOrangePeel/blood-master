@@ -1,0 +1,28 @@
+namespace task;
+
+priv fn first_copy<T: std.Clone>(v: Vec<T>) -> Option<T> {
+    v.get_cloned(0)
+}
+
+priv fn mark(mut trace: Vec<u64>, value: u64) {
+    trace.push(value)
+}
+
+priv fn guarded(mut trace: Vec<u64>, fail_now: bool) -> u64 fails { NotFound } {
+    defer mark(mut trace, 1)
+    let v: u64 = 10
+    if fail_now { fail NotFound {} }
+    v
+}
+
+test "generic clone and defer cleanup" {
+    let xs: Vec<u64> = [7, 8]
+    assert first_copy(xs) == .Some(7)
+    let names: Vec<str> = ["a"]
+    assert first_copy(names) == .Some("a")
+    let t: Vec<u64> = []
+    let ok = try { guarded(mut t, false)? } catch { NotFound { .. } => 0 }
+    assert ok == 10 && t.len() == 1
+    let bad = try { guarded(mut t, true)? } catch { NotFound { .. } => 0 }
+    assert bad == 0 && t.len() == 2
+}

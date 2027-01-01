@@ -1,0 +1,42 @@
+namespace firsttry;
+
+/// Value part of a `key=value` pair as a borrowed `view str` (no allocation).
+priv fn value_of(pair: str) -> view str {
+    let at: u64 = pair.find("=") ?? pair.len()
+    if at < pair.len() { pair[at + 1..] } else { pair[0..] }
+}
+
+priv fn scale_in_place(mut xs: Vec<u64>, factor: u64) {
+    for x in mut xs { x *= factor }
+}
+
+priv fn doubled(move xs: Vec<u64>) -> Vec<u64> {
+    let out: Vec<u64> = Vec.with_capacity<u64>(xs.len())
+    for x in xs { out.push(x * 2) }
+    move out
+}
+
+/// Joins names with commas.
+priv fn join_names(names: [str]) -> str {
+    let out: str = ""
+    for i in 0..names.len() {
+        if i > 0 { out.push(",") }
+        out.push(names[i])
+    }
+    out
+}
+
+priv fn first_copy<T: std.Clone>(v: Vec<T>) -> Option<T> {
+    v.get_cloned(0)
+}
+
+priv fn mark(mut trace: Vec<u64>, value: u64) {
+    trace.push(value)
+}
+
+priv fn guarded(mut trace: Vec<u64>, fail_now: bool) -> u64 fails { NotFound } {
+    defer mark(mut trace, 1)
+    let v: u64 = 10
+    if fail_now { fail NotFound {} }
+    v
+}

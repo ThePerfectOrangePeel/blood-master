@@ -1,0 +1,22 @@
+namespace effects;
+
+test "effect injection with provide layers" {
+    provide { Store.Memory, Clock.Fixed } {
+        assert stamp("alpha")? == 43
+        let bad: bool = try { stamp("nope")?; false } catch { StoreError { .. } => true }
+        assert bad
+    }
+}
+
+test "exhaustive qualified catch arms" {
+    assert safe("a") == 1
+    assert safe("bad") == 1
+    assert safe("missing") == 0
+}
+
+test "three stage failures handled by catch and default" {
+    assert stage(5) ?? 0 == 10
+    assert relaxed(0) == 0
+    assert relaxed(200) == 0
+    assert (stage(0) ?? 7) == 7
+}

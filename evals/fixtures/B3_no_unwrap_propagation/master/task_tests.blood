@@ -1,0 +1,53 @@
+namespace task;
+
+@derive(Copy, Show)
+priv struct BadInput { pub at: u64 }
+
+@derive(Copy, Show)
+priv enum StoreFault { Missing, Denied }
+
+priv fn stage1(s: str) -> u64 fails { BadInput, StoreFault } {
+    if s.is_empty() { fail .Missing }
+    if s == "denied" { fail StoreFault.Denied }
+    let n: u64 = std.num.parse_u64(s.trim()) ?? 0
+    if n == 0 { fail BadInput { at: 0 } }
+    n
+}
+
+priv fn stage2(n: u64) -> u64 fails { StoreFault } {
+    if n > 100 { fail .Denied }
+    n * 2
+}
+
+priv fn stage3(n: u64) -> u64 fails { BadInput } {
+    if n % 2 == 1 { fail BadInput { at: n } }
+    n + 1
+}
+
+priv fn pipeline(s: str) -> u64 fails { BadInput, StoreFault } {
+    let a = stage1(s)?
+    let b = stage2(a)?
+    stage3(b)?
+}
+
+priv fn relaxed(s: str) -> u64 {
+    try { pipeline(s)? } catch {
+        BadInput { .. } => 0,
+        StoreFault.Missing => 0,
+        StoreFault.Denied => 0,
+    }
+}
+
+priv fn with_default(s: str) -> u64 {
+    stage2(stage1(s) ?? 1) ?? 0
+}
+
+test "three stage fallible chain" {
+    assert pipeline("5")? == 11
+    assert relaxed("denied") == 0
+    assert relaxed("0") == 0
+    assert with_default("denied") == 2
+    assert with_default("5") == 10
+    let opt: Option<u64> = try pipeline("denied")
+    assert opt is .None
+}

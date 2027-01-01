@@ -1,0 +1,25 @@
+namespace task;
+
+priv enum LoadError {
+    Missing { key: str }
+    Corrupt
+}
+
+priv fn load(key: str) -> u64 fails { LoadError } {
+    if key == "a" { return 1 }
+    if key == "bad" { fail .Corrupt }
+    fail .Missing { key: key.clone() }
+}
+
+priv fn safe(key: str) -> u64 {
+    try { load(key)? } catch {
+        LoadError.Missing { .. } => 0,
+        LoadError.Corrupt => 1,
+    }
+}
+
+test "exhaustive qualified catch arms" {
+    assert safe("a") == 1
+    assert safe("bad") == 1
+    assert safe("missing") == 0
+}

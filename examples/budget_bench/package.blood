@@ -1,0 +1,4 @@
+Package {
+    name: "budgetbench"
+    entry: "budgetbench.main"
+}

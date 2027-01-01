@@ -74,19 +74,24 @@ def main():
     # 1. Toolchain facts
     add("## 1. Toolchain facts")
     add("")
-    for line in toolchain.splitlines():
-        if re.search(r"(^blood |clang version|wasm-ld|Mem:|VER=|TOOL=|^total|^[0-9]+$)", line):
-            add(f"- {clean(line, 160)}")
+    tc_lines = toolchain.splitlines()
+    blood_line = next((l for l in tc_lines if l.startswith("blood ")), "blood version unknown")
+    clang_line = next((l for l in tc_lines if "clang version" in l), "clang version unknown")
+    add(f"- {clean(blood_line, 120)}")
+    add(f"- {clean(clang_line, 120)}")
+    _, nproc = sh("nproc")
+    _, mem_gb = sh("free -g | awk '/Mem:/{print $2}'")
+    add(f"- nproc: {clean(nproc, 16)}; RAM: {clean(mem_gb, 16)} GB (<24 GB -> RAM cap)")
     add(
         f"- upstream: `{pin.get('repo', EXPECTED_REPO)}` tag `{pin.get('tag', 'unknown')}` "
-        f"commit `{str(pin.get('commit', 'unknown'))[:12]}`"
+        f"commit `{str(pin.get('commit', 'unknown'))[:12]}` released `{pin.get('released_at', '?')}`"
     )
     add(
         f"- upstream_pin.json: version `{pin.get('version', 'unknown')}`, "
         f"official SKILL.md sha256 `{str(pin.get('official_skill_sha256', 'unknown'))[:16]}…`, "
         f"lines `{pin.get('official_skill_lines', '?')}`"
     )
-    add("- RAM cap: 16 GB runner < 24 GB -> MAX_BUILD_JOBS=2, BLOOD_JOBS=2, sequential `blood load .`")
+    add("- RAM cap applied: MAX_BUILD_JOBS=2, BLOOD_JOBS=2, sequential `blood load .`")
     add("")
 
     # 2. A/B table
@@ -203,8 +208,12 @@ def main():
     for g in gaps[:4]:
         add(f"- gap: {clean(g, 140)}")
     cli_fail = [l for l in cli.splitlines() if l.startswith("  expected ") or l.startswith("FAIL")]
-    add(f"- CLI verification: {clean('fails=' + (re.search(r'fails=(\\d+)', cli).group(1) if re.search(r'fails=(\\d+)', cli) else '?'), 40)}"
-        + (f"; issues: {clean('; '.join(cli_fail[:2]), 80)}" if cli_fail else ""))
+    m_fails = re.search(r"fails=(\d+)", cli)
+    cli_fail_count = m_fails.group(1) if m_fails else "?"
+    add(
+        f"- CLI verification: fails={cli_fail_count}"
+        + (f"; issues: {clean('; '.join(cli_fail[:2]), 80)}" if cli_fail else "")
+    )
     ex_fail = [l for l in examples.splitlines() if l.startswith("FAIL")]
     add(f"- example verification failures: {len(ex_fail)}" + (f" ({clean('; '.join(ex_fail[:2]), 90)})" if ex_fail else ""))
     add("")

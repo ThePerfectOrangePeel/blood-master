@@ -1,0 +1,6 @@
+namespace app;
+
+test "sealed token via constructor" {
+    let t = lib.Token.new(5)
+    assert t.id == 5
+}

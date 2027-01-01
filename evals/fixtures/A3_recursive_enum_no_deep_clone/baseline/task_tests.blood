@@ -1,0 +1,18 @@
+namespace task;
+
+pub enum List {
+    Empty
+    Node { value: u64, next: List }
+}
+
+priv fn sum_list(move xs: List) -> u64 {
+    match move xs {
+        .Empty => 0,
+        .Node { value, next } => value + sum_list(move next),
+    }
+}
+
+test "recursive enum sum" {
+    let root = List.Node { value: 1, next: List.Node { value: 2, next: List.Empty } }
+    assert sum_list(move root) == 3
+}

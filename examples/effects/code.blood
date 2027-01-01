@@ -1,0 +1,66 @@
+namespace effects;
+
+pub struct StoreError { pub key: str }
+
+pub service Store {
+    fn load(key: str) -> u64 fails { StoreError };
+}
+
+pub service Clock {
+    fn now_ms() -> u64;
+}
+
+pub layer Store.Memory: Store {
+    fn load(key: str) -> u64 fails { StoreError } {
+        if key == "alpha" { return 1 }
+        if key == "beta" { return 2 }
+        fail StoreError { key: key.clone() }
+    }
+}
+
+pub layer Clock.Fixed: Clock {
+    fn now_ms() -> u64 { 42 }
+}
+
+priv fn stamp(key: str) -> u64 needs { Store, Clock } fails { StoreError } {
+    let v = Store.load(key)?
+    Clock.now_ms() + v
+}
+
+priv enum LoadError {
+    Missing { key: str }
+    Corrupt
+}
+
+priv fn load(key: str) -> u64 fails { LoadError } {
+    if key == "a" { return 1 }
+    if key == "bad" { fail .Corrupt }
+    fail .Missing { key: key.clone() }
+}
+
+priv fn safe(key: str) -> u64 {
+    try { load(key)? } catch {
+        LoadError.Missing { .. } => 0,
+        LoadError.Corrupt => 1,
+    }
+}
+
+@derive(Copy, Show)
+priv struct BadInput { pub at: u64 }
+
+@derive(Copy, Show)
+priv enum StoreFault { Missing, Denied }
+
+priv fn stage(n: u64) -> u64 fails { BadInput, StoreFault } {
+    if n == 0 { fail BadInput { at: 0 } }
+    if n > 100 { fail StoreFault.Denied }
+    n * 2
+}
+
+priv fn relaxed(n: u64) -> u64 {
+    try { stage(n)? } catch {
+        BadInput { .. } => 0,
+        StoreFault.Missing => 0,
+        StoreFault.Denied => 0,
+    }
+}

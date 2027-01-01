@@ -1,0 +1,8 @@
+Package {
+    name: "task"
+    deps: [Dep { name: "abi", source: .Blood }]
+    ffi: Ffi {
+        common: Link { libs: ["m"] }
+        linux: Link { libs: ["m"] }
+    }
+}

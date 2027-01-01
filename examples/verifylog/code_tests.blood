@@ -1,0 +1,91 @@
+namespace verifylog;
+
+@derive(Eq, Ord, Hash, Copy)
+priv struct QState { pub n: u8 }
+
+@derive(Eq, Ord, Hash, Copy)
+priv enum QAct { Push, Pop }
+
+@derive(Copy)
+priv struct QueueModel { pub cap: u8 }
+
+impl verify.Named<QAct> for QueueModel {
+    fn action_name(_m: Self, a: QAct) -> str {
+        match a { QAct.Push => "push", QAct.Pop => "pop" }
+    }
+}
+
+impl verify.Model<QState, QAct> for QueueModel {
+    fn init(_m: Self, mut out: Vec<QState>) { out.push(QState { n: 0u8 }) }
+    fn actions(m: Self, s: QState, mut out: Vec<QAct>) {
+        if s.n < m.cap { out.push(QAct.Push) }
+        if s.n > 0u8 { out.push(QAct.Pop) }
+    }
+    fn step(m: Self, s: QState, a: QAct) -> Option<QState> {
+        match a {
+            QAct.Push => if s.n < m.cap { .Some(QState { n: s.n + 1u8 }) } else { .None },
+            QAct.Pop => if s.n > 0u8 { .Some(QState { n: s.n - 1u8 }) } else { .None },
+        }
+    }
+    fn check(m: Self, s: QState, mut broken: Vec<verify.FailureId>) {
+        if s.n > m.cap {
+            broken.push(verify.FailureId.invariant("queue", verify.FailureKind.Custom("over-capacity")))
+        }
+    }
+}
+
+@derive(Eq)
+priv struct Blob { pub data: Vec<u8> }
+
+priv fn encode(b: Blob) -> Vec<u8> {
+    let out: Vec<u8> = Vec.with_capacity<u8>(b.data.len() + 1)
+    out.push(b.data.len().to_u8())
+    out.push_bytes(b.data)
+    move out
+}
+
+priv fn decode(raw: [u8]) -> Blob fails { std.Malformed } {
+    if raw.len() == 0 { fail std.Malformed { at: 0 } }
+    let n: u64 = raw[0].to_u64()
+    if raw.len() != n + 1 { fail std.Malformed { at: 0 } }
+    let copy: Vec<u8> = Vec.with_capacity<u8>(n)
+    for i in 0..n { copy.push(raw[i + 1]) }
+    Blob { data: move copy }
+}
+
+priv fn work(id: u64) -> u64 needs { std.Log } {
+    std.Log.with_span("work", [.Uint("id", id)], || -> u64 {
+        std.Log.info("started", [.Uint("id", id)])
+        id + 1
+    })
+}
+
+test "bounded queue model is proved" {
+    let sp = verify.spec<QueueModel, QState, QAct>(QueueModel { cap: 2u8 })
+    let found = sp.try_explore(.{ name: "queue", deadlock: true })
+    let assert .Proved { stats: .Graph { states, .. } } = found.verdict
+    assert states == 3
+}
+
+test "codec round-trips with seeded shrinking" {
+    verify.property(seed: 494, trials: 128) { mut t =>
+        let raw = t.vec<u8>(16) { mut t => t.draw<u8>() }
+        let b = Blob { data: move raw }
+        let back = decode(encode(b)) ?? Blob { data: Vec.new<u8>() }
+        back.data == b.data
+    }
+}
+
+test "logs captured in memory with Log Sim" {
+    provide { std.Log.Sim } {
+        assert work(7) == 8
+        let events = std.sim.Log.events()
+        assert events.len() == 1
+        assert events[0].msg == "started"
+        assert events[0].fields[0] == std.log.OwnedField.uint("id", 7)
+        let spans = std.sim.Log.spans()
+        assert spans.len() == 1
+        assert spans[0].msg == "work"
+        assert spans[0].fields[0] == std.log.OwnedField.uint("id", 7)
+    }
+}

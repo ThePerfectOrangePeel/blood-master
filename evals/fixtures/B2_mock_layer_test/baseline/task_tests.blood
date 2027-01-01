@@ -1,0 +1,18 @@
+namespace task;
+
+priv layer FakeClock(mut offset: u64): std.sys.Clock {
+    fn now() -> u64 { offset }
+}
+
+priv fn load_limit() -> u64 needs { std.sys.Fs, std.sys.Clock } {
+    let text = std.sys.Fs.read_text("limit.txt") ?? ""
+    let n = std.num.parse_u64(text.trim()) ?? 25
+    if std.sys.Clock.now() == 0 { n } else { n + 1 }
+}
+
+test "fake in-memory layers replace host services" {
+    provide { std.sys.MemFs, FakeClock(0) } {
+        std.sys.write_text("limit.txt", "50\n")?
+        assert load_limit() == 50
+    }
+}

@@ -1,0 +1,10 @@
+namespace awslc;
+
+test "aws-lc hmac token" {
+    provide { std.sys.Random.Live, crypto.awslc.Sys, crypto.awslc.Live } {
+        let issued = issue(b"secret-key")?
+        assert issued.token.len() == 32
+        assert verify(b"secret-key", issued.token, issued.mac)
+        assert !verify(b"other-key", issued.token, issued.mac)
+    }
+}

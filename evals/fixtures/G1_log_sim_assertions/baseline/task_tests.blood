@@ -1,0 +1,16 @@
+namespace task;
+
+priv fn work(id: u64) -> u64 needs { std.Log } {
+    std.Log.with_span("work", [.Uint("id", id)], || -> u64 {
+        std.Log.info("started", [.Uint("id", id)])
+        id + 1
+    })
+}
+
+test "logs captured in memory with Log Sim" {
+    provide { std.Log.Null } {
+        assert work(7) == 8
+        let events = std.sim.Log.events()
+        assert events.len() == 1
+    }
+}

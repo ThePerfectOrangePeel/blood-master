@@ -1,0 +1,25 @@
+namespace task;
+
+@derive(std.Json, Eq, Show)
+priv struct Point {
+    pub x: i64
+    pub y: i64
+}
+
+@derive(cli.Command)
+priv struct Orbit {
+    @cli.Command(short: "n", help: "how many orbits", default: "1")
+    pub count: u64
+    @cli.Command(positional: true, help: "target name")
+    pub target: str
+}
+
+test "derived json and cli round-trip" {
+    let p = Point { x: 1, y: 2 }
+    let raw = std.json.encode(p)
+    let decoded = std.json.decode<Point>(raw)?
+    assert decoded == p
+    let parsed = cli.parse<Orbit>(["-n", "3", "luna"])?
+    assert parsed.count == 3
+    assert parsed.target == "luna"
+}

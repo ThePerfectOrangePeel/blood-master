@@ -1,0 +1,27 @@
+namespace task;
+
+priv struct Point {
+    pub x: i64
+    pub y: i64
+}
+
+priv fn encode_point(p: Point) -> str {
+    "{\"x\": ${p.x}, \"y\": ${p.y}}"
+}
+
+priv fn parse_count(args: [str]) -> u64 {
+    let n: u64 = 1
+    for i in 0..args.len() {
+        if args[i] == "-n" && i + 1 < args.len() {
+            n = std.num.parse_u64(args[i + 1]) ?? 1
+        }
+    }
+    n
+}
+
+test "manual json and cli parsing" {
+    let p = Point { x: 1, y: 2 }
+    assert encode_point(p).contains("\"x\": 1")
+    let args: Vec<str> = ["-n", "3", "luna"]
+    assert parse_count(args) == 3
+}

@@ -1,0 +1,22 @@
+namespace task;
+
+priv fn scale_in_place(mut xs: Vec<u64>, factor: u64) {
+    for x in mut xs {
+        x *= factor
+        xs.push(0)
+    }
+}
+
+priv fn doubled(move xs: Vec<u64>) -> Vec<u64> {
+    let out: Vec<u64> = Vec.with_capacity<u64>(xs.len())
+    for x in xs { out.push(x * 2) }
+    move out
+}
+
+test "vector transforms via mut param and move return" {
+    let xs: Vec<u64> = [1, 2, 3]
+    scale_in_place(mut xs, 3)
+    assert xs[0] == 3 && xs[2] == 9
+    let ys = doubled(move xs)
+    assert ys.len() == 3 && ys[1] == 6
+}

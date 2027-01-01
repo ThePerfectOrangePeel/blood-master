@@ -1,0 +1,13 @@
+namespace task;
+
+priv fn value_of(pair: str) -> view str {
+    let at: u64 = pair.find("=") ?? pair.len()
+    if at < pair.len() { pair[at + 1..] } else { pair[0..] }
+}
+
+test "value slice borrows without clone" {
+    let s = "key=value"
+    assert value_of(s) == "value"
+    assert value_of("flag=") == ""
+    assert value_of("plain") == "plain"
+}

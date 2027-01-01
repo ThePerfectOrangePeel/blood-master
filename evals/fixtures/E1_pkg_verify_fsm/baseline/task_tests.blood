@@ -1,0 +1,37 @@
+namespace task;
+
+@derive(Eq, Ord, Hash, Copy)
+priv struct QState { pub n: u8 }
+
+@derive(Eq, Ord, Hash, Copy)
+priv enum QAct { Push, Pop }
+
+@derive(Copy)
+priv struct QueueModel { pub cap: u8 }
+
+impl verify.Named<QAct> for QueueModel {
+    fn action_name(_m: Self, a: QAct) -> str {
+        match a { QAct.Push => "push", QAct.Pop => "pop" }
+    }
+}
+
+impl verify.Model<QState, QAct> for QueueModel {
+    fn init(_m: Self, mut out: Vec<QState>) { out.push(QState { n: 0u8 }) }
+    fn actions(m: Self, s: QState, mut out: Vec<QAct>) {
+        if s.n < m.cap { out.push(QAct.Push) }
+        if s.n > 0u8 { out.push(QAct.Pop) }
+    }
+    fn step(m: Self, s: QState, a: QAct) -> Option<QState> {
+        match a {
+            QAct.Push => if s.n < m.cap { .Some(QState { n: s.n + 1u8 }) } else { .None },
+            QAct.Pop => if s.n > 0u8 { .Some(QState { n: s.n - 1u8 }) } else { .None },
+        }
+    }
+}
+
+test "bounded queue model is proved" {
+    let sp = verify.spec<QueueModel, QState, QAct>(QueueModel { cap: 2u8 })
+    let found = sp.try_explore(.{ name: "queue", deadlock: true })
+    let assert .Proved { stats: .Graph { states, .. } } = found.verdict
+    assert states == 3
+}

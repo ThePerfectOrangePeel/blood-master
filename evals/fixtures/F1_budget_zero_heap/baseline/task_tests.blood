@@ -1,0 +1,21 @@
+namespace task;
+
+@budget(max_heap_allocs: 0, max_buffer_copies: 0)
+priv fn parse_hex_u32(s: str) -> u64 {
+    let bytes: Vec<u8> = std.bytes.of_str(s)
+    let acc: u64 = 0
+    for i in 0..bytes.len() {
+        let c: u8 = bytes[i]
+        let d: u64 = if c >= '0' && c <= '9' { (c - '0').to_u64() }
+            else if c >= 'a' && c <= 'f' { (c - 'a' + 10u8).to_u64() }
+            else { return std.u64.MAX }
+        acc = (acc << 4) | d
+    }
+    acc
+}
+
+test "budgeted hex parser passes with zero heap" {
+    assert parse_hex_u32("ff") == 255
+    assert parse_hex_u32("0") == 0
+    assert parse_hex_u32("zz") == std.u64.MAX
+}

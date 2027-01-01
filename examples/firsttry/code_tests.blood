@@ -1,0 +1,30 @@
+namespace firsttry;
+
+test "view slice borrows" {
+    let s = "key=value"
+    assert value_of(s) == "value"
+    assert value_of("plain") == "plain"
+}
+
+test "vec mut param and move return" {
+    let xs: Vec<u64> = [1, 2, 3]
+    scale_in_place(mut xs, 3)
+    assert xs[0] == 3 && xs[2] == 9
+    let ys = doubled(move xs)
+    assert ys.len() == 3 && ys[1] == 6
+}
+
+test "string building rules" {
+    let names: Vec<str> = ["a", "b"]
+    assert join_names(names) == "a,b"
+}
+
+test "generic clone and defer cleanup" {
+    let xs: Vec<u64> = [7, 8]
+    assert first_copy(xs) == .Some(7)
+    let t: Vec<u64> = []
+    let ok = try { guarded(mut t, false)? } catch { NotFound { .. } => 0 }
+    assert ok == 10 && t.len() == 1
+    let bad = try { guarded(mut t, true)? } catch { NotFound { .. } => 0 }
+    assert bad == 0 && t.len() == 2
+}

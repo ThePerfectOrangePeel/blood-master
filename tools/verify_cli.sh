@@ -18,6 +18,13 @@ if ! blood new _smoke --name smoke >/dev/null 2>&1; then
 fi
 cd _smoke || exit 1
 ENTRY=$(grep -o 'entry: *"[^"]*"' package.blood 2>/dev/null | head -n 1 | sed 's/.*"\(.*\)"/\1/' || true)
+cat > seed_tests.blood <<'EOF'
+namespace smoke
+
+test "seeded sweep" (seed: u64) {
+    assert seed < 64
+}
+EOF
 
 FAILS=0
 
@@ -67,7 +74,7 @@ run_expect 2 test_k_no_match blood test -k zzz_no_match_xyz
 run_ok test_slowest blood test --slowest 5
 run_ok test_engine_vm blood test --engine vm
 run_ok test_all_reaching blood test --all-reaching
-run_any test_seeds blood test --seeds 0:1
+run_ok test_seeds blood test --seeds 0:1
 run_ok map_sig blood map --sig 'std.*'
 run_ok map_sig_text blood map --sig 'std.text.*'
 run_ok show_docs blood show --docs std.text.join

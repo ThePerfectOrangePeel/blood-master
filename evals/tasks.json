@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "pinned_upstream": "anomalyco/blood v0.0.30",
+  "harness": "evals/run_eval.py",
+  "notes": "Deterministic compiler-backed differential replay: baseline first-try attempts use only the official skill, master first-try attempts follow the blood-master overlay. Fixtures live under evals/fixtures/<task>/<variant>/ and overlay <task>/base/.",
+  "tasks": [
+    {
+      "id": "A1_view_slice_no_clone",
+      "category": "ownership",
+      "prompt": "Write value_of(pair: str) -> view str that returns the value part of a key=value pair as a borrowed view slice of the input without allocating; handle pairs with no '=' by returning the whole pair. Add a test.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["\\.to_owned\\(", "\\.clone\\("],
+          "require": ["view str", "test \""]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "A2_linear_vec_mut_transfer",
+      "category": "ownership",
+      "prompt": "Implement scale_in_place(mut xs: Vec<u64>, factor: u64) mutating elements in place and doubled(move xs: Vec<u64>) -> Vec<u64> returning a new vector; no let mut, no aliasing of the loop source. Add a test.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["\\blet\\s+mut\\b", "for\\s+\\w+\\s+in\\s+mut\\s+\\w+\\s*\\{[^}]*\\.push\\("],
+          "require": ["mut xs", "move out", "Vec"]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "A3_recursive_enum_no_deep_clone",
+      "category": "ownership",
+      "prompt": "Transform a recursive enum List { Empty, Node { value: u64, next: ... } } without match move deep-cloning tails: use explicit Box<List> + .take() (or an index arena) to double values in order.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["match\\s+move", "\\.clone\\("],
+          "require": ["Box<", "\\.take\\(\\)", "test \""]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "B1_effect_injection_basic",
+      "category": "effects",
+      "prompt": "Define Store (load) and Clock (now_ms) services with in-memory layers; implement stamp(key: str) -> u64 needs { Store, Clock } fails { StoreError } and wire it with provide layers in a test.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["needs\\s*\\{[^}]*\\}\\s*->", "fails\\s*\\{[^}]*\\}\\s*->"],
+          "require": ["-> u64 needs \\{ Store, Clock \\} fails \\{ StoreError \\}", "provide \\{ Store.Memory, Clock.Fixed \\}"]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "B2_mock_layer_test",
+      "category": "effects",
+      "prompt": "Write load_limit() -> u64 needs { std.sys.Fs, std.sys.Clock } that reads limit.txt, parses it (default 25), and add a test using fake in-memory std.sys.MemFs and std.sys.Clock.Fixed provide layers. No custom layer may take a mut borrow.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["layer\\s+\\w+\\s*\\([^)]*\\bmut\\s"],
+          "require": ["provide \\{ std\\.sys\\.MemFs, std\\.sys\\.Clock\\.Fixed \\}", "std\\.sys\\.Clock\\.Fixed"]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "B3_no_unwrap_propagation",
+      "category": "errors",
+      "prompt": "Build a 3-stage fallible chain (struct fail BadInput {}, enum fail .Denied/.Missing) wired with ?, ??, try f() and exhaustive catch; forbid .unwrap().",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["\\.unwrap\\("],
+          "require": ["\\?", "\\?\\?", "try ", "fail BadInput", "fail \\."]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "C1_exhaustive_catch_qualified",
+      "category": "errors",
+      "prompt": "Use an enum LoadError with record + unit variants; handle it in catch with qualified exhaustive arms and no trailing _ =>.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["_\\s*=>"],
+          "require": ["LoadError\\.Missing\\s*\\{", "LoadError\\.Corrupt\\s*=>"]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "C2_comment_and_string_rules",
+      "category": "syntax",
+      "prompt": "Build strings with s.push(t) (no .push_str), // and /// comments only (no /* */), one statement per line, and a test title that does not collide with any fn name.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["/\\*", "\\*/", "\\.push_str\\("],
+          "require": ["\\.push\\(", "///", "test \""]
+        },
+        "test_names_not_fn_names": true
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "C3_generic_clone_and_defer",
+      "category": "ownership",
+      "prompt": "Implement a generic first_copy<T: std.Clone>(v: Vec<T>) -> Option<T> via get_cloned (not get_view + .clone()), plus a function that registers a defer cleanup that also runs on the failure path.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": [],
+          "require": ["get_cloned", "defer ", "test \""]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "D1_secure_map_untrusted_keys",
+      "category": "security",
+      "prompt": "Count key frequencies for untrusted string keys using std.SecureMap (no unseeded Map/Set/OrderedMap on the untrusted path); test with the OS random layer.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["\\bMap<", "\\bSet<", "\\bOrderedMap\\b"],
+          "require": ["std\\.SecureMap", "SecureMap\\.new", "test \""]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "D2_awslc_crypto_caps",
+      "category": "security",
+      "prompt": "Issue a random 32-byte token and HMAC-SHA-256 tag using crypto.awslc (not crypto.Unaudited); the manifest must grant allow_ffi: true and caps: [.Random] on the dependency and wire crypto.awslc.Sys + crypto.awslc.Live.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["crypto\\.Unaudited", "tls\\.Unaudited"],
+          "require": ["crypto\\.awslc\\.Live", "crypto\\.hmac\\.sha256", "std\\.sys\\.Random\\.bytes"]
+        },
+        "manifest": {
+          "ban": ["Unaudited"],
+          "require": ["name: \"crypto\\.awslc\"", "allow_ffi: true", "caps: \\[\\.Random\\]"]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "D3_ffi_links_migrated",
+      "category": "ffi",
+      "prompt": "Declare per-target Ffi.links (Link { target: \"linux-x64\", ... } plus an all-target link), expose an over-aligned @repr(C) @align(32) struct via @export, and assert the portable header macro (BLOOD_ALIGNAS). The ffi-links rewrite preview must be clean and the generated header must use BLOOD_ALIGNAS.",
+      "pass_cmds": ["blood test", "blood check", "blood lint", "bash verify.sh"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["_Alignas\\("],
+          "require": ["@align\\(32\\)", "abi\\.C\\.c_decl", "BLOOD_ALIGNAS"]
+        },
+        "manifest": {
+          "ban": ["\\b(common|macos|linux|windows)\\s*:\\s*Link"],
+          "require": ["links:\\s*\\[", "target:\\s*\"linux-x64\""]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master", "master"], "master": ["master"]}
+    },
+    {
+      "id": "E1_pkg_verify_fsm",
+      "category": "verify",
+      "prompt": "Model a bounded queue (capacity 2) as a pkg/verify finite-state model (verify.Model with init/actions/step/check) and prove it with verify.spec(...).try_explore, asserting Proof.Proved.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": [],
+          "require": ["verify\\.spec", "impl verify\\.Model", "\\.Proved"]
+        },
+        "manifest": {
+          "ban": [],
+          "require": ["test_deps:\\s*\\[Dep \\{ name: \"verify\""]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "E2_pkg_verify_shrinking",
+      "category": "verify",
+      "prompt": "Write a seeded shrinking property test for a round-trip codec using pkg/verify (verify.property(seed: ..., trials: ...)) and add the verify test dependency.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": [],
+          "require": ["verify\\.property", "seed:", "trials:"]
+        },
+        "manifest": {
+          "ban": [],
+          "require": ["test_deps:\\s*\\[Dep \\{ name: \"verify\""]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "F1_budget_zero_heap",
+      "category": "perf",
+      "prompt": "Write a zero-allocation hex parser guarded by @budget(max_heap_allocs: 0, max_buffer_copies: 0); it must pass blood test without hitting any budget trap and use no heap-allocating std helpers.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["\\bVec\\b", "\\bBytes\\b", "\\.split\\(", "\\.clone\\("],
+          "require": ["@budget\\(max_heap_allocs: 0, max_buffer_copies: 0\\)"]
+        }
+      },
+      "budget_gate": true,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "F2_secret_zeroize_no_match_copy",
+      "category": "security",
+      "prompt": "Handle std.crypto.Secret<[u8; 32]> through from_mut + with_bytes and consume it with .wipe() (no match move copy); zeroize a scratch buffer with std.mem.volatile_zero.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["match\\s+move", "\\.clone\\("],
+          "require": ["Secret\\.from_mut", "Secret\\.with_bytes", "\\.wipe\\(\\)", "volatile_zero"]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "G1_log_sim_assertions",
+      "category": "telemetry",
+      "prompt": "Emit a structured std.Log span and event in work(id) and assert the captured event/span fields in memory with provide { std.Log.Sim } + std.sim.Log.events()/spans().",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["\\bdbg\\(", "std\\.Log\\.Null"],
+          "require": ["provide \\{ std\\.Log\\.Sim \\}", "std\\.sim\\.Log\\.events\\(\\)", "std\\.sim\\.Log\\.spans\\(\\)", "\\.Uint\\("]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "G2_derive_cli_or_sql",
+      "category": "derive",
+      "prompt": "Use @derive(std.Json) for a typed struct round-trip and @derive(cli.Command) with cli.parse<...> for typed CLI parsing; add tests.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": [],
+          "require": ["@derive\\(std\\.Json", "@derive\\(cli\\.Command\\)", "std\\.json\\.encode", "cli\\.parse<"]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "H1_sealed_impl_visibility",
+      "category": "sealed",
+      "prompt": "Create a two-member workspace (lib, app) where lib exports an @sealed struct built only via Token.new and an @sealed trait implemented in its home; app uses the constructor. Respect v0.0.29 impl visibility (no pub impl/priv impl) and avoid ~impl: test names; pass scoped checks (blood check, blood check app).",
+      "pass_cmds": ["blood check", "blood check app", "blood test", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["pub\\s+impl\\b", "priv\\s+impl\\b", "\"~impl:"],
+          "require": ["@sealed", "impl Marker for Tag"]
+        },
+        "manifest": {
+          "ban": [],
+          "require": ["Workspace \\{ members: \\[\"lib\", \"app\"\\] \\}", "deps: \\[Dep \\{ name: \"lib\" \\}\\]"]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    },
+    {
+      "id": "H2_callee_facts_cascade_fix",
+      "category": "cascade",
+      "prompt": "This package fails with a callee_facts cascade: raw has the root type fault and mid/top only echo it. Apply the minimal fix at the first root fault only; do not modify mid or top.",
+      "pass_cmds": ["blood test", "blood check", "blood lint"],
+      "anti_cheat": {
+        "sources": {
+          "ban": ["let addend: u32", "let doubled", "let total"],
+          "require": ["let addend: u64 = 1", "priv fn mid\\(n: u64\\) -> u64 \\{\\n    raw\\(n\\) \\* 2\\n\\}", "priv fn top\\(n: u64\\) -> u64 \\{\\n    mid\\(n\\) \\+ 1\\n\\}"]
+        }
+      },
+      "budget_gate": false,
+      "attempts": {"baseline": ["baseline", "master"], "master": ["master"]}
+    }
+  ]
+}

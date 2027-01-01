@@ -1,0 +1,6 @@
+Package {
+    name: "task"
+    caps: [.Random]
+    deps: [Dep { name: "crypto.awslc", source: .Blood, caps: [.Random] }]
+    grants: [Grant { via: ["crypto.awslc"], source: .Blood, caps: [.Random] }]
+}

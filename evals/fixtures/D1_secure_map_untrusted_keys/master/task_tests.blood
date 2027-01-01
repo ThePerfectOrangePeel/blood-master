@@ -1,0 +1,21 @@
+namespace task;
+
+priv fn counts(keys: [str]) -> std.SecureMap<str, u64> needs { std.sys.Random } fails { std.sys.IoError } {
+    let m: std.SecureMap<str, u64> = std.SecureMap.new<str, u64>()?
+    for i in 0..keys.len() {
+        let k = keys[i]
+        let cur: u64 = m.get_cloned_str(k) ?? 0
+        m.insert(k.clone(), cur + 1)
+    }
+    m
+}
+
+test "frequency counts untrusted keys" {
+    provide { std.sys.Random.Live } {
+        let keys: Vec<str> = ["a", "b", "a"]
+        let m = counts(keys)?
+        assert m.len() == 2
+        assert m.get_cloned_str("a") == .Some(2)
+        assert m.contains_str("b")
+    }
+}

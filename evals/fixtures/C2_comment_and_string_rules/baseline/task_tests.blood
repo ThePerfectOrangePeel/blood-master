@@ -1,0 +1,24 @@
+namespace task;
+
+/* Joins names with commas. */
+priv fn join_names(names: [str]) -> str {
+    let out: str = ""
+    for i in 0..names.len() {
+        if i > 0 { out.push_str(",") }
+        out.push_str(names[i])
+    }
+    out
+}
+
+priv fn describe(n: u64) -> str {
+    let s: str = ""
+    s.push("n=")
+    std.text.push_u64(mut s, n)
+    s
+}
+
+test "join_names" {
+    let names: Vec<str> = ["a", "b"]
+    assert join_names(names) == "a,b"
+    assert describe(42) == "n=42"
+}

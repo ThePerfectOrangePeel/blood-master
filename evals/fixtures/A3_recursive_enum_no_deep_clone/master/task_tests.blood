@@ -1,0 +1,29 @@
+namespace task;
+
+pub enum List {
+    Empty
+    Node { value: u64, next: Box<List> }
+}
+
+priv fn doubled(move xs: List) -> Vec<u64> {
+    let out: Vec<u64> = Vec.new<u64>()
+    let cur: Box<List> = Box.new(move xs)
+    while !cur.is_empty() {
+        let item = cur.take()
+        match move item {
+            .Empty => break,
+            .Node { value, next } => {
+                out.push(value * 2)
+                cur = next
+            },
+        }
+    }
+    move out
+}
+
+test "recursive enum transform with Box take" {
+    let root = List.Node { value: 1, next: Box.new(List.Node { value: 2, next: Box.new(List.Empty) }) }
+    let ys = doubled(move root)
+    assert ys.len() == 2
+    assert ys[0] == 2 && ys[1] == 4
+}

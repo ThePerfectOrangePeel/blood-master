@@ -1,0 +1,7 @@
+namespace budgetbench;
+
+test "budgeted hex parser passes with zero heap" {
+    assert parse_hex_u32("ff") == 255
+    assert parse_hex_u32("0") == 0
+    assert parse_hex_u32("zz") == std.u64.MAX
+}

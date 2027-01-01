@@ -1,0 +1,14 @@
+namespace task;
+
+priv fn raw(n: u64) -> u64 {
+    let addend: u64 = 1
+    n + addend
+}
+
+priv fn mid(n: u64) -> u64 {
+    raw(n) * 2
+}
+
+priv fn top(n: u64) -> u64 {
+    mid(n) + 1
+}
