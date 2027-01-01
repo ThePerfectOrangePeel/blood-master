@@ -1,6 +1,6 @@
 # AUDIT_PACKET — blood-master
 
-Generated: 2027-01-01T07:08:14+00:00
+Generated: 2027-01-01T07:12:04+00:00
 
 ## 1. Toolchain facts
 
@@ -23,13 +23,13 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 | anti-cheat pass % | 0.0% | 100.0% |
 | @budget gate % | 0.0% | 100.0% |
 | blood test/check invocations | 64 | 41 |
-| wall-clock s | 21.56 | 14.37 |
+| wall-clock s | 20.01 | 12.5 |
 
 - `baseline` calls.jsonl: records `97`, doc/guide lookups `0`, repeated doc lookups `0` (context-bloat waste)
-  - slowest: test (1199 ms); test (1193 ms)
+  - slowest: test (1327 ms); test (993 ms)
   - failing: test x16; pkg lock x1
 - `master` calls.jsonl: records `68`, doc/guide lookups `0`, repeated doc lookups `0` (context-bloat waste)
-  - slowest: test (1145 ms); check (869 ms)
+  - slowest: test (990 ms); test (720 ms)
 
 ## 3. Repeated diagnostics & remaining failures
 
@@ -45,15 +45,15 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 
 ## 4. Repo state & rule files
 
-- commit: 4215260 fix: D3 export moves to non-test file; capture H2 cascade diagnostics; audit packet ratchet info
-- ratchet rounds (rules/traps.md, rules/, evals/tasks.json): 4215260 fix: D3 export moves to non-test file; capture H2 cascade diagnostics; audit packet ratchet info
-- last commit stat: .github/workflows/blood-master.yml / 90 +; .gitignore / 4 +; .relay/AUDIT_PACKET.md / 74 +; .relay/SYNC_DELTA.md / 14 +; .relay/live/calls-head.txt / 6 +; .relay/live/cli-verified.txt / 32 +; .relay/live/eval-run.txt / 4 +; .relay/live/examples-verified.txt / 42 +
-- working diff --stat: .relay/live/calls-head.txt / 6 +- .relay/live/eval-run.txt / 5 +- .relay/live/smoke-json.txt / 2 +- .relay/live/toolchai
+- commit: c8cd071 docs: honest H2 cascade note and multi-file probe; packet/sync updates
+- ratchet rounds (rules/traps.md, rules/, evals/tasks.json): c8cd071 docs: honest H2 cascade note and multi-file probe; packet/sync updates
+- last commit stat: .github/workflows/blood-master.yml / 90 +; .gitignore / 4 +; .relay/AUDIT_PACKET.md / 78 +; .relay/SYNC_DELTA.md / 14 +; .relay/live/calls-head.txt / 6 +; .relay/live/cli-verified.txt / 32 +; .relay/live/eval-run.txt / 3 +; .relay/live/examples-verified.txt / 42 +
+- working diff --stat: .relay/live/calls-head.txt / 6 +- .relay/live/eval-run.txt / 4 +- .relay/live/h2-cascade.txt / 39 +++- .relay/live/smoke
 - rules/cli-routing.md: 63 lines, sha256 c156bfa421e6
 - rules/first-try.md: 101 lines, sha256 e8ee60d3375b
 - rules/perf-verify.md: 116 lines, sha256 c45501d61e9a
 - rules/security-ffi.md: 117 lines, sha256 49bde6914641
-- rules/traps.md: 73 lines, sha256 2f7dfb1e7341
+- rules/traps.md: 80 lines, sha256 38d4afd2cd84
 - SKILL.md lines: 60 (<150 gate: PASS)
 
 ## 5. Unverified items & known compiler gaps
