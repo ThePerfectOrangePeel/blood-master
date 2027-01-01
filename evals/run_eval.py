@@ -263,6 +263,10 @@ def eval_attempt(task, variant, timeout_s):
             target = root / rel
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content)
+        # Isolation guard: the workdir is a fresh temp dir; examples/ and the repo root never leak in.
+        leaked = [p.name for p in root.rglob("examples")] if root.is_dir() else []
+        if ROOT in root.parents or leaked:
+            failures.append({"stage": "isolation", "detail": ["examples/ or project root leaked into eval workdir"]})
         if manifest_needs_lock(files) and "package.lock" not in files:
             rc, out, dt = run_cmd("blood pkg lock", root, max(timeout_s, 300))
             pkg_lock_ran = True

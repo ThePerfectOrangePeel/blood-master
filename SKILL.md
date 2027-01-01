@@ -1,7 +1,7 @@
 # blood-master — Compiler-Verified Coding Overlay (`anomalyco/blood`)
 
 > **STOP — DISAMBIGUATION:** This skill is EXCLUSIVELY for **`anomalyco/blood`**
-> (v0.0.29+ systems/UI/Wasm language; pinned upstream in `.relay/upstream_pin.json`).
+> (v0.0.30 pinned in `.relay/upstream_pin.json`; v0.0.29+ rules apply).
 > NEVER use `jkindrix/blood` syntax or Rust syntax.
 
 ## 1. Context Discipline (Hard Rules)
@@ -9,6 +9,8 @@
 - Before writing new helpers, check reuse first:
   `blood pkg search <q>`, `blood pkg info <p>`, `blood map --sig 'std.**'`,
   `blood show --sig|--docs|--callers|--expanded <sym>`, `blood guide <topic>`.
+- Targeted lookups on UNSEEN APIs are expected (not context bloat): one
+  `blood pkg search <q>`, `blood show --docs <sym>`, or `blood guide <topic>` at a time.
 - Read ONLY the single `rules/*.md` file matching your current task or compiler fault.
 
 ## 2. Mandatory Runtime Agent Loop (Every Blood Edit)
@@ -44,9 +46,9 @@
   `match move` deep-clones unboxed recursive tails (use `Box` + `.take()` or index arena).
 - Tests & cleanup: `test "..."` shares the `fn` namespace (distinct names); `defer` runs on
   structured exits (not traps). `@budget` goes on a `fn`, not on a `test`.
-- v0.0.29 deltas: `@sealed` stricter impl visibility (`~impl:` reserved in store keys; no
-  `pub impl`; no `priv impl` with all-public head); scoped `check`/`test`/`build` per-package
-  store heads; `std.Log.Sim` for log tests; `Ffi.links` per-target linking
+- v0.0.29+ deltas (verified on v0.0.30): `@sealed` stricter impl visibility (`~impl:` reserved in
+  store keys; no `pub impl`; no `priv impl` with all-public head); scoped `check`/`test`/`build`
+  per-package store heads; `std.Log.Sim` for log tests; `Ffi.links` per-target linking
   (`blood rewrite --pass ffi-links --apply`); `crypto.awslc` needs `allow_ffi: true` +
   `caps: [.Random]` in `Dep`/`Grant` (`tls.awslc`: `caps: [.Fs, .Random]`);
   `CACHE_FORMAT` 47->52 (re-run `blood load .` after upgrades); headers emit `BLOOD_ALIGNAS(N)`.

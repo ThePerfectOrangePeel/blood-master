@@ -37,7 +37,7 @@ from upstream docs that the harness has not reproduced yet.
 | `blood test` exit 2 | Zero tests matched — target a test file, fix `-k`, or add a seeded test for `--seeds`. |
 | `callee_facts` cascade: `[access] unsupported construct: callee_facts` [UNVERIFIED] | Fix ONLY the first refused root body (stage `[access]` means an ownership/alias fault in the callee); rerun; never patch callers. |
 
-## `callee_facts` cascade procedure
+## `callee_facts` cascade procedure [UNVERIFIED]
 
 1. Run `blood check` once; keep the first diagnostic that is not a `callee_facts` echo.
 2. Fix only that root definition (an ownership fault in the callee leaves it with no `FactsSig`).
@@ -60,11 +60,14 @@ from upstream docs that the harness has not reproduced yet.
 Pre-alpha limitations and upstream doc drift observed against the pinned binary (not hidden
 with invented rules):
 
-- Crypto and TLS are unaudited pre-alpha (`std.crypto`, `crypto.Unaudited`, `BLAKE3`, `bls`,
-  `kzg`, `merkle`, `secp256k1`); use `crypto.awslc` + `tls.awslc` for production paths.
-- No guaranteed tail-call elimination: use a stateful `loop` + `continue(..)` for bounded stack.
-- `match move` on an implicitly recursive (unboxed) enum deep-clones extracted tails; use
-  `Box<T>` + `.take()` or a `Vec` index arena.
+- Crypto/TLS remain unaudited pre-alpha (`crypto.Unaudited` / `tls.Unaudited`).
+- No guaranteed tail-call elimination; use bounded `loop` + `continue`.
+- `match move` on an implicitly recursive unboxed enum deep-clones extracted tails; use
+  `Box` + `.take()` or an index arena.
+- `blood test` runs natively by default; a test file refused at load reports exit 2 (not green).
+- `[lower] unsupported construct: callee_facts` caller echo did NOT reproduce on live v0.0.30
+  (`h2-cascade` showed only the root ownership refusal). Keep it strictly tagged `[UNVERIFIED]`
+  in `rules/traps.md` — do NOT add it to `SKILL.md` or promoted rules.
 - `std.Map` / `std.Set` / `std.OrderedMap` are unseeded (HashDoS risk on untrusted keys): use
   `std.SecureMap`.
 - `@budget` applies to `fn`/`const`, not to `test`; put it on a small private `fn` wrapper.
@@ -72,9 +75,3 @@ with invented rules):
 - No `dyn`, associated types, generic trait methods, `Map.iter()`, or `String`; use enums,
   generics + traits, `for_each`, and `str` / `std.bytes.Bytes`.
 - Traps skip `defer` cleanups (documented); a wipe in `defer` does not run after a trap.
-- `blood test` runs tests natively by default; a test file refused at load reports exit 2 and
-  zero picked tests, which is not green.
-- Upstream docs describe `[lower] unsupported construct: callee_facts` echoes on callers of a
-  refused callee; on v0.0.30 an ownership fault in a callee produced only the root diagnostic
-  (`error: 1 definition(s) refused`) in `blood check` and `blood test` for single-file packages
-  (`[UNVERIFIED]` echo; see `.relay/live/h2-cascade.txt`).

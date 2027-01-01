@@ -226,6 +226,10 @@ def main():
     )
     ex_fail = [l for l in examples.splitlines() if l.startswith("FAIL")]
     add(f"- example verification failures: {len(ex_fail)}" + (f" ({clean('; '.join(ex_fail[:2]), 90)})" if ex_fail else ""))
+    iso = read_text(LIVE / "isolation-check.txt", 400).strip()
+    add(f"- eval isolation: {clean(iso or 'not recorded', 130)}")
+    sync_lines = read_text(LIVE / "sync-check.txt", 400).splitlines()
+    add(f"- sync drift check: {clean(next((l for l in sync_lines if l.startswith('SYNC_CHECK')), 'not recorded'), 110)}")
     add("")
 
     # 6. Paths
@@ -234,6 +238,10 @@ def main():
     add("- `blood-master/` = repository root (overlay skill folder: SKILL.md, rules/, examples/, evals/, tools/)")
     add("- installed skill pointer: `AGENTS.md` + `README.md` (copy/symlink beside official `share/skill/`, e.g. `~/.blood/toolchains/<ver>/share/skills/blood-master`)")
     add("- official skill untouched: `~/.blood/toolchains/<ver>/share/skill/`")
+    wiring = read_text(LIVE / "wiring.txt", 4000)
+    wired = [l for l in wiring.splitlines() if l.startswith("WIRE_OK ")]
+    for w in wired[:4]:
+        add(f"- wired: `{clean(w[len('WIRE_OK '):], 130)}`")
     add("")
 
     if len(lines) > 148:

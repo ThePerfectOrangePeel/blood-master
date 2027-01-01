@@ -325,6 +325,70 @@ def run_eval():
         PROBLEMS.append(f"run_eval.py --mode both exited {rc}")
 
 
+def run_sanity_checks():
+    """Final v0.0.30 sanity: eval isolation, exact report metrics, sync drift detection, wiring."""
+    LIVE.mkdir(parents=True, exist_ok=True)
+    iso = []
+    eval_src = (EVALS / "run_eval.py").read_text()
+    example_lines = [l.strip() for l in eval_src.splitlines() if "examples" in l]
+    fixture_examples = [p.as_posix() for p in FIXTURES.rglob("examples")] if FIXTURES.is_dir() else []
+    temp_lines = [l for l in eval_src.splitlines() if "TemporaryDirectory(" in l]
+    temp_default = len(temp_lines) > 0 and all("dir=" not in l for l in temp_lines)
+    src_ok = all("examples/" in l or "Isolation guard" in l for l in example_lines)
+    iso_ok = (not fixture_examples) and temp_default and src_ok
+    iso.append(
+        f"ISOLATION {'PASS' if iso_ok else 'FAIL'} fixture_examples={len(fixture_examples)} "
+        f"tempdir_default_system_tmp={temp_default} source_examples_refs={len(example_lines)} "
+        f"workdir=system-tmp-outside-repo"
+    )
+    (LIVE / "isolation-check.txt").write_text("\n".join(iso) + "\n")
+    print(iso[0])
+    if not iso_ok:
+        PROBLEMS.append("eval isolation check failed")
+
+    rep = {}
+    try:
+        rep = json.loads((EVALS / "report.json").read_text())
+    except Exception as exc:  # noqa: BLE001
+        PROBLEMS.append(f"cannot read evals/report.json: {exc}")
+    mlines = []
+    for mode in ("baseline", "master"):
+        s = rep.get("modes", {}).get(mode, {}).get("summary", {})
+        mlines.append(
+            f"{mode}: pass@1={s.get('pass_at_1_count')}/{s.get('tasks')} "
+            f"({float(s.get('pass_at_1', 0)) * 100:.1f}%), "
+            f"pass@k={s.get('pass_at_k_count')}/{s.get('tasks')}, "
+            f"avg_iterations={s.get('avg_iterations')}, "
+            f"anti_cheat={float(s.get('anti_cheat_pass_rate', 0)) * 100:.1f}%, "
+            f"budget_gate={float(s.get('budget_gate_pass_rate') or 0) * 100:.1f}%, "
+            f"blood_test_check_cmds={s.get('blood_test_check_invocations')}"
+        )
+    (LIVE / "final-metrics.txt").write_text("\n".join(mlines) + "\n")
+    print("FINAL_METRICS " + " | ".join(mlines))
+
+    rc1, out1 = run("bash tools/sync_blood.sh --check", timeout=120)
+    rc2, out2 = run("bash tools/sync_blood.sh --simulate-drift 0.0.29", timeout=300)
+    sim_path = LIVE / "sync-drift-simulated.md"
+    sim_txt = sim_path.read_text(errors="replace") if sim_path.exists() else ""
+    sim_ok = rc2 == 1 and "Drift actions" in sim_txt and "dry-run rewrite" in sim_txt
+    sync_ok = rc1 == 0 and "drift=0" in out1 and "drift=1" in out2 and sim_ok
+    (LIVE / "sync-check.txt").write_text(
+        f"SYNC_CHECK {'PASS' if sync_ok else 'FAIL'} rc={rc1} sim_rc={rc2}\n{out1.strip()}\n--simulate-drift--\n{out2.strip()}\n"
+        + sim_txt[:1200]
+    )
+    print(f"SYNC_CHECK {'PASS' if sync_ok else 'FAIL'} rc={rc1} sim_rc={rc2}")
+    if not sync_ok:
+        PROBLEMS.append("sync_blood drift detection check failed")
+
+    rcw, outw = run("bash tools/wire_agents.sh", timeout=120)
+    (LIVE / "wiring.txt").write_text(outw)
+    for line in outw.splitlines():
+        if line.startswith(("WIRE_REPO", "WIRE_OK", "WIRE_TEST", "WIRE_SKIP", "WIRE_SUMMARY", "UPSTREAM")):
+            print(line)
+    if rcw != 0:
+        PROBLEMS.append(f"wire_agents.sh exited {rcw}")
+
+
 def make_packet():
     rc, out = run("python3 tools/make_audit_packet.py", timeout=120)
     print(out.strip())
@@ -343,6 +407,7 @@ def main():
     capture_h2_cascade()
     verify_examples()
     run_eval()
+    run_sanity_checks()
     make_packet()
     if PROBLEMS:
         print("\nPROBLEMS:")

@@ -90,3 +90,15 @@ jobs:
             git commit -m "chore: record blood-master verification results [skip ci]"
             git push
           fi
+
+      - name: Tag blood-master-v1 (only on green verification)
+        if: success()
+        run: |
+          git fetch --tags --force || true
+          if git rev-parse -q --verify refs/tags/blood-master-v1 >/dev/null; then
+            echo "tag_exists blood-master-v1 $(git rev-list -n 1 blood-master-v1)"
+          else
+            git tag -a blood-master-v1 -m "blood-master v1: compiler-verified overlay for anomalyco/blood v0.0.30"
+            git push origin refs/tags/blood-master-v1
+            echo "tag_created blood-master-v1 $(git rev-parse HEAD)"
+          fi
