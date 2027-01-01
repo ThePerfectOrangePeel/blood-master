@@ -15,7 +15,7 @@
 [0] test_slowest :: blood test --slowest 5
 [0] test_engine_vm :: blood test --engine vm
 [0] test_all_reaching :: blood test --all-reaching
-[2] test_seeds :: blood test --seeds 0:1
+[0] test_seeds :: blood test --seeds 0:1
 [0] map_sig :: blood map --sig std.*
 [0] map_sig_text :: blood map --sig std.text.*
 [0] show_docs :: blood show --docs std.text.join

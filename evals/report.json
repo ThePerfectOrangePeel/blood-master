@@ -1,0 +1,2555 @@
+{
+  "schema_version": 1,
+  "generated_at": "2027-01-01T06:55:01+00:00",
+  "partial": false,
+  "blood_version": "blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)",
+  "modes": {
+    "baseline": {
+      "tasks": [
+        {
+          "id": "A1_view_slice_no_clone",
+          "category": "ownership",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\ntask.value slice borrows without clone (depth 0, Direct) unprepared\nrefused task.value slice borrows without clone: [check] rejected dot_call: no method `.to_owned` on `str` (task.value_of) at task_tests.blood:5:26 (expr 12)\n --> task_tests.blood:5:26\n  |\n5 |     if at < pair.len() { pair[at + 1..].to_owned() } else { pair[0..].to_owned() }\n  hint: `.to_owned()` converts a `view` (such as `view str`) to an owned value (slices `[T]` use `.to_vec()`); `str` and `s[a..b]` without an expected `view str` have type `str`, and `s[a..b]` still borrows `s`: use `.clone()` (e.g. `s[a..b].clone()`) to own or duplicate it, or omit it when no owned copy is needed\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.value slice borrows without clone: [check] rejected dot_call: no method `.to_owned` on `str` (task.value_of) at task_tests.blood:5:26 (expr 12)",
+                    "hint: `.to_owned()` converts a `view` (such as `view str`) to an owned value (slices `[T]` use `.to_vec()`); `str` and `s[a..b]` without an expected `view str` have type `str`, and `s[a..b]` still borrows `s`: use `.clon",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /\\.to_owned\\(/",
+                    "sources: missing required pattern /view str/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.11
+                }
+              ],
+              "wall_s": 0.11,
+              "pkg_lock": false,
+              "diags": [
+                "refused task.value slice borrows without clone: [check] rejected dot_call: no method `.to_owned` on `str` (task.value_of) at task_tests.blood:5:26 (expr 12)",
+                "hint: `.to_owned()` converts a `view` (such as `view str`) to an owned value (slices `[T]` use `.to_vec()`); `str` and `s[a..b]` without an expected `view str` have type `str`, and `s[a..b]` still borrows `s`: use `.clon",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.33
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.43,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "A2_linear_vec_mut_transfer",
+          "category": "ownership",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": false,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\ntask.vector transforms via mut param and move return (depth 0, Direct) unprepared\nrefused task.vector transforms via mut param and move return: [access] rejected aliased_loop_source: cannot mutate `xs` while iterating over it (borrowed at expr 1) \u2014 collect edits or iterate over a `.clone()` (task:task.scale_in_place) at task_tests.blood:6:9 (expr 8)\n --> task_tests.blood:6:9\n  |\n6 |         xs.push(0)\n at task_tests.blood:4:18 (expr 1): borrows `xs` here\n --> task_tests.blood:4:18\n  |\n4 |     for x in mut xs {\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.vector transforms via mut param and move return: [access] rejected aliased_loop_source: cannot mutate `xs` while iterating over it (borrowed at expr 1) \u2014 collect edits or iterate over a `.clone()` (task:task",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /for\\s+\\w+\\s+in\\s+mut\\s+\\w+\\s*\\{[^}]*\\.push\\(/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.11
+                }
+              ],
+              "wall_s": 0.11,
+              "pkg_lock": false,
+              "diags": [
+                "refused task.vector transforms via mut param and move return: [access] rejected aliased_loop_source: cannot mutate `xs` while iterating over it (borrowed at expr 1) \u2014 collect edits or iterate over a `.clone()` (task:task",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 1,
+                  "out_tail": "query-v2 test scope=workspace\ntask.vector transforms via mut param and move return (depth 0, Direct) native\n  fail cases=1: blood failure: assert failed in task:task.vector transforms via mut param and move return (task_tests.blood:18)\n12 != 6\n\n  rerun: blood test 'task.vector transforms via mut param and move return' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\n",
+                  "diags": [
+                    "fail cases=1: blood failure: assert failed in task:task.vector transforms via mut param and move return (task_tests.blood:18)",
+                    "rerun: blood test 'task.vector transforms via mut param and move return' --engine native",
+                    "listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 1,
+                  "s": 0.33
+                }
+              ],
+              "wall_s": 0.33,
+              "pkg_lock": false,
+              "diags": [
+                "fail cases=1: blood failure: assert failed in task:task.vector transforms via mut param and move return (task_tests.blood:18)",
+                "rerun: blood test 'task.vector transforms via mut param and move return' --engine native",
+                "listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A3_recursive_enum_no_deep_clone",
+          "category": "ownership",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": false,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /match\\s+move/",
+                    "sources: missing required pattern /Box</",
+                    "sources: missing required pattern /\\.take\\(\\)/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.29
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.07
+                }
+              ],
+              "wall_s": 0.38,
+              "pkg_lock": false,
+              "diags": []
+            },
+            {
+              "variant": "master",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /match\\s+move/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.3
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.4,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ]
+        },
+        {
+          "id": "B1_effect_injection_basic",
+          "category": "effects",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\nrefused request: [load] rejected syntax_error: expected braced item body (task_tests.blood) at task_tests.blood:25:69\n  --> task_tests.blood:25:69\n   |\n25 | priv fn stamp(key: str) needs { Store, Clock } fails { StoreError } -> u64 {\n\nlisted=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused request: [load] rejected syntax_error: expected braced item body (task_tests.blood) at task_tests.blood:25:69",
+                    "25 | priv fn stamp(key: str) needs { Store, Clock } fails { StoreError } -> u64 {",
+                    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /fails\\s*\\{[^}]*\\}\\s*->/",
+                    "sources: missing required pattern /-> u64 needs \\{ Store, Clock \\} fails \\{ StoreError \\}/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.21
+                }
+              ],
+              "wall_s": 0.21,
+              "pkg_lock": false,
+              "diags": [
+                "refused request: [load] rejected syntax_error: expected braced item body (task_tests.blood) at task_tests.blood:25:69",
+                "25 | priv fn stamp(key: str) needs { Store, Clock } fails { StoreError } -> u64 {",
+                "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.3
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.39,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "B2_mock_layer_test",
+          "category": "effects",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\ntask.fake in-memory layers replace host services (depth 0, Direct) unprepared\nrefused task.fake in-memory layers replace host services: [check] rejected layer_captures_borrow: a layer cannot capture a `mut` parameter: pass values by `view` (read-only) or `move` (owned by the layer), write a trait whose ops take `mut` explicitly, or hold mutable layer state in a `Mutex<T>` or `Atomic<T>` (task.fake in-memory layers replace host services) at task_tests.blood:14:30 (expr 2)\n  --> task_tests.blood:14:30\n   |\n14 |     provide { std.sys.MemFs, FakeClock(0) } {\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.fake in-memory layers replace host services: [check] rejected layer_captures_borrow: a layer cannot capture a `mut` parameter: pass values by `view` (read-only) or `move` (owned by the layer), write a trait ",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /layer\\s+\\w+\\s*\\([^)]*\\bmut\\s/",
+                    "sources: missing required pattern /provide \\{ std\\.sys\\.MemFs, std\\.sys\\.Clock\\.Fixed \\}/",
+                    "sources: missing required pattern /std\\.sys\\.Clock\\.Fixed/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.14
+                }
+              ],
+              "wall_s": 0.14,
+              "pkg_lock": false,
+              "diags": [
+                "refused task.fake in-memory layers replace host services: [check] rejected layer_captures_borrow: a layer cannot capture a `mut` parameter: pass values by `view` (read-only) or `move` (owned by the layer), write a trait ",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.53
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.63,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "B3_no_unwrap_propagation",
+          "category": "errors",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\ntask.three stage fallible chain (depth 0, Direct) unprepared\nrefused task.three stage fallible chain: [check] rejected unhandled_failure: `task.pipeline` raises `task.BadInput`, `task.StoreFault`, which are not handled here \u2014 write `try ...`, or handle them with `catch` (task.relaxed) at task_tests.blood:34:5 (expr 1)\n  --> task_tests.blood:34:5\n   |\n34 |     pipeline(s).unwrap()\n  hint: propagate it with `expr?` (adding `fails { task.BadInput, task.StoreFault }` to the signature), or handle it here: `try { expr? } catch { task.BadInput { .. } => ... }` (or `expr ?? fallback` for a default). Inside a `test \"...\" { ... }` block no `fails` row is needed: a `?` there fails the test with that error\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.three stage fallible chain: [check] rejected unhandled_failure: `task.pipeline` raises `task.BadInput`, `task.StoreFault`, which are not handled here \u2014 write `try ...`, or handle them with `catch` (task.rela",
+                    "hint: propagate it with `expr?` (adding `fails { task.BadInput, task.StoreFault }` to the signature), or handle it here: `try { expr? } catch { task.BadInput { .. } => ... }` (or `expr ?? fallback` for a default). Inside",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /\\.unwrap\\(/",
+                    "sources: missing required pattern /try /"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.16
+                }
+              ],
+              "wall_s": 0.16,
+              "pkg_lock": false,
+              "diags": [
+                "refused task.three stage fallible chain: [check] rejected unhandled_failure: `task.pipeline` raises `task.BadInput`, `task.StoreFault`, which are not handled here \u2014 write `try ...`, or handle them with `catch` (task.rela",
+                "hint: propagate it with `expr?` (adding `fails { task.BadInput, task.StoreFault }` to the signature), or handle it here: `try { expr? } catch { task.BadInput { .. } => ... }` (or `expr ?? fallback` for a default). Inside",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.3
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.03
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.41,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "C1_exhaustive_catch_qualified",
+          "category": "errors",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\ntask.exhaustive qualified catch arms (depth 0, Direct) unprepared\nrefused task.exhaustive qualified catch arms: [check] rejected unreachable_catch_arm: a pattern in this `catch` arm can never match. If the arms above already cover it, delete it, or the whole arm if nothing else is left of it. Otherwise the error has no such value: check the error's type (task.safe) at task_tests.blood:18:14 (expr 6)\n  --> task_tests.blood:18:14\n   |\n18 |         _ => 0,\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.exhaustive qualified catch arms: [check] rejected unreachable_catch_arm: a pattern in this `catch` arm can never match. If the arms above already cover it, delete it, or the whole arm if nothing else is left",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /_\\s*=>/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.26
+                }
+              ],
+              "wall_s": 0.26,
+              "pkg_lock": false,
+              "diags": [
+                "refused task.exhaustive qualified catch arms: [check] rejected unreachable_catch_arm: a pattern in this `catch` arm can never match. If the arms above already cover it, delete it, or the whole arm if nothing else is left",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.42
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.51,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "C2_comment_and_string_rules",
+          "category": "syntax",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\nrefused request: [load] rejected syntax_error: Blood has no `/*` block comments; write each line as a `//` comment (task_tests.blood) at task_tests.blood:3:1\n --> task_tests.blood:3:1\n  |\n3 | /* Joins names with commas. */\n\nlisted=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused request: [load] rejected syntax_error: Blood has no `/*` block comments; write each line as a `//` comment (task_tests.blood) at task_tests.blood:3:1",
+                    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern //\\*/",
+                    "sources: banned pattern /\\*//",
+                    "sources: banned pattern /\\.push_str\\(/",
+                    "sources: missing required pattern /////",
+                    "sources: test title clashes fn name: ['join_names']"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.21
+                }
+              ],
+              "wall_s": 0.21,
+              "pkg_lock": false,
+              "diags": [
+                "refused request: [load] rejected syntax_error: Blood has no `/*` block comments; write each line as a `//` comment (task_tests.blood) at task_tests.blood:3:1",
+                "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.3
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.39,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "C3_generic_clone_and_defer",
+          "category": "ownership",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\ntask.generic clone and defer cleanup (depth 0, Direct) unprepared\nrefused task.generic clone and defer cleanup: [check] rejected type_mismatch: expected `T`, found `view T`; the field takes the base type and the value is a view of it: respell the value's own declaration to the base type, or call `.to_owned()` if cloneable to copy it into an owned value (task.first_copy) at task_tests.blood:5:27 (expr 5)\n --> task_tests.blood:5:27\n  |\n5 |         .Some(x) => .Some(x.clone()),\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.generic clone and defer cleanup: [check] rejected type_mismatch: expected `T`, found `view T`; the field takes the base type and the value is a view of it: respell the value's own declaration to the base typ",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: missing required pattern /get_cloned/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.11
+                }
+              ],
+              "wall_s": 0.11,
+              "pkg_lock": false,
+              "diags": [
+                "refused task.generic clone and defer cleanup: [check] rejected type_mismatch: expected `T`, found `view T`; the field takes the base type and the value is a view of it: respell the value's own declaration to the base typ",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.3
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.06
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.44,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "D1_secure_map_untrusted_keys",
+          "category": "security",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\ntask.frequency counts untrusted keys (depth 0, Direct) unprepared\nrefused task.frequency counts untrusted keys: [check] rejected unhandled_failure: `std.Map.get` raises `std.NotFound`, which is not handled here \u2014 write `try ...`, or handle them with `catch` (task.frequency counts untrusted keys) at task_tests.blood:18:16 (expr 18)\n  --> task_tests.blood:18:16\n   |\n18 |         assert m.get(\"a\") == 2\n  hint: propagate it with `expr?` (adding `fails { std.NotFound }` to the signature), or handle it here: `try { expr? } catch { std.NotFound { .. } => ... }` (or `expr ?? fallback` for a default). Inside a `test \"...\" { ... }` block no `fails` row is needed: a `?` there fails the test with that error\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.frequency counts untrusted keys: [check] rejected unhandled_failure: `std.Map.get` raises `std.NotFound`, which is not handled here \u2014 write `try ...`, or handle them with `catch` (task.frequency counts untru",
+                    "hint: propagate it with `expr?` (adding `fails { std.NotFound }` to the signature), or handle it here: `try { expr? } catch { std.NotFound { .. } => ... }` (or `expr ?? fallback` for a default). Inside a `test \"...\" { ..",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /\\bMap</",
+                    "sources: missing required pattern /std\\.SecureMap/",
+                    "sources: missing required pattern /SecureMap\\.new/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.12
+                }
+              ],
+              "wall_s": 0.12,
+              "pkg_lock": false,
+              "diags": [
+                "refused task.frequency counts untrusted keys: [check] rejected unhandled_failure: `std.Map.get` raises `std.NotFound`, which is not handled here \u2014 write `try ...`, or handle them with `catch` (task.frequency counts untru",
+                "hint: propagate it with `expr?` (adding `fails { std.NotFound }` to the signature), or handle it here: `try { expr? } catch { std.NotFound { .. } => ... }` (or `expr ?? fallback` for a default). Inside a `test \"...\" { ..",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.39
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.48,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "D2_awslc_crypto_caps",
+          "category": "security",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": false,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "pkg_lock",
+                  "cmd": "blood pkg lock",
+                  "exit": 1,
+                  "out_tail": "pkg: ./package.blood: 5:14: 'via' wants the dependency chain from a root Dep to the approved package: at least two names\n"
+                },
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\nrefused request: /tmp/bm-D2_awslc_crypto_caps-3cjmj071/package.blood: 5:14: 'via' wants the dependency chain from a root Dep to the approved package: at least two names\nlisted=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused request: /tmp/bm-D2_awslc_crypto_caps-3cjmj071/package.blood: 5:14: 'via' wants the dependency chain from a root Dep to the approved package: at least two names",
+                    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /crypto\\.Unaudited/",
+                    "sources: missing required pattern /crypto\\.awslc\\.Live/",
+                    "manifest: missing required pattern /allow_ffi: true/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 1,
+                  "s": 0.0
+                },
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.09
+                }
+              ],
+              "wall_s": 0.09,
+              "pkg_lock": true,
+              "diags": [
+                "refused request: /tmp/bm-D2_awslc_crypto_caps-3cjmj071/package.blood: 5:14: 'via' wants the dependency chain from a root Dep to the approved package: at least two names",
+                "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\ntask.awslc hmac token (depth 0, Direct) unprepared\nrefused task.awslc hmac token: [check] rejected undeclared_dep: `crypto.Error` belongs to package `crypto`, which package `task`'s `package.blood` does not list in `deps` or `test_deps`: declare a `Dep` for `crypto` with its `source` (task.issue) (in task_tests.blood:8:1)\n[check] rejected undeclared_dep: `crypto.Crypto` belongs to package `crypto`, which package `task`'s `package.blood` does not list in `deps` or `test_deps`: declare a `Dep` for `crypto` with its `source` (task.verify) (in task_tests.blood:14:1)\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.awslc hmac token: [check] rejected undeclared_dep: `crypto.Error` belongs to package `crypto`, which package `task`'s `package.blood` does not list in `deps` or `test_deps`: declare a `Dep` for `crypto` with",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.54
+                },
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.86
+                }
+              ],
+              "wall_s": 1.4,
+              "pkg_lock": true,
+              "diags": [
+                "refused task.awslc hmac token: [check] rejected undeclared_dep: `crypto.Error` belongs to package `crypto`, which package `task`'s `package.blood` does not list in `deps` or `test_deps`: declare a `Dep` for `crypto` with",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D3_ffi_links_migrated",
+          "category": "ffi",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": false,
+          "iterations": 3,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "note: test verdict cache disabled for .: native link inputs could not be resolved\nquery-v2 test scope=workspace\ntask.alignment struct exposes value (depth 0, Direct) native\nrefused task.alignment struct exposes value: package.blood: ffi.symbols does not admit C symbol task_value (named in task_tests.blood)\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.alignment struct exposes value: package.blood: ffi.symbols does not admit C symbol task_value (named in task_tests.blood)",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: missing required pattern /abi\\.C\\.c_decl/",
+                    "sources: missing required pattern /BLOOD_ALIGNAS/",
+                    "manifest: banned pattern /\\b(common|macos|linux|windows)\\s*:\\s*Link/",
+                    "manifest: missing required pattern /links:\\s*\\[/",
+                    "manifest: missing required pattern /target:\\s*\"linux-x64\"/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.32
+                },
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.38
+                }
+              ],
+              "wall_s": 0.71,
+              "pkg_lock": true,
+              "diags": [
+                "refused task.alignment struct exposes value: package.blood: ffi.symbols does not admit C symbol task_value (named in task_tests.blood)",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "note: test verdict cache disabled for .: native link inputs could not be resolved\nquery-v2 test scope=workspace\ntask.portable alignment macro (depth 0, Direct) native\nrefused task.portable alignment macro: package.blood: ffi.symbols does not admit C symbol task_value (named in task_tests.blood)\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.portable alignment macro: package.blood: ffi.symbols does not admit C symbol task_value (named in task_tests.blood)",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.42
+                },
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.96
+                }
+              ],
+              "wall_s": 1.38,
+              "pkg_lock": true,
+              "diags": [
+                "refused task.portable alignment macro: package.blood: ffi.symbols does not admit C symbol task_value (named in task_tests.blood)",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "note: test verdict cache disabled for .: native link inputs could not be resolved\nquery-v2 test scope=workspace\ntask.portable alignment macro (depth 0, Direct) native\nrefused task.portable alignment macro: package.blood: ffi.symbols does not admit C symbol task_value (named in task_tests.blood)\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.portable alignment macro: package.blood: ffi.symbols does not admit C symbol task_value (named in task_tests.blood)",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.35
+                },
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.91
+                }
+              ],
+              "wall_s": 1.26,
+              "pkg_lock": true,
+              "diags": [
+                "refused task.portable alignment macro: package.blood: ffi.symbols does not admit C symbol task_value (named in task_tests.blood)",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "E1_pkg_verify_fsm",
+          "category": "verify",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\nrefused request: [load] rejected unbound_name: verify.Named (task_tests.blood) at task_tests.blood:12:6\n  --> task_tests.blood:12:6\n   |\n12 | impl verify.Named<QAct> for QueueModel {\n[load] rejected unbound_name: verify.Model (task_tests.blood) at task_tests.blood:18:6\n  --> task_tests.blood:18:6\n   |\n18 | impl verify.Model<QState, QAct> for QueueModel {\n[load] rejected unbound_name: verify (task_tests.blood) at task_tests.blood:33:14\n  --> task_tests.blood:33:14\n   |\n33 |     let sp = verify.spec<QueueModel, QState, QAct>(QueueModel { cap: 2u8 })\n\nlisted=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused request: [load] rejected unbound_name: verify.Named (task_tests.blood) at task_tests.blood:12:6",
+                    "[load] rejected unbound_name: verify.Model (task_tests.blood) at task_tests.blood:18:6",
+                    "[load] rejected unbound_name: verify (task_tests.blood) at task_tests.blood:33:14",
+                    "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "manifest: missing required pattern /test_deps:\\s*\\[Dep \\{ name: \"verify\"/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.26
+                }
+              ],
+              "wall_s": 0.26,
+              "pkg_lock": false,
+              "diags": [
+                "refused request: [load] rejected unbound_name: verify.Named (task_tests.blood) at task_tests.blood:12:6",
+                "[load] rejected unbound_name: verify.Model (task_tests.blood) at task_tests.blood:18:6",
+                "[load] rejected unbound_name: verify (task_tests.blood) at task_tests.blood:33:14",
+                "listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.43
+                },
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.62
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.33
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.09
+                }
+              ],
+              "wall_s": 1.47,
+              "pkg_lock": true,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "E2_pkg_verify_shrinking",
+          "category": "verify",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: missing required pattern /verify\\.property/",
+                    "sources: missing required pattern /trials:/",
+                    "manifest: missing required pattern /test_deps:\\s*\\[Dep \\{ name: \"verify\"/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.37
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.03
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.48,
+              "pkg_lock": false,
+              "diags": []
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.37
+                },
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.53
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.32
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.09
+                }
+              ],
+              "wall_s": 1.31,
+              "pkg_lock": true,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "F1_budget_zero_heap",
+          "category": "perf",
+          "budget_gate": true,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": false,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 1,
+                  "out_tail": "query-v2 test scope=workspace\ntask.budgeted hex parser passes with zero heap (depth 0, Direct) native\n  fail cases=1: blood trap: heap_budget_exceeded in std.Vec.with_capacity at std/vec.blood:172\nbacktrace:\n  #0 __blood_rt_trap (0x56344bea4611)\n  #1 std.rt.buf_resize_aligned (0x56344bed1dd6)\n  #2 std.rt.buf_regrow_u8_val_slow (0x56344bec5807)\n  #3 std.rt.buf_regrow_u8_val (0x56344becc41f)\n  #4 std.Vec.with_capacity_9eb0a184c75d029329d968faf841475f8be88ea1a1 (0x56344beb8dde)\n  #5 std.bytes.Bytes.with_capacity (0x56344bed7304)\n  #6 std.bytes.of_str (0x56344beba851)\n  #7 task_task.parse_hex_u32 (0x56344bea826e)\n  #8 task_task.budgeted_hex_parser_passes_with_zero_heap (0x56344bea7f6e)\n  #9 entry.report (0x56344bea846b)\n  #10 main (0x56344bea87f8)\n  #11 0x7f206702a1c9\n  #12 0x7f206702a28a\n  #13 _start (0x56344bea4464)\n\n  rerun: blood test 'task.budgeted hex parser passes with zero heap' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\n",
+                  "diags": [
+                    "fail cases=1: blood trap: heap_budget_exceeded in std.Vec.with_capacity at std/vec.blood:172",
+                    "#0 __blood_rt_trap (0x56344bea4611)",
+                    "rerun: blood test 'task.budgeted hex parser passes with zero heap' --engine native",
+                    "listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /\\bVec\\b/"
+                  ]
+                },
+                {
+                  "stage": "budget",
+                  "detail": [
+                    "budget trap hit"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 1,
+                  "s": 0.29
+                }
+              ],
+              "wall_s": 0.29,
+              "pkg_lock": false,
+              "diags": [
+                "fail cases=1: blood trap: heap_budget_exceeded in std.Vec.with_capacity at std/vec.blood:172",
+                "#0 __blood_rt_trap (0x56344bea4611)",
+                "rerun: blood test 'task.budgeted hex parser passes with zero heap' --engine native",
+                "listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.29
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.38,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "F2_secret_zeroize_no_match_copy",
+          "category": "security",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\ntask.secret consumed and wiped (depth 0, Direct) unprepared\nrefused task.secret consumed and wiped: [access] rejected linear_not_consumed: linear value must be consumed before scope exit (task:task.consume) at task_tests.blood:5:62 (expr 7)\n --> task_tests.blood:5:62\n  |\n5 |     let n: u64 = std.crypto.Secret.with_bytes(secret, { b => b.len() })\n at task_tests.blood:5:47 (expr 5): bound here\n --> task_tests.blood:5:47\n  |\n5 |     let n: u64 = std.crypto.Secret.with_bytes(secret, { b => b.len() })\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.secret consumed and wiped: [access] rejected linear_not_consumed: linear value must be consumed before scope exit (task:task.consume) at task_tests.blood:5:62 (expr 7)",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: missing required pattern /Secret\\.from_mut/",
+                    "sources: missing required pattern /\\.wipe\\(\\)/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.13
+                }
+              ],
+              "wall_s": 0.13,
+              "pkg_lock": false,
+              "diags": [
+                "refused task.secret consumed and wiped: [access] rejected linear_not_consumed: linear value must be consumed before scope exit (task:task.consume) at task_tests.blood:5:62 (expr 7)",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.3
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.4,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "G1_log_sim_assertions",
+          "category": "telemetry",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\ntask.logs captured in memory with Log Sim (depth 0, Direct) unprepared\nrefused task.logs captured in memory with Log Sim: [check] rejected service_wiring: this call needs `std.sim.Log`, which the enclosing definition does not hold \u2014 write `needs { std.sim.Log }` on it, or provide it at the root (task.logs captured in memory with Log Sim) at task_tests.blood:13:22 (expr 9)\n  --> task_tests.blood:13:22\n   |\n13 |         let events = std.sim.Log.events()\n  hint: add `needs { std.sim.Log }` after the return type (`fn f(...) -> R needs { std.sim.Log }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.logs captured in memory with Log Sim: [check] rejected service_wiring: this call needs `std.sim.Log`, which the enclosing definition does not hold \u2014 write `needs { std.sim.Log }` on it, or provide it at the ",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /std\\.Log\\.Null/",
+                    "sources: missing required pattern /provide \\{ std\\.Log\\.Sim \\}/",
+                    "sources: missing required pattern /std\\.sim\\.Log\\.spans\\(\\)/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.1
+                }
+              ],
+              "wall_s": 0.1,
+              "pkg_lock": false,
+              "diags": [
+                "refused task.logs captured in memory with Log Sim: [check] rejected service_wiring: this call needs `std.sim.Log`, which the enclosing definition does not hold \u2014 write `needs { std.sim.Log }` on it, or provide it at the ",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.42
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.52,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "G2_derive_cli_or_sql",
+          "category": "derive",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: missing required pattern /@derive\\(std\\.Json/",
+                    "sources: missing required pattern /@derive\\(cli\\.Command\\)/",
+                    "sources: missing required pattern /std\\.json\\.encode/",
+                    "sources: missing required pattern /cli\\.parse</"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.33
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.42,
+              "pkg_lock": false,
+              "diags": []
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.71
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.14
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.93,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "H1_sealed_impl_visibility",
+          "category": "sealed",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": false,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood check",
+                  "exit": 1,
+                  "out_tail": "[load] rejected syntax_error: `self` is not a name here: a method names its receiver like any parameter, `fn P.get(p: P) -> u64 { p.x }` (lib/token.blood) at lib/token.blood:14:12\n  --> lib/token.blood:14:12\n   |\n14 |     fn tag(self) -> u64;\nroot cause: 1 file failed to parse (1 unbound_name reference hidden; may be downstream); fix the parse error first (pass --all-errors to show all)\n",
+                  "diags": [
+                    "[load] rejected syntax_error: `self` is not a name here: a method names its receiver like any parameter, `fn P.get(p: P) -> u64 { p.x }` (lib/token.blood) at lib/token.blood:14:12",
+                    "root cause: 1 file failed to parse (1 unbound_name reference hidden; may be downstream); fix the parse error first (pass --all-errors to show all)"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /pub\\s+impl\\b/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.0
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 1,
+                  "s": 0.21
+                }
+              ],
+              "wall_s": 0.21,
+              "pkg_lock": true,
+              "diags": [
+                "[load] rejected syntax_error: `self` is not a name here: a method names its receiver like any parameter, `fn P.get(p: P) -> u64 { p.x }` (lib/token.blood) at lib/token.blood:14:12",
+                "root cause: 1 file failed to parse (1 unbound_name reference hidden; may be downstream); fix the parse error first (pass --all-errors to show all)"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood check",
+                  "exit": 1,
+                  "out_tail": "[load] rejected syntax_error: `self` is not a name here: a method names its receiver like any parameter, `fn P.get(p: P) -> u64 { p.x }` (lib/token.blood) at lib/token.blood:14:12\n  --> lib/token.blood:14:12\n   |\n14 |     fn tag(self) -> u64;\nroot cause: 1 file failed to parse (1 unbound_name reference hidden; may be downstream); fix the parse error first (pass --all-errors to show all)\n",
+                  "diags": [
+                    "[load] rejected syntax_error: `self` is not a name here: a method names its receiver like any parameter, `fn P.get(p: P) -> u64 { p.x }` (lib/token.blood) at lib/token.blood:14:12",
+                    "root cause: 1 file failed to parse (1 unbound_name reference hidden; may be downstream); fix the parse error first (pass --all-errors to show all)"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.0
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 1,
+                  "s": 0.21
+                }
+              ],
+              "wall_s": 0.21,
+              "pkg_lock": true,
+              "diags": [
+                "[load] rejected syntax_error: `self` is not a name here: a method names its receiver like any parameter, `fn P.get(p: P) -> u64 { p.x }` (lib/token.blood) at lib/token.blood:14:12",
+                "root cause: 1 file failed to parse (1 unbound_name reference hidden; may be downstream); fix the parse error first (pass --all-errors to show all)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "H2_callee_facts_cascade_fix",
+          "category": "cascade",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": true,
+          "iterations": 2,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "baseline",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\ntask.chain result (depth 0, Direct) unprepared\nrefused task.chain result: [check] rejected type_mismatch: expected `u64`, found `u32`: convert it with `.to_u64()` (task.raw) at task.blood:5:5 (expr 2)\n --> task.blood:5:5\n  |\n5 |     n + addend\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.chain result: [check] rejected type_mismatch: expected `u64`, found `u32`: convert it with `.to_u64()` (task.raw) at task.blood:5:5 (expr 2)",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                },
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /let addend: u32/",
+                    "sources: banned pattern /let doubled/",
+                    "sources: banned pattern /let total/",
+                    "sources: missing required pattern /let addend: u64 = 1/",
+                    "sources: missing required pattern /priv fn mid\\(n: u64\\) -> u64 \\{\\n    raw\\(n\\) \\* 2\\n\\}/",
+                    "sources: missing required pattern /priv fn top\\(n: u64\\) -> u64 \\{\\n    mid\\(n\\) \\+ 1\\n\\}/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.11
+                }
+              ],
+              "wall_s": 0.11,
+              "pkg_lock": false,
+              "diags": [
+                "refused task.chain result: [check] rejected type_mismatch: expected `u64`, found `u32`: convert it with `.to_u64()` (task.raw) at task.blood:5:5 (expr 2)",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            },
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.28
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.07
+                }
+              ],
+              "wall_s": 0.37,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        }
+      ],
+      "summary": {
+        "tasks": 20,
+        "pass_at_1": 0.0,
+        "pass_at_1_count": 0,
+        "pass_at_k": 0.75,
+        "pass_at_k_count": 15,
+        "avg_iterations": 2.05,
+        "blood_test_check_invocations": 60,
+        "anti_cheat_pass_rate": 0.0,
+        "budget_gate_tasks": 1,
+        "budget_gate_pass_rate": 0.0,
+        "wall_s": 18.71,
+        "calls": {
+          "records": 88,
+          "slowest": [
+            {
+              "cmd": "test",
+              "ms": 943,
+              "exit": 2
+            },
+            {
+              "cmd": "test",
+              "ms": 897,
+              "exit": 2
+            },
+            {
+              "cmd": "test",
+              "ms": 855,
+              "exit": 2
+            },
+            {
+              "cmd": "test",
+              "ms": 700,
+              "exit": 0
+            },
+            {
+              "cmd": "test",
+              "ms": 602,
+              "exit": 0
+            },
+            {
+              "cmd": "pkg lock",
+              "ms": 533,
+              "exit": 0
+            },
+            {
+              "cmd": "test",
+              "ms": 517,
+              "exit": 0
+            },
+            {
+              "cmd": "test",
+              "ms": 511,
+              "exit": 0
+            }
+          ],
+          "doc_lookup_calls": 0,
+          "repeated_doc_lookups": {},
+          "failing_commands": {
+            "test": 20,
+            "pkg lock": 1,
+            "check": 2
+          }
+        }
+      }
+    },
+    "master": {
+      "tasks": [
+        {
+          "id": "A1_view_slice_no_clone",
+          "category": "ownership",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.28
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.37,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "A2_linear_vec_mut_transfer",
+          "category": "ownership",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": false,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 1,
+                  "out_tail": "query-v2 test scope=workspace\ntask.vector transforms via mut param and move return (depth 0, Direct) native\n  fail cases=1: blood failure: assert failed in task:task.vector transforms via mut param and move return (task_tests.blood:18)\n12 != 6\n\n  rerun: blood test 'task.vector transforms via mut param and move return' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\n",
+                  "diags": [
+                    "fail cases=1: blood failure: assert failed in task:task.vector transforms via mut param and move return (task_tests.blood:18)",
+                    "rerun: blood test 'task.vector transforms via mut param and move return' --engine native",
+                    "listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 1,
+                  "s": 0.26
+                }
+              ],
+              "wall_s": 0.26,
+              "pkg_lock": false,
+              "diags": [
+                "fail cases=1: blood failure: assert failed in task:task.vector transforms via mut param and move return (task_tests.blood:18)",
+                "rerun: blood test 'task.vector transforms via mut param and move return' --engine native",
+                "listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A3_recursive_enum_no_deep_clone",
+          "category": "ownership",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": false,
+          "iterations": 1,
+          "anti_cheat_pass_first": false,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "anti_cheat",
+                  "detail": [
+                    "sources: banned pattern /match\\s+move/"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.26
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.36,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ]
+        },
+        {
+          "id": "B1_effect_injection_basic",
+          "category": "effects",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.32
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.04
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.07
+                }
+              ],
+              "wall_s": 0.44,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "B2_mock_layer_test",
+          "category": "effects",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.48
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.58,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "B3_no_unwrap_propagation",
+          "category": "errors",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.29
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.03
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.39,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "C1_exhaustive_catch_qualified",
+          "category": "errors",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.27
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.07
+                }
+              ],
+              "wall_s": 0.36,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "C2_comment_and_string_rules",
+          "category": "syntax",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.28
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.37,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "C3_generic_clone_and_defer",
+          "category": "ownership",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.27
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.37,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "D1_secure_map_untrusted_keys",
+          "category": "security",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.3
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.4,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "D2_awslc_crypto_caps",
+          "category": "security",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": false,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "query-v2 test scope=workspace\ntask.awslc hmac token (depth 0, Direct) unprepared\nrefused task.awslc hmac token: [check] rejected undeclared_dep: `crypto.Error` belongs to package `crypto`, which package `task`'s `package.blood` does not list in `deps` or `test_deps`: declare a `Dep` for `crypto` with its `source` (task.issue) (in task_tests.blood:8:1)\n[check] rejected undeclared_dep: `crypto.Crypto` belongs to package `crypto`, which package `task`'s `package.blood` does not list in `deps` or `test_deps`: declare a `Dep` for `crypto` with its `source` (task.verify) (in task_tests.blood:14:1)\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.awslc hmac token: [check] rejected undeclared_dep: `crypto.Error` belongs to package `crypto`, which package `task`'s `package.blood` does not list in `deps` or `test_deps`: declare a `Dep` for `crypto` with",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.35
+                },
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.28
+                }
+              ],
+              "wall_s": 0.62,
+              "pkg_lock": true,
+              "diags": [
+                "refused task.awslc hmac token: [check] rejected undeclared_dep: `crypto.Error` belongs to package `crypto`, which package `task`'s `package.blood` does not list in `deps` or `test_deps`: declare a `Dep` for `crypto` with",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D3_ffi_links_migrated",
+          "category": "ffi",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": false,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "out_tail": "note: test verdict cache disabled for .: native link inputs could not be resolved\nquery-v2 test scope=workspace\ntask.portable alignment macro (depth 0, Direct) native\nrefused task.portable alignment macro: package.blood: ffi.symbols does not admit C symbol task_value (named in task_tests.blood)\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\n",
+                  "diags": [
+                    "refused task.portable alignment macro: package.blood: ffi.symbols does not admit C symbol task_value (named in task_tests.blood)",
+                    "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.34
+                },
+                {
+                  "cmd": "blood test",
+                  "exit": 2,
+                  "s": 0.99
+                }
+              ],
+              "wall_s": 1.32,
+              "pkg_lock": true,
+              "diags": [
+                "refused task.portable alignment macro: package.blood: ffi.symbols does not admit C symbol task_value (named in task_tests.blood)",
+                "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "E1_pkg_verify_fsm",
+          "category": "verify",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.34
+                },
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.75
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.32
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.09
+                }
+              ],
+              "wall_s": 1.5,
+              "pkg_lock": true,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "E2_pkg_verify_shrinking",
+          "category": "verify",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.36
+                },
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.52
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.33
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.09
+                }
+              ],
+              "wall_s": 1.3,
+              "pkg_lock": true,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "F1_budget_zero_heap",
+          "category": "perf",
+          "budget_gate": true,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.27
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.37,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "F2_secret_zeroize_no_match_copy",
+          "category": "security",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.28
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.38,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "G1_log_sim_assertions",
+          "category": "telemetry",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.38
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.48,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "G2_derive_cli_or_sql",
+          "category": "derive",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.7
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.14
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.09
+                }
+              ],
+              "wall_s": 0.93,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
+          "id": "H1_sealed_impl_visibility",
+          "category": "sealed",
+          "budget_gate": false,
+          "first_try_pass": false,
+          "pass_at_k": false,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": false,
+              "failures": [
+                {
+                  "stage": "cmd",
+                  "cmd": "blood check",
+                  "exit": 1,
+                  "out_tail": "[load] rejected syntax_error: `self` is not a name here: a method names its receiver like any parameter, `fn P.get(p: P) -> u64 { p.x }` (lib/token.blood) at lib/token.blood:14:12\n  --> lib/token.blood:14:12\n   |\n14 |     fn tag(self) -> u64;\nroot cause: 1 file failed to parse (1 unbound_name reference hidden; may be downstream); fix the parse error first (pass --all-errors to show all)\n",
+                  "diags": [
+                    "[load] rejected syntax_error: `self` is not a name here: a method names its receiver like any parameter, `fn P.get(p: P) -> u64 { p.x }` (lib/token.blood) at lib/token.blood:14:12",
+                    "root cause: 1 file failed to parse (1 unbound_name reference hidden; may be downstream); fix the parse error first (pass --all-errors to show all)"
+                  ]
+                }
+              ],
+              "commands": [
+                {
+                  "cmd": "blood pkg lock",
+                  "exit": 0,
+                  "s": 0.01
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 1,
+                  "s": 0.21
+                }
+              ],
+              "wall_s": 0.22,
+              "pkg_lock": true,
+              "diags": [
+                "[load] rejected syntax_error: `self` is not a name here: a method names its receiver like any parameter, `fn P.get(p: P) -> u64 { p.x }` (lib/token.blood) at lib/token.blood:14:12",
+                "root cause: 1 file failed to parse (1 unbound_name reference hidden; may be downstream); fix the parse error first (pass --all-errors to show all)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "H2_callee_facts_cascade_fix",
+          "category": "cascade",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.27
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.02
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.08
+                }
+              ],
+              "wall_s": 0.36,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        }
+      ],
+      "summary": {
+        "tasks": 20,
+        "pass_at_1": 0.75,
+        "pass_at_1_count": 15,
+        "pass_at_k": 0.75,
+        "pass_at_k_count": 15,
+        "avg_iterations": 1.0,
+        "blood_test_check_invocations": 36,
+        "anti_cheat_pass_rate": 0.95,
+        "budget_gate_tasks": 1,
+        "budget_gate_pass_rate": 1.0,
+        "wall_s": 11.41,
+        "calls": {
+          "records": 57,
+          "slowest": [
+            {
+              "cmd": "test",
+              "ms": 969,
+              "exit": 2
+            },
+            {
+              "cmd": "test",
+              "ms": 739,
+              "exit": 0
+            },
+            {
+              "cmd": "test",
+              "ms": 690,
+              "exit": 0
+            },
+            {
+              "cmd": "test",
+              "ms": 505,
+              "exit": 0
+            },
+            {
+              "cmd": "test",
+              "ms": 464,
+              "exit": 0
+            },
+            {
+              "cmd": "test",
+              "ms": 364,
+              "exit": 0
+            },
+            {
+              "cmd": "pkg lock",
+              "ms": 354,
+              "exit": 0
+            },
+            {
+              "cmd": "pkg lock",
+              "ms": 341,
+              "exit": 0
+            }
+          ],
+          "doc_lookup_calls": 0,
+          "repeated_doc_lookups": {},
+          "failing_commands": {
+            "test": 3,
+            "check": 1
+          }
+        }
+      }
+    }
+  }
+}
