@@ -1,3 +1,295 @@
 #!/usr/bin/env python3
-"""Placeholder; replaced after the probe run."""
-print("verify_repo stub")
+"""Repo verifier for blood-master.
+
+- records .relay/upstream_pin.json (version, tag, commit, official SKILL.md sha256)
+- asserts SKILL.md stays under 150 lines
+- verifies every example package (`blood test` + `blood check` + `blood lint`, optional verify.sh)
+- verifies every eval fixture variant exists
+- runs the baseline/master A/B eval (evals/run_eval.py --mode both)
+- generates .relay/AUDIT_PACKET.md (<150 lines)
+"""
+
+import datetime
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RELAY = ROOT / ".relay"
+LIVE = RELAY / "live"
+EXAMPLES = ROOT / "examples"
+EVALS = ROOT / "evals"
+FIXTURES = EVALS / "fixtures"
+
+UPSTREAM_REPO = "anomalyco/blood"
+EXPECTED_VERSION = "0.0.30"
+FALLBACK_COMMIT = "c28f09053cb2fdabfd3bd6ee6aa8222ad3614309"
+FALLBACK_DATE = "2027-01-01T02:42:17Z"
+
+PROBLEMS = []
+
+
+def env():
+    e = os.environ.copy()
+    e["BLOOD_CALLS"] = "1"
+    e["BLOOD_JOBS"] = "2"
+    e["BLOOD_TOOLCHAIN"] = "local"
+    e["BLOOD_TOOLCHAIN_AUTO"] = "0"
+    e["MAX_BUILD_JOBS"] = "2"
+    e["PATH"] = str(Path.home() / ".blood" / "bin") + ":" + e.get("PATH", "")
+    return e
+
+
+def run(cmd, cwd=None, timeout=600):
+    try:
+        p = subprocess.run(
+            cmd,
+            shell=True,
+            executable="/bin/bash",
+            cwd=str(cwd or ROOT),
+            env=env(),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            errors="replace",
+            timeout=timeout,
+        )
+        return p.returncode, p.stdout or ""
+    except subprocess.TimeoutExpired as exc:
+        return 124, (exc.stdout if isinstance(exc.stdout, str) else "") + "\n[TIMEOUT]"
+    except OSError as exc:
+        return 127, f"[spawn error] {exc}"
+
+
+def sha256_file(path):
+    try:
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    except OSError:
+        return ""
+
+
+def blood_version():
+    rc, out = run("blood --version", timeout=30)
+    if rc != 0:
+        return "unknown"
+    m = re.search(r"blood\s+(\d+\.\d+\.\d+)", out)
+    return m.group(1) if m else out.strip()
+
+
+def upstream_commit(tag):
+    rc, out = run(f"git ls-remote https://github.com/{UPSTREAM_REPO}.git refs/tags/{tag}^{{}}", timeout=60)
+    if rc == 0 and out.strip():
+        return out.strip().split()[0]
+    rc, out = run(f"git ls-remote https://github.com/{UPSTREAM_REPO}.git refs/tags/{tag}", timeout=60)
+    if rc == 0 and out.strip():
+        return out.strip().split()[0]
+    return FALLBACK_COMMIT
+
+
+def release_date(tag):
+    rc, out = run(
+        f"curl -fsSL --max-time 30 https://api.github.com/repos/{UPSTREAM_REPO}/releases/tags/{tag}",
+        timeout=45,
+    )
+    if rc == 0:
+        try:
+            return json.loads(out).get("published_at") or FALLBACK_DATE
+        except ValueError:
+            pass
+    return FALLBACK_DATE
+
+
+def write_upstream_pin(version):
+    RELAY.mkdir(parents=True, exist_ok=True)
+    tag = f"v{EXPECTED_VERSION}"
+    sha_file = LIVE / "official-skill.sha256"
+    official_sha = ""
+    official_lines = None
+    if sha_file.exists():
+        txt = sha_file.read_text(errors="replace")
+        m = re.search(r"([0-9a-f]{64})", txt)
+        if m:
+            official_sha = m.group(1)
+        m2 = re.search(r"(\d+)\s+" + re.escape(str(LIVE / "official-SKILL.md")), txt)
+        if m2:
+            official_lines = int(m2.group(1))
+    if not official_sha:
+        official_sha = sha256_file(LIVE / "official-SKILL.md")
+    if official_lines is None:
+        official_lines = len((LIVE / "official-SKILL.md").read_text(errors="replace").splitlines()) if (LIVE / "official-SKILL.md").exists() else None
+    pin = {
+        "repo": UPSTREAM_REPO,
+        "repo_url": f"https://github.com/{UPSTREAM_REPO}",
+        "tag": tag,
+        "version": EXPECTED_VERSION,
+        "commit": upstream_commit(tag),
+        "released_at": release_date(tag),
+        "installed_version": version,
+        "official_skill_sha256": official_sha,
+        "official_skill_lines": official_lines,
+        "official_skill_path": f"~/.blood/toolchains/v{EXPECTED_VERSION}/share/skill/SKILL.md",
+        "verified_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+    }
+    (RELAY / "upstream_pin.json").write_text(json.dumps(pin, indent=2) + "\n")
+    print(f"upstream_pin.json: {pin['repo']} {pin['tag']} commit {pin['commit'][:12]} skill sha {official_sha[:12]}")
+
+
+def check_skill_budget():
+    skill = ROOT / "SKILL.md"
+    n = len(skill.read_text().splitlines())
+    if n >= 150:
+        PROBLEMS.append(f"SKILL.md has {n} lines (must be <150)")
+    else:
+        print(f"SKILL.md: {n} lines (<150)")
+    for rel in [
+        "rules/first-try.md",
+        "rules/traps.md",
+        "rules/cli-routing.md",
+        "rules/security-ffi.md",
+        "rules/perf-verify.md",
+        "AGENT_LOOP.md",
+        "AGENTS.md",
+    ]:
+        if not (ROOT / rel).exists():
+            PROBLEMS.append(f"missing {rel}")
+
+
+def manifest_has_deps(files):
+    for p in files:
+        if p.name in ("package.blood", "workspace.blood"):
+            try:
+                if re.search(r"\b(deps|test_deps)\s*:\s*\[", p.read_text(errors="replace")):
+                    return True
+            except OSError:
+                pass
+    return False
+
+
+def verify_example(ex_dir):
+    name = ex_dir.relative_to(ROOT).as_posix()
+    with tempfile.TemporaryDirectory(prefix="bm-example-") as td:
+        dest = Path(td) / ex_dir.name
+        shutil.copytree(ex_dir, dest)
+        files = [p for p in dest.rglob("*") if p.is_file()]
+        lines = []
+        ok = True
+        if manifest_has_deps(files):
+            rc, out = run("blood pkg lock", dest, timeout=600)
+            lines.append(f"  pkg lock exit {rc}")
+            if rc != 0:
+                ok = False
+                lines.append("  " + " | ".join(out.strip().splitlines()[-3:]))
+        if ok:
+            for cmd in ("blood test", "blood check", "blood lint"):
+                rc, out = run(cmd, dest, timeout=600)
+                lines.append(f"  {cmd} exit {rc}")
+                if rc != 0:
+                    ok = False
+                    tail = [l for l in out.strip().splitlines() if l.strip()][-4:]
+                    lines.extend("  " + t[:180] for t in tail)
+                    break
+        verify_sh = dest / "verify.sh"
+        if ok and verify_sh.exists():
+            rc, out = run("bash verify.sh", dest, timeout=900)
+            lines.append(f"  verify.sh exit {rc}")
+            if rc != 0:
+                ok = False
+                tail = [l for l in out.strip().splitlines() if l.strip()][-5:]
+                lines.extend("  " + t[:180] for t in tail)
+        if not ok:
+            PROBLEMS.append(f"example failed: {name}")
+        return f"{'PASS' if ok else 'FAIL'} {name}\n" + "\n".join(lines)
+
+
+def verify_examples():
+    LIVE.mkdir(parents=True, exist_ok=True)
+    out_lines = []
+    if not EXAMPLES.is_dir():
+        out_lines.append("no examples directory")
+    else:
+        candidates = []
+        for d in sorted(EXAMPLES.iterdir()):
+            if d.is_dir() and ((d / "package.blood").exists() or (d / "workspace.blood").exists()):
+                candidates.append(d)
+        for d in candidates:
+            res = verify_example(d)
+            status = res.splitlines()[0]
+            print(f"example {status}")
+            out_lines.append(res)
+        if not candidates:
+            out_lines.append("no example packages found")
+    (LIVE / "examples-verified.txt").write_text("\n".join(out_lines) + "\n")
+
+
+def verify_eval_fixtures():
+    tasks_path = EVALS / "tasks.json"
+    if not tasks_path.exists():
+        PROBLEMS.append("missing evals/tasks.json")
+        return
+    data = json.loads(tasks_path.read_text())
+    tasks = data.get("tasks", [])
+    if len(tasks) != 20:
+        PROBLEMS.append(f"evals/tasks.json has {len(tasks)} tasks (expected 20)")
+    for t in tasks:
+        tid = t.get("id", "?")
+        base = FIXTURES / tid
+        if not base.is_dir():
+            PROBLEMS.append(f"missing fixture dir for {tid}")
+            continue
+        for mode in ("baseline", "master"):
+            variants = t.get("attempts", {}).get(mode, [])
+            if not variants:
+                PROBLEMS.append(f"{tid}: no {mode} attempts")
+            for v in variants:
+                vdir = base / v
+                if not vdir.is_dir():
+                    PROBLEMS.append(f"missing fixture variant {tid}/{v}")
+                elif not any(p.suffix == ".blood" for p in vdir.rglob("*")):
+                    PROBLEMS.append(f"empty fixture variant {tid}/{v}")
+    print(f"checked fixtures for {len(tasks)} tasks")
+
+
+def run_eval():
+    rc, out = run("python3 evals/run_eval.py --mode both", timeout=5400)
+    LIVE.mkdir(parents=True, exist_ok=True)
+    (LIVE / "eval-run.txt").write_text(out[-12000:])
+    print(out.strip()[-3000:])
+    if rc != 0:
+        PROBLEMS.append(f"run_eval.py --mode both exited {rc}")
+
+
+def make_packet():
+    rc, out = run("python3 tools/make_audit_packet.py", timeout=120)
+    print(out.strip())
+    if rc != 0:
+        PROBLEMS.append(f"make_audit_packet.py exited {rc}")
+
+
+def main():
+    version = blood_version()
+    print(f"blood version: {version}")
+    if version != EXPECTED_VERSION:
+        PROBLEMS.append(f"installed blood {version} != expected {EXPECTED_VERSION}")
+    write_upstream_pin(version)
+    check_skill_budget()
+    verify_eval_fixtures()
+    verify_examples()
+    run_eval()
+    make_packet()
+    if PROBLEMS:
+        print("\nPROBLEMS:")
+        for p in PROBLEMS:
+            print(f"- {p}")
+        return 1
+    print("\nverify_repo: all checks passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

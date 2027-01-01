@@ -98,7 +98,7 @@ def summarize_calls(records):
             cmd = " ".join(str(x) for x in cmd)
         if cmd is None:
             cmd = rec.get("raw", "")
-        dur = pick_key(rec, ["duration_ms", "elapsed_ms", "ms", "dur_ms", "ms_total"])
+        dur = pick_key(rec, ["wall_ms", "duration_ms", "elapsed_ms", "ms", "dur_ms", "ms_total"])
         if dur is None and "elapsed_ns" in rec:
             try:
                 dur = float(rec["elapsed_ns"]) / 1e6

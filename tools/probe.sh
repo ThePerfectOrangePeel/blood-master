@@ -44,7 +44,7 @@ blood rewrite --list > "$L/rewrite-list.txt" 2>&1 || true
 P=$(mktemp -d)
 cd "$P" || exit 0
 
-blood new _smoke > "$L/new-out.txt" 2>&1
+blood new _smoke --name smoke > "$L/new-out.txt" 2>&1
 rc=$?
 {
   echo "new_exit=$rc"

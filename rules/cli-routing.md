@@ -32,8 +32,9 @@ Every command and flag listed below is executed by `tools/verify_cli.sh` inside 
 
 ## Offline guide topics (`blood guide list`)
 
-`language`, `ownership`, `effects`, `bytes`, `packages`, `concurrency`, `resilience`, `http`,
-`telemetry`, `testing`, `ui`, `perf`, `ffi`, `style`, `naming`, `traps`, `upgrading`.
+`overview`, `std`, `language`, `ownership`, `effects`, `bytes`, `packages`, `concurrency`,
+`resilience`, `http`, `telemetry`, `testing`, `ui`, `perf`, `ffi`, `style`, `naming`, `traps`,
+`upgrading`.
 
 Read one card only when the matching `rules/*.md` file is not enough:
 `blood guide <topic>`. Never dump `blood guide` output into context.
