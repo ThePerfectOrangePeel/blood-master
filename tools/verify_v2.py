@@ -120,6 +120,7 @@ def main() -> int:
         ("blind_gauntlet", "python3 evals/blind_gauntlet/grade.py --write-cold-prompts"),
         ("wire_idempotency", "bash tools/test_wire_agents.sh"),
         ("live_eval_status", "python3 evals/live_eval.py --status"),
+        ("evidence_g3_g5", "bash tools/audit_evidence.sh"),
     ]
     failures: list[str] = []
     for name, cmd in gates:
