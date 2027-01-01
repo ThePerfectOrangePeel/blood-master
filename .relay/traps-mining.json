@@ -39,11 +39,6 @@
       "diagnostic": "[access] rejected moved_read_param: cannot move out of read parameter `xs`; parameter 1 is a read borrow; its value is moved into an owned result here \u2014 write `move` on that parameter, or `.clone()` i"
     }
   ],
-  "promoted_this_run": [
-    "unwrap_method",
-    "str_push_str",
-    "duplicate_test_fn_name",
-    "moved_read_param"
-  ],
+  "promoted_this_run": [],
   "callee_facts_unverified_preserved": false
 }

@@ -1,7 +1,7 @@
-V2_SUMMARY generated_at=2027-01-01T08:38:52+00:00
+V2_SUMMARY generated_at=2027-01-01T16:39:58+00:00
 V2_SUMMARY blood=blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)
 V2_SUMMARY gauntlet=GAUNTLET_REF G01_log_analyzer PASS rc=0
-V2_SUMMARY traps=TRAPS_MINE candidates=4 verified=4 promoted=4 upstream_files=20 calls_failing=1
+V2_SUMMARY traps=TRAPS_MINE candidates=4 verified=4 promoted=0 upstream_files=20 calls_failing=1
 V2_SUMMARY skill_blocks=11 failed=0 dead_flags=0 stale=0
 V2_GATE py_compile PASS
 V2_GATE audit_selftest PASS
@@ -12,4 +12,5 @@ V2_GATE smoke_compiler PASS
 V2_GATE blind_gauntlet PASS
 V2_GATE wire_idempotency PASS
 V2_GATE live_eval_status PASS
+V2_GATE evidence_g3_g5 PASS
 V2_GATE examples PASS

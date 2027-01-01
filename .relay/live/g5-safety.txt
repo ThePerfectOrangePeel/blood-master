@@ -1,0 +1,19 @@
+G5_SAFETY
+upstream_pin_json_path=.relay/upstream_pin.json
+pin_sha256=ddf990fdcd3b6954d68ced200714067e38cd4de005b2ad1c4ba00a7b4b846565
+live_skill_path=/home/runner/.blood/toolchains/v0.0.30/share/skill/SKILL.md
+live_skill_sha256=ddf990fdcd3b6954d68ced200714067e38cd4de005b2ad1c4ba00a7b4b846565
+sha256_match=yes
+share_skill_tree_before=1a41ca00f9808651b750abdb1b0adff348b8b960aca7b2b69d45c560835890e2
+share_skill_tree_after=1a41ca00f9808651b750abdb1b0adff348b8b960aca7b2b69d45c560835890e2
+share_skill_unchanged_after_wire_agents=yes
+source_mutation_scope=tools/*.sh tools/*.py .github/workflows/*.yml evals/*.py evals/blind_gauntlet/*.py (excluding fake-HOME test_wire_agents.sh and audit_evidence.sh)
+checked_files=19
+mutating_hits=0
+blood_sync_draft_only_file_lines:
+  .github/workflows/blood-sync.yml:95:          BRANCH="blood-sync-v${VER}"
+  .github/workflows/blood-sync.yml:98:          git checkout -b "$BRANCH"
+  .github/workflows/blood-sync.yml:122:          git push origin "$BRANCH"
+  .github/workflows/blood-sync.yml:128:            gh pr create --draft --base main --head "$BRANCH" --title "Upstream sync: anomalyco/blood ${VER}" --body "$BODY"
+auto_merge_calls=0
+g5_safety_status=PASS

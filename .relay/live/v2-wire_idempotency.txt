@@ -1,15 +1,15 @@
-WIRE_IDEMPOTENCY PASS fake_home=/tmp/tmp.L5IN0h3WSw fails=0
-WIRE_OK /tmp/tmp.L5IN0h3WSw/.blood/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
-WIRE_TEST /tmp/tmp.L5IN0h3WSw/.blood/skills/blood-master SKILL.md=71l AGENT_LOOP.md=31l READABLE
-WIRE_OK /tmp/tmp.L5IN0h3WSw/.blood/toolchains/v0.0.30/share/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
-WIRE_TEST /tmp/tmp.L5IN0h3WSw/.blood/toolchains/v0.0.30/share/skills/blood-master SKILL.md=71l AGENT_LOOP.md=31l READABLE
-WIRE_OK /tmp/tmp.L5IN0h3WSw/.codex/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
-WIRE_TEST /tmp/tmp.L5IN0h3WSw/.codex/skills/blood-master SKILL.md=71l AGENT_LOOP.md=31l READABLE
-WIRE_OK /tmp/tmp.L5IN0h3WSw/.config/opencode/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
-WIRE_TEST /tmp/tmp.L5IN0h3WSw/.config/opencode/skills/blood-master SKILL.md=71l AGENT_LOOP.md=31l READABLE
-WIRE_OK /tmp/tmp.L5IN0h3WSw/.hermes/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
-WIRE_TEST /tmp/tmp.L5IN0h3WSw/.hermes/skills/blood-master SKILL.md=71l AGENT_LOOP.md=31l READABLE
-WIRE_OK /tmp/tmp.L5IN0h3WSw/.claude/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
-WIRE_TEST /tmp/tmp.L5IN0h3WSw/.claude/skills/blood-master SKILL.md=71l AGENT_LOOP.md=31l READABLE
-WIRE_REPO_POINTER created=/tmp/tmp.L5IN0h3WSw/project-new/AGENTS.md
+WIRE_IDEMPOTENCY PASS fake_home=/tmp/tmp.efJ5Eh0iZS fails=0
+WIRE_OK /tmp/tmp.efJ5Eh0iZS/.blood/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
+WIRE_TEST /tmp/tmp.efJ5Eh0iZS/.blood/skills/blood-master SKILL.md=71l AGENT_LOOP.md=31l READABLE
+WIRE_OK /tmp/tmp.efJ5Eh0iZS/.blood/toolchains/v0.0.30/share/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
+WIRE_TEST /tmp/tmp.efJ5Eh0iZS/.blood/toolchains/v0.0.30/share/skills/blood-master SKILL.md=71l AGENT_LOOP.md=31l READABLE
+WIRE_OK /tmp/tmp.efJ5Eh0iZS/.codex/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
+WIRE_TEST /tmp/tmp.efJ5Eh0iZS/.codex/skills/blood-master SKILL.md=71l AGENT_LOOP.md=31l READABLE
+WIRE_OK /tmp/tmp.efJ5Eh0iZS/.config/opencode/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
+WIRE_TEST /tmp/tmp.efJ5Eh0iZS/.config/opencode/skills/blood-master SKILL.md=71l AGENT_LOOP.md=31l READABLE
+WIRE_OK /tmp/tmp.efJ5Eh0iZS/.hermes/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
+WIRE_TEST /tmp/tmp.efJ5Eh0iZS/.hermes/skills/blood-master SKILL.md=71l AGENT_LOOP.md=31l READABLE
+WIRE_OK /tmp/tmp.efJ5Eh0iZS/.claude/skills/blood-master -> /home/runner/work/blood-master/blood-master (symlink)
+WIRE_TEST /tmp/tmp.efJ5Eh0iZS/.claude/skills/blood-master SKILL.md=71l AGENT_LOOP.md=31l READABLE
+WIRE_REPO_POINTER created=/tmp/tmp.efJ5Eh0iZS/project-new/AGENTS.md
 WIRE_SUMMARY fails=0
