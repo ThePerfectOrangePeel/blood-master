@@ -1,0 +1,9 @@
+namespace cinterop;
+
+test "c struct fields and alignment macro round-trip" {
+    let s = ScoreIn { count: 5, value: 7 }
+    assert cinterop_score(s) == 12
+    let decl = abi.C.c_decl(Option<ScoreIn>.None)
+    assert decl.contains("BLOOD_ALIGNAS")
+    assert decl.contains("ScoreIn")
+}

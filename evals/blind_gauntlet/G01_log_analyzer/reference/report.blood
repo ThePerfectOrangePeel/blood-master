@@ -1,0 +1,11 @@
+namespace logscan;
+
+priv fn count_level(lines: [str], want: str) -> u64 needs { std.Log } {
+    let hits: u64 = 0
+    for i in 0..lines.len() {
+        let level: view str = first_field(lines[i])
+        if level == want { hits += 1 }
+    }
+    std.Log.info("scan", [.Uint("hits", hits)])
+    hits
+}

@@ -1,0 +1,5 @@
+namespace apidiscover;
+
+priv fn hex_digit(v: u8) -> u8 {
+    48u8
+}

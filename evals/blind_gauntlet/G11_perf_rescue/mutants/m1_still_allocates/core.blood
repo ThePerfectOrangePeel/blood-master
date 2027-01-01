@@ -1,0 +1,15 @@
+namespace perfrescue;
+
+@budget(max_heap_allocs: 0, max_buffer_copies: 0)
+priv fn parse_hex_u32(s: str) -> u64 {
+    let owned: str = s.clone()
+    let acc: u64 = 0
+    for i in 0..owned.len() {
+        let c: u8 = owned.byte(i)
+        let d: u64 = if c >= '0' && c <= '9' { (c - '0').to_u64() }
+            else if c >= 'a' && c <= 'f' { (c - 'a' + 10u8).to_u64() }
+            else { return std.u64.MAX }
+        acc = (acc << 4) | d
+    }
+    acc
+}

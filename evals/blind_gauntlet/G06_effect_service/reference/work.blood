@@ -1,0 +1,12 @@
+namespace effectflow;
+
+priv fn stamp(key: str) -> u64 needs { Store, Clock } fails { KeyError } {
+    let v: u64 = Store.load(key)?
+    Clock.now_ms() + v
+}
+
+priv fn safe(key: str) -> u64 needs { Store, Clock } {
+    try { stamp(key)? } catch {
+        KeyError { .. } => 0,
+    }
+}

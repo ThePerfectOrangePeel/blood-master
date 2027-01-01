@@ -1,37 +1,38 @@
 # blood-master
 
-Overlay coding skill and runtime execution loop for **`anomalyco/blood`** (pinned v0.0.30).
-It sits beside the official `blood` skill, never edits it, and adds compiler-verified rules,
-traps, security/perf gates, and a CI-verified A/B eval harness.
+## One-line local install
+
+```sh
+git clone https://github.com/ThePerfectOrangePeel/blood-master.git && bash blood-master/tools/wire_agents.sh
+```
+
+Overlay coding skill, mechanical tooling and runtime loop for **`anomalyco/blood`** (pinned v0.0.30).
+It sits beside the official `blood` skill, never edits it, and ships deterministic verification tools.
 
 ## Layout
 
 | Path | Purpose |
 |---|---|
-| `SKILL.md` | Overlay entry point (<150 lines) |
-| `AGENT_LOOP.md` | Runtime loop addendum for coding chats |
-| `AGENTS.md` | Pointer snippet for agent skill directories |
-| `rules/` | Lazy-loaded rule files (`first-try`, `traps`, `cli-routing`, `security-ffi`, `perf-verify`) |
+| `SKILL.md` | Overlay entry point (<100 lines), routes agents through `tools/blood_loop.sh` |
+| `AGENT_LOOP.md` | Runtime loop addendum (<60 lines) |
+| `tools/blood_loop.sh` | Single-command inner loop: test, check, lint, audit, first-root-fault truncation |
+| `tools/blood_audit.py` | Static policy gate with `--self-test` (zero false positives on `examples/`) |
+| `tools/verify_skill.py` | Truth-checker: code blocks compile/reject, live CLI flags, stale version claims |
+| `tools/extract_traps.py` | Live compiler-verified trap miner (upstream sparse tests + calls.jsonl) |
+| `tools/wire_agents.sh` | Version-independent wiring (`~/.blood/skills/blood-master` + agent dirs + `--repo`) |
+| `rules/` | Lazy-loaded rules (`first-try`, `traps`, `cli-routing`, `security-ffi`, `perf-verify`) |
 | `examples/` | Minimal proof packages, all `blood test` green on CI |
-| `evals/` | `tasks.json` (20 standalone tasks), fixtures, `run_eval.py`, reports |
-| `tools/` | `verify_cli.sh`, `verify_repo.py`, `sync_blood.sh`, `make_audit_packet.py` |
-| `.relay/` | `upstream_pin.json`, `AUDIT_PACKET.md` (<150 lines), `SYNC_DELTA.md`, `live/` facts |
-| `.github/workflows/blood-master.yml` | Installs pinned Blood + Clang, verifies everything, runs A/B eval, writes the audit packet |
+| `evals/smoke_compiler.py` | SCRIPTED_FIXTURE compiler regression suite (v1's deterministic replay) |
+| `evals/live_eval.py` | Real LLM harness (OpenAI-compatible; `NOT_RUN_NO_API_KEY` until credentials exist) |
+| `evals/blind_gauntlet/` | 12 multi-file tasks with references, verify suites and 24 mutants |
+| `evals/COLD_PROMPTS/` | Clean blind prompts generated from `blind_gauntlet/*/task.md` |
+| `.github/workflows/blood-v2.yml` | CI: truth checks, gauntlet, tagging `blood-master-v2-rc1`, audit packet |
+| `.github/workflows/blood-sync.yml` | Daily upstream check; draft PR on newer release, never auto-merges |
 
-## Trigger the verifier
+## Verification model
 
-Push to `main` (or run **Actions → blood-master verify → Run workflow**). The job installs
-`blood` v0.0.30 with Clang + `wasm-ld`, sets `BLOOD_CALLS=1`, verifies the CLI list, examples
-and eval fixtures, runs `evals/run_eval.py` in baseline and master modes, then commits
-`.relay/` + `evals/report.{json,md}` back to the branch.
-
-Local use: `curl -fsSL https://raw.githubusercontent.com/anomalyco/blood/v0.0.30/tools/install/install.sh | sh`,
-`export PATH="$HOME/.blood/bin:$PATH" BLOOD_CALLS=1`, then `python3 tools/verify_repo.py`.
-
-## Install the skill
-
-Copy or symlink this folder beside the official skill (never edit the toolchain folder):
-
-- `~/.blood/toolchains/<ver>/share/skills/blood-master` (beside `share/skill/`)
-- `~/.agents/skills/blood-master` (Codex/OpenCode/Hermes-style skill dirs)
-- FreeMilk: add the folder as a skill in Integrations.
+- `evals/smoke_compiler.py` metrics are labelled `COMPILER_SMOKE` / `SCRIPTED_FIXTURE`: authored
+  baseline and master fixtures replayed through the real compiler, not LLM generations.
+- `evals/live_eval.py` labels results `REAL_LLM` only when actually run with `EVAL_BASE_URL`,
+  `EVAL_API_KEY`, `EVAL_MODEL`; otherwise `NOT_RUN_NO_API_KEY`.
+- `evals/blind_gauntlet/scoreboard.json` reports `MUTANT_KILL_RATE` and reference pass rate.

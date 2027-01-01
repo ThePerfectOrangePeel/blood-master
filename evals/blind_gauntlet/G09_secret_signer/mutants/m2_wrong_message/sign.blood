@@ -1,0 +1,21 @@
+namespace secretsign;
+
+priv struct Signed {
+    pub tag: [u8; 32]
+    pub key_len: u64
+}
+
+priv fn hmac_tag(key: [u8], msg: [u8]) -> [u8; 32] needs { crypto.Crypto } fails { crypto.Error } {
+    let tag: [u8; 32] = crypto.hmac.sha256(key, msg)?
+    tag
+}
+
+priv fn sign_with_wipe(mut key: [u8; 32], msg: [u8]) -> Signed needs { crypto.Crypto } fails { crypto.Error } {
+    let tag: [u8; 32] = hmac_tag(key, b"wrong-message")?
+    let secret: std.crypto.Secret<[u8; 32]> = std.crypto.Secret.from_mut(mut key)
+    let key_len: u64 = std.crypto.Secret.with_bytes(secret, { b => b.len() })
+    let scratch: [u8; 64] = [0u8; 64]
+    std.mem.volatile_zero(mut scratch)
+    secret.wipe()
+    Signed { tag, key_len }
+}

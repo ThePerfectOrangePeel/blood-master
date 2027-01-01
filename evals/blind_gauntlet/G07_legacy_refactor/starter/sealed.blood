@@ -1,0 +1,14 @@
+namespace legacyrefactor;
+
+@sealed
+pub trait Marker {
+    fn score(x: Self) -> u64;
+}
+
+pub struct Tag {}
+
+pub impl Marker for Tag {
+    fn score(x: Self) -> u64 {
+        9
+    }
+}

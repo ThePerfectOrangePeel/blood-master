@@ -1,0 +1,5 @@
+namespace logscan;
+
+priv fn first_field(line: str) -> view str {
+    line[0..]
+}

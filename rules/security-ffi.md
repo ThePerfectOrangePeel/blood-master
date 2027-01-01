@@ -10,10 +10,17 @@ Read this file for: untrusted map keys, crypto/TLS wiring, `Secret`, FFI blocks,
 any attacker-chosen keys. In `caps: []` code use `std.BTreeMap` / `std.BTreeSet`.
 
 ```blood
-let m: std.SecureMap<str, u64> = std.SecureMap.new<str, u64>()?
-m.insert(key.clone(), v)
-let hit: Option<u64> = m.get_cloned_str(key)
-let view_hit: Option<view u64> = m.get_view_str(key)
+namespace snippet;
+
+priv fn counts(keys: [str]) -> std.SecureMap<str, u64> needs { std.sys.Random } fails { std.sys.IoError } {
+    let m: std.SecureMap<str, u64> = std.SecureMap.new<str, u64>()?
+    for i in 0..keys.len() {
+        let k = keys[i]
+        let cur: u64 = m.get_cloned_str(k) ?? 0
+        m.insert(k.clone(), cur + 1)
+    }
+    m
+}
 ```
 
 - `SecureMap.new` needs `std.sys.Random` and fails `std.sys.IoError`.
@@ -27,17 +34,29 @@ let view_hit: Option<view u64> = m.get_view_str(key)
 unaudited, test-only. Production apps wire AWS-LC:
 
 ```blood
-// package.blood
 Package {
     name: "app"
     caps: [.Random]
-    deps: [Dep { name: "crypto.awslc", source: .Blood, allow_ffi: true, caps: [.Random] }]
+    deps: [
+        Dep { name: "crypto", source: .Blood }
+        Dep { name: "crypto.awslc", source: .Blood, allow_ffi: true, caps: [.Random] }
+    ]
 }
 ```
 
 ```blood
-provide { crypto.awslc.Sys, crypto.awslc.Live } {
-    let tag = crypto.hmac.sha256(key, msg)?
+namespace snippet;
+
+priv fn issue(secret: [u8], msg: [u8]) -> [u8; 32] needs { crypto.Crypto } fails { crypto.Error } {
+    let tag: [u8; 32] = crypto.hmac.sha256(secret, msg)?
+    tag
+}
+
+test "aws-lc hmac round-trip" {
+    provide { crypto.awslc.Sys, crypto.awslc.Live } {
+        let tag = issue(b"secret-key", b"msg")?
+        assert std.crypto.ct_eq(tag, tag)
+    }
 }
 ```
 
@@ -93,6 +112,8 @@ ffi: Ffi {
 `blood_alignas_defined` are reserved names. Check a field's portable macro in a test:
 
 ```blood
+namespace snippet;
+
 @repr(C)
 @derive(abi.C, Copy)
 pub struct AlignedFields {
@@ -101,7 +122,8 @@ pub struct AlignedFields {
 }
 
 test "portable alignment macro" {
-    assert abi.C.c_decl(Option<AlignedFields>.None).contains("BLOOD_ALIGNAS")
+    let decl = abi.C.c_decl(Option<AlignedFields>.None)
+    assert decl.contains("BLOOD_ALIGNAS")
 }
 ```
 

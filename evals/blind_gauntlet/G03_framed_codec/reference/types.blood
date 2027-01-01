@@ -1,0 +1,6 @@
+namespace framecodec;
+
+@derive(Eq)
+priv struct Blob {
+    pub data: Vec<u8>
+}

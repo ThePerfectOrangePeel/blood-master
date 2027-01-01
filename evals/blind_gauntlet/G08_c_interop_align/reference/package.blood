@@ -1,0 +1,11 @@
+Package {
+    name: "cinterop"
+    deps: [Dep { name: "abi", source: .Blood }]
+    ffi: Ffi {
+        symbols: ["cinterop_score"]
+        links: [
+            Link { libs: ["m"] }
+            Link { target: "linux-x64", libs: ["m"] }
+        ]
+    }
+}

@@ -1,0 +1,19 @@
+namespace schedmodel;
+
+@derive(Eq, Ord, Hash, Copy)
+priv struct SchedState {
+    pub queued: u8
+    pub active: u8
+}
+
+@derive(Eq, Ord, Hash, Copy)
+priv enum SchedAct {
+    Submit
+    Start
+    Finish
+}
+
+@derive(Copy)
+priv struct SchedModel {
+    pub cap: u8
+}

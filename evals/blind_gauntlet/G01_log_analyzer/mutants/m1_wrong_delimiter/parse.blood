@@ -1,0 +1,6 @@
+namespace logscan;
+
+priv fn first_field(line: str) -> view str {
+    let at: u64 = line.find("=") ?? line.len()
+    if at < line.len() { line[0..at] } else { line[0..] }
+}

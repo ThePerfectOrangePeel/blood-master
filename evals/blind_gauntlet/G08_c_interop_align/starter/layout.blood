@@ -1,0 +1,8 @@
+namespace cinterop;
+
+@repr(C)
+@derive(abi.C, Copy)
+pub struct ScoreIn {
+    pub count: u64
+    pub value: u64
+}

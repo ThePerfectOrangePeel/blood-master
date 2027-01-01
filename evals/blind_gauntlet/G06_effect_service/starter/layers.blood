@@ -1,0 +1,13 @@
+namespace effectflow;
+
+pub layer Store.Memory: Store {
+    fn load(key: str) -> u64 fails { KeyError } {
+        fail KeyError { key: key.clone() }
+    }
+}
+
+pub layer Clock.Fixed: Clock {
+    fn now_ms() -> u64 {
+        0
+    }
+}

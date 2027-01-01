@@ -1,0 +1,17 @@
+namespace effectflow;
+
+test "effect injection with mock layers" {
+    provide { Store.Memory, Clock.Fixed } {
+        assert stamp("alpha")? == 110
+        assert stamp("beta")? == 120
+        let bad: bool = try { stamp("missing")?; false } catch { KeyError { .. } => true }
+        assert bad
+    }
+}
+
+test "safe handles missing key with qualified catch" {
+    provide { Store.Memory, Clock.Fixed } {
+        assert safe("alpha") == 110
+        assert safe("missing") == 0
+    }
+}

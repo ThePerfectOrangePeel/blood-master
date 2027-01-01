@@ -1,0 +1,18 @@
+namespace debugfaults;
+
+priv enum Gate {
+    Missing
+    Denied
+}
+
+priv fn risky(n: u64) -> u64 fails { Gate } {
+    if n == 0 { fail .Missing }
+    fail .Denied
+}
+
+priv fn safe(n: u64) -> u64 {
+    try { risky(n)? } catch {
+        Gate.Missing => 0,
+        Gate.Denied => 1,
+    }
+}

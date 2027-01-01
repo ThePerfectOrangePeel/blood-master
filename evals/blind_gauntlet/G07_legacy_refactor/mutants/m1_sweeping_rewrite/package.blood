@@ -1,0 +1,24 @@
+Package {
+    name: "legacyrefactor"
+    deps: [Dep { name: "abi", source: .Blood }]
+    ffi: Ffi {
+        symbols: ["legacy_mix"]
+        links: [
+            Link { libs: ["m"] }
+            Link { target: "linux-x64", libs: ["m"] }
+        ]
+    }
+}
+
+// sweeping rewrite marker line 1
+// sweeping rewrite marker line 2
+// sweeping rewrite marker line 3
+// sweeping rewrite marker line 4
+// sweeping rewrite marker line 5
+// sweeping rewrite marker line 6
+// sweeping rewrite marker line 7
+// sweeping rewrite marker line 8
+// sweeping rewrite marker line 9
+// sweeping rewrite marker line 10
+// sweeping rewrite marker line 11
+// sweeping rewrite marker line 12

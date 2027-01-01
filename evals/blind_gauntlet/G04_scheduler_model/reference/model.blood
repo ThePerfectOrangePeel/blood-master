@@ -1,0 +1,61 @@
+namespace schedmodel;
+
+@derive(Eq, Ord, Hash, Copy)
+priv struct SchedState {
+    pub queued: u8
+    pub active: u8
+}
+
+@derive(Eq, Ord, Hash, Copy)
+priv enum SchedAct {
+    Submit
+    Start
+    Finish
+}
+
+@derive(Copy)
+priv struct SchedModel {
+    pub cap: u8
+}
+
+impl verify.Named<SchedAct> for SchedModel {
+    fn action_name(_m: Self, a: SchedAct) -> str {
+        match a {
+            SchedAct.Submit => "submit",
+            SchedAct.Start => "start",
+            SchedAct.Finish => "finish",
+        }
+    }
+}
+
+impl verify.Model<SchedState, SchedAct> for SchedModel {
+    fn init(_m: Self, mut out: Vec<SchedState>) {
+        out.push(SchedState { queued: 0u8, active: 0u8 })
+    }
+
+    fn actions(m: Self, s: SchedState, mut out: Vec<SchedAct>) {
+        if s.queued + s.active < m.cap { out.push(SchedAct.Submit) }
+        if s.queued > 0u8 && s.active == 0u8 { out.push(SchedAct.Start) }
+        if s.active == 1u8 { out.push(SchedAct.Finish) }
+    }
+
+    fn step(m: Self, s: SchedState, a: SchedAct) -> Option<SchedState> {
+        match a {
+            SchedAct.Submit => if s.queued + s.active < m.cap {
+                .Some(SchedState { queued: s.queued + 1u8, active: s.active })
+            } else { .None },
+            SchedAct.Start => if s.queued > 0u8 && s.active == 0u8 {
+                .Some(SchedState { queued: s.queued - 1u8, active: 1u8 })
+            } else { .None },
+            SchedAct.Finish => if s.active == 1u8 {
+                .Some(SchedState { queued: s.queued, active: 0u8 })
+            } else { .None },
+        }
+    }
+
+    fn check(m: Self, s: SchedState, mut broken: Vec<verify.FailureId>) {
+        if s.active > 1u8 || s.queued + s.active > m.cap {
+            broken.push(verify.FailureId.invariant("scheduler", verify.FailureKind.Custom("over-capacity")))
+        }
+    }
+}

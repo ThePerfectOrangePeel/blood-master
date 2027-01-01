@@ -1,0 +1,7 @@
+namespace perfrescue;
+
+test "checksum parses hex with zero heap in budgeted core" {
+    assert checksum("ff") == 255
+    assert checksum("0") == 0
+    assert checksum("zz") == std.u64.MAX
+}

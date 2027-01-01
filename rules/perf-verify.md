@@ -54,10 +54,30 @@ Add via `blood pkg add verify --test` (goes to `test_deps`).
 ### Property test (seeded, shrinks failures)
 
 ```blood
+namespace snippet;
+
+@derive(Eq)
+priv struct Blob {
+    pub data: Vec<u8>
+}
+
+priv fn encode(b: Blob) -> Vec<u8> {
+    let out: Vec<u8> = Vec.with_capacity<u8>(b.data.len())
+    out.push_bytes(b.data)
+    move out
+}
+
+priv fn decode(raw: [u8]) -> Blob {
+    let copy: Vec<u8> = Vec.with_capacity<u8>(raw.len())
+    for i in 0..raw.len() { copy.push(raw[i]) }
+    Blob { data: move copy }
+}
+
 test "codec round-trips" {
     verify.property(seed: 494, trials: 200) { mut t =>
         let raw = t.vec<u8>(64) { mut t => t.draw<u8>() }
-        decode(encode(raw)) == raw
+        let b = Blob { data: move raw }
+        decode(encode(b)).data == b.data
     }
 }
 ```
@@ -72,9 +92,9 @@ Implement `verify.Model<State, Action>` with `init`, `actions`, `step` (`Option<
 `check` (pushes `verify.FailureId.invariant(..)`); optionally `verify.Symmetric` for folding.
 Then:
 
-```blood
-let sp = verify.spec<QueueModel, QState, QAct>(QueueModel { cap: 4 })
-let found = sp.try_explore(.{ name: "queue", deadlock: true })
+```text
+let sp = verify.spec<Model, State, Act>(Model { .. })
+let found = sp.try_explore(.{ name: "model", deadlock: true })
 let assert .Proved { stats: .Graph { states, .. } } = found.verdict
 assert states > 0
 ```
@@ -91,15 +111,20 @@ assert states > 0
 (no `pkg/log`, no `std.sys.Clock` needed).
 
 ```blood
+namespace snippet;
+
+priv fn work(id: u64) -> u64 needs { std.Log } {
+    std.Log.info("started", [.Uint("id", id)])
+    id + 1
+}
+
 test "captures logs" {
     provide { std.Log.Sim } {
-        work(7)
+        assert work(7) == 8
         let events = std.sim.Log.events()
         assert events.len() == 1
         assert events[0].msg == "started"
         assert events[0].fields[0] == std.log.OwnedField.uint("id", 7)
-        let spans = std.sim.Log.spans()
-        assert spans.len() == 1 && spans[0].msg == "work"
     }
 }
 ```

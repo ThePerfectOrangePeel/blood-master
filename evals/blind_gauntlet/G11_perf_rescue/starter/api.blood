@@ -1,0 +1,5 @@
+namespace perfrescue;
+
+pub fn checksum(text: str) -> u64 {
+    parse_hex_u32(text)
+}

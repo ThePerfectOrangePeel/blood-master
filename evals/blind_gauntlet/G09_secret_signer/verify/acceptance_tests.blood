@@ -1,0 +1,14 @@
+namespace secretsign;
+
+test "secret key signer wipes key and verifies hmac" {
+    provide { std.sys.Random.Live, crypto.awslc.Sys, crypto.awslc.Live } {
+        let key: [u8; 32] = [7u8; 32]
+        let out = sign_with_wipe(mut key, b"hello")?
+        assert out.key_len == 32
+        assert key[0] == 0u8
+        let original: [u8; 32] = [7u8; 32]
+        assert tag_matches(original, b"hello", out.tag)
+        let other: [u8; 32] = [8u8; 32]
+        assert !tag_matches(other, b"hello", out.tag)
+    }
+}

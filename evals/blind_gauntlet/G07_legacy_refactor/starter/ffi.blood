@@ -1,0 +1,14 @@
+namespace legacyrefactor;
+
+@repr(C)
+@align(32)
+@derive(abi.C, Copy)
+pub struct Pair {
+    pub tag: u64
+    pub value: u64
+}
+
+@export("legacy_mix")
+pub fn legacy_mix(p: Pair) -> u64 {
+    p.value + p.tag
+}

@@ -1,0 +1,18 @@
+namespace framecodec;
+
+priv fn encode(b: Blob) -> Vec<u8> {
+    let out: Vec<u8> = Vec.with_capacity<u8>(b.data.len() + 2)
+    out.push(0xa5u8)
+    out.push(b.data.len().to_u8())
+    out.push_bytes(b.data)
+    move out
+}
+
+priv fn decode(raw: [u8]) -> Blob fails { std.Malformed } {
+    if raw.len() < 2 { fail std.Malformed { at: 0 } }
+    let n: u64 = raw[1].to_u64()
+    if raw.len() != n + 2 { fail std.Malformed { at: 0 } }
+    let copy: Vec<u8> = Vec.with_capacity<u8>(n)
+    for i in 0..n { copy.push(raw[i + 2]) }
+    Blob { data: move copy }
+}
