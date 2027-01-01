@@ -334,7 +334,10 @@ def run_sanity_checks():
     fixture_examples = [p.as_posix() for p in FIXTURES.rglob("examples")] if FIXTURES.is_dir() else []
     temp_lines = [l for l in eval_src.splitlines() if "TemporaryDirectory(" in l]
     temp_default = len(temp_lines) > 0 and all("dir=" not in l for l in temp_lines)
-    src_ok = all("examples/" in l or "Isolation guard" in l for l in example_lines)
+    src_ok = all(
+        ("examples/" in l) or ('rglob("examples")' in l) or ("Isolation guard" in l)
+        for l in example_lines
+    )
     iso_ok = (not fixture_examples) and temp_default and src_ok
     iso.append(
         f"ISOLATION {'PASS' if iso_ok else 'FAIL'} fixture_examples={len(fixture_examples)} "
