@@ -1,6 +1,6 @@
 # AUDIT_PACKET — blood-master
 
-Generated: 2027-01-01T07:30:20+00:00
+Generated: 2027-01-01T07:32:27+00:00
 
 ## 1. Toolchain facts
 
@@ -23,13 +23,13 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 | anti-cheat pass % | 0.0% | 100.0% |
 | @budget gate % | 0.0% | 100.0% |
 | blood test/check invocations | 64 | 41 |
-| wall-clock s | 20.39 | 14.15 |
+| wall-clock s | 22.03 | 14.59 |
 
 - `baseline` calls.jsonl: records `97`, doc/guide lookups `0`, repeated doc lookups `0` (context-bloat waste)
-  - slowest: test (1128 ms); test (1115 ms)
+  - slowest: test (1120 ms); test (1119 ms)
   - failing: test x16; pkg lock x1
 - `master` calls.jsonl: records `68`, doc/guide lookups `0`, repeated doc lookups `0` (context-bloat waste)
-  - slowest: test (1098 ms); check (776 ms)
+  - slowest: test (1077 ms); check (793 ms)
 
 ## 3. Repeated diagnostics & remaining failures
 
@@ -45,14 +45,14 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 
 ## 4. Repo state & rule files
 
+- commit: d67693a fix: isolation self-check recognizes the rglob guard line
+- commit: b4ba4c8 chore: record blood-master verification results [skip ci]
 - commit: 579c215 chore: finalize blood-master-v1 (compiler gaps, sync --check, agent wiring, isolation guard)
 - commit: b91942c chore: record blood-master verification results [skip ci]
-- commit: 19f5b1d chore: finalize audit packet diagnostics aggregation and history depth
-- commit: c0bde21 chore: record blood-master verification results [skip ci]
 - ratchet rounds (rules/traps.md, rules/, evals/tasks.json): 579c215 chore: finalize blood-master-v1 (compiler gaps, sync --check, agent wiring, isolation guard) / c8cd071 docs: honest H2 cascade note and multi-file probe; packet/sync update
-- rounds diff --stat (HEAD~4..HEAD): 23 files changed, 834 insertions(+), 265 deletions(-)
-- last commit stat: .github/workflows/blood-master.yml / 12 +++++; SKILL.md / 10 ++--; evals/run_eval.py / 4 ++; rules/traps.md / 21 ++++-----; tools/make_audit_packet.py / 8 ++++; tools/sync_blood.sh / 47 ++++++++++++++++---; tools/verify_repo.py / 65 ++++++++++++++++++++++++++; tools/wire_agents.sh / 96 ++++++++++++++++++++++++++++++++++
-- working diff --stat: .relay/SYNC_DELTA.md / 2 +- .relay/live/calls-head.txt / 6 +- .relay/live/eval-run.txt / 4 +- .relay/live/smoke-json.txt
+- rounds diff --stat (HEAD~4..HEAD): 23 files changed, 548 insertions(+), 240 deletions(-)
+- last commit stat: tools/verify_repo.py / 5 ++++-; 1 file changed, 4 insertions(+), 1 deletion(-)
+- working diff --stat: .relay/SYNC_DELTA.md / 2 +- .relay/live/calls-head.txt / 6 +- .relay/live/eval-run.txt / 4 +- .relay/live/isolation-chec
 - rules/cli-routing.md: 63 lines, sha256 c156bfa421e6
 - rules/first-try.md: 101 lines, sha256 e8ee60d3375b
 - rules/perf-verify.md: 116 lines, sha256 c45501d61e9a
@@ -74,7 +74,7 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 - gap: Traps skip 'defer' cleanups (documented); a wipe in 'defer' does not run after a trap.
 - CLI verification: fails=0
 - example verification failures: 0
-- eval isolation: ISOLATION FAIL fixture_examples=0 tempdir_default_system_tmp=True source_examples_refs=3 workdir=system-tmp-outside-repo
+- eval isolation: ISOLATION PASS fixture_examples=0 tempdir_default_system_tmp=True source_examples_refs=3 workdir=system-tmp-outside-repo
 - sync drift check: SYNC_CHECK PASS rc=0 sim_rc=1
 
 ## 6. Paths

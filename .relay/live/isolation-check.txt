@@ -1,1 +1,1 @@
-ISOLATION FAIL fixture_examples=0 tempdir_default_system_tmp=True source_examples_refs=3 workdir=system-tmp-outside-repo
+ISOLATION PASS fixture_examples=0 tempdir_default_system_tmp=True source_examples_refs=3 workdir=system-tmp-outside-repo
