@@ -195,7 +195,7 @@ def main() -> int:
     for name, ok, tail in summary:
         lines.append(f"V2_GATE {name} {'PASS' if ok else 'FAIL'}" + (f" :: {tail}" if tail else ""))
     (LIVE / "v2-summary.txt").write_text("\n".join(lines) + "\n")
-    (LIVE / "v2-failures.txt").write_text("\n".join(failures[:110]) + ("\n" if failures else "no failures\n"))
+    (LIVE / "v2-failures.txt").write_text("\n".join(failures[:90]) + ("\n" if failures else "no failures\n"))
     print(f"V2_VERIFY {'PASS' if not PROBLEMS else 'FAIL'} gates={len(summary)} problems={len(PROBLEMS)}")
     for p in PROBLEMS:
         print(f"V2_PROBLEM {p}")

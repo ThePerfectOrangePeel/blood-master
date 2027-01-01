@@ -70,7 +70,6 @@ jobs:
         if: always()
         run: |
           if [ -f .relay/live/v2-summary.txt ]; then cat .relay/live/v2-summary.txt; fi
-          if [ -f .relay/live/v2-failures.txt ]; then echo "--- failures ---"; cat .relay/live/v2-failures.txt; fi
 
       - name: Upload v2 artifacts
         if: always()
@@ -82,6 +81,22 @@ jobs:
             evals/report.json
             evals/report.md
             evals/blind_gauntlet/scoreboard.json
+
+      - name: Print failure diagnostics (tail)
+        if: failure()
+        run: |
+          if [ -f .relay/live/v2-failures.txt ]; then echo "--- failures ---"; head -n 90 .relay/live/v2-failures.txt; fi
+
+      - name: Commit failure diagnostics (for local audit)
+        if: failure() && github.event_name == 'push' && github.ref == 'refs/heads/v2-hardening'
+        run: |
+          git config user.name "blood-master-bot"
+          git config user.email "blood-master-bot@users.noreply.github.com"
+          git add -A .relay/live/v2-summary.txt .relay/live/v2-failures.txt .relay/live/v2-verify_skill.txt .relay/live/v2-blind_gauntlet.txt .relay/live/v2-extract_traps.txt 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: record v2 CI failure diagnostics [skip ci]"
+            git push
+          fi
 
       - name: Commit results, tag blood-master-v2-rc1, write V2 audit packet
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/v2-hardening' && contains(github.event.head_commit.message, '[tag v2-rc1]')
