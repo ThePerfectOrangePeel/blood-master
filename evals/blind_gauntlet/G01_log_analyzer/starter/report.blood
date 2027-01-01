@@ -1,0 +1,5 @@
+namespace logscan;
+
+priv fn count_level(lines: [str], want: str) -> u64 {
+    0
+}

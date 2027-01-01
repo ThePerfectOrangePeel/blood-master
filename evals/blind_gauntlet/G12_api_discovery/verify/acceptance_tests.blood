@@ -1,0 +1,10 @@
+namespace apidiscover;
+
+test "std.enc hex helpers work" {
+    assert hex_digit(0u8) == 48u8
+    assert hex_digit(10u8) == 97u8
+    assert hex_digit(15u8) == 102u8
+    assert hex_nibble(70u8) == .Some(15u8)
+    assert hex_nibble(57u8) == .Some(9u8)
+    assert hex_nibble(103u8) == .None
+}

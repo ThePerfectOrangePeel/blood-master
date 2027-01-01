@@ -1,0 +1,152 @@
+name: blood-master v2 verify
+
+on:
+  push:
+    branches: [v2-hardening, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  BLOOD_CALLS: "1"
+  BLOOD_VERSION: "0.0.30"
+  BLOOD_TOOLCHAIN: "local"
+  BLOOD_JOBS: "2"
+  MAX_BUILD_JOBS: "2"
+  BLOOD_TOOLCHAIN_AUTO: "0"
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Clang, lld, wasm-ld and Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm python3 curl git
+          if ! command -v wasm-ld >/dev/null 2>&1; then
+            ld=$(ls /usr/bin/wasm-ld* 2>/dev/null | head -n 1 || true)
+            [ -n "$ld" ] && sudo ln -sf "$ld" /usr/local/bin/wasm-ld
+          fi
+          clang --version | head -n 2
+          (wasm-ld --version || true) | head -n 1
+          python3 --version
+
+      - name: Install Blood ${{ env.BLOOD_VERSION }}
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/anomalyco/blood/v${BLOOD_VERSION}/tools/install/install.sh" -o /tmp/blood-install.sh
+          sh /tmp/blood-install.sh --version "${BLOOD_VERSION}"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+
+      - name: Probe toolchain and RAM cap
+        run: |
+          export PATH="$HOME/.blood/bin:$PATH"
+          nproc; free -g | awk '/Mem:/{print "RAM_GB="$2}'
+          blood --version
+          if [ "$(free -m | awk '/Mem:/{print $2}')" -lt 24576 ]; then
+            echo "MAX_BUILD_JOBS=2" >> "$GITHUB_ENV"
+            echo "BLOOD_JOBS=2" >> "$GITHUB_ENV"
+            echo "RAM_CAP=MAX_BUILD_JOBS=2"
+          fi
+
+      - name: Verify CLI flags
+        run: |
+          export PATH="$HOME/.blood/bin:$PATH"
+          bash tools/verify_cli.sh
+
+      - name: Verify v2 (audit, traps, skill truth, smoke compiler, blind gauntlet, wiring, live eval status, examples)
+        run: |
+          export PATH="$HOME/.blood/bin:$PATH"
+          python3 tools/verify_v2.py
+
+      - name: Print v2 summary
+        if: always()
+        run: |
+          if [ -f .relay/live/v2-summary.txt ]; then cat .relay/live/v2-summary.txt; fi
+
+      - name: Upload v2 artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relay-v2
+          path: |
+            .relay/
+            evals/report.json
+            evals/report.md
+            evals/blind_gauntlet/scoreboard.json
+
+      - name: Print failure diagnostics (tail)
+        if: failure()
+        run: |
+          if [ -f .relay/live/v2-failures.txt ]; then echo "--- failures ---"; head -n 90 .relay/live/v2-failures.txt; fi
+
+      - name: Commit failure diagnostics (for local audit)
+        if: failure() && github.event_name == 'push' && github.ref == 'refs/heads/v2-hardening'
+        run: |
+          git config user.name "blood-master-bot"
+          git config user.email "blood-master-bot@users.noreply.github.com"
+          git add -A .relay/live/v2-summary.txt .relay/live/v2-failures.txt .relay/live/v2-verify_skill.txt .relay/live/v2-blind_gauntlet.txt .relay/live/v2-extract_traps.txt 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: record v2 CI failure diagnostics [skip ci]"
+            git push
+          fi
+
+      - name: Commit results, tag blood-master-v2-rc1, write V2 audit packet
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/v2-hardening' && contains(github.event.head_commit.message, '[tag v2-rc1]')
+        run: |
+          set -e
+          git config user.name "blood-master-bot"
+          git config user.email "blood-master-bot@users.noreply.github.com"
+          git add -A .relay 2>/dev/null || true
+          git add -A evals/report.json evals/report.md evals/live_eval_report.json 2>/dev/null || true
+          git add -A evals/blind_gauntlet/scoreboard.json evals/COLD_PROMPTS rules/traps.md 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: record blood-master v2 verification results [skip ci]"
+            git push
+          fi
+          git fetch --tags --force || true
+          if git rev-parse -q --verify refs/tags/blood-master-v2-rc1 >/dev/null; then
+            TAG_SHA=$(git rev-list -n 1 blood-master-v2-rc1)
+            echo "tag_exists blood-master-v2-rc1 $TAG_SHA"
+          else
+            TAG_SHA=$(git rev-parse HEAD)
+            git tag -a blood-master-v2-rc1 -m "blood-master v2 rc1: mechanical tooling, blind gauntlet and live eval harness (anomalyco/blood v0.0.30)" "$TAG_SHA"
+            git push origin refs/tags/blood-master-v2-rc1
+            echo "tag_created blood-master-v2-rc1 $TAG_SHA"
+          fi
+          V1_SHA=$(git rev-list -n 1 blood-master-v1 2>/dev/null || echo unknown)
+          CI_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          python3 tools/make_v2_packet.py --tag-sha "$TAG_SHA" --v1-sha "$V1_SHA" --ci-url "$CI_URL"
+          git add .relay/V2_AUDIT_PACKET.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: record blood-master v2 audit packet [skip ci]"
+            git push
+          fi
+          echo "V2_TAG blood-master-v2-rc1 $TAG_SHA"
+
+      - name: Tag blood-master-v2-rc2 at tested SHA and commit evidence [skip ci]
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/v2-hardening' && contains(github.event.head_commit.message, '[tag v2-rc2]')
+        run: |
+          set -e
+          git config user.name "blood-master-bot"
+          git config user.email "blood-master-bot@users.noreply.github.com"
+          git fetch --tags --force || true
+          if git rev-parse -q --verify refs/tags/blood-master-v2-rc2 >/dev/null; then
+            echo "tag_exists blood-master-v2-rc2 $(git rev-list -n 1 blood-master-v2-rc2)"
+          else
+            git tag -a blood-master-v2-rc2 -m "blood-master v2 rc2: live audit evidence gates (anomalyco/blood v0.0.30)" "$GITHUB_SHA"
+            git push origin refs/tags/blood-master-v2-rc2
+            echo "tag_created blood-master-v2-rc2 $GITHUB_SHA"
+          fi
+          git add -A .relay/live .relay/traps-mining.json evals/report.json evals/report.md evals/live_eval_report.json evals/blind_gauntlet/scoreboard.json evals/COLD_PROMPTS rules/traps.md 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: record blood-master v2 rc2 verification evidence [skip ci]"
+            git push
+          fi

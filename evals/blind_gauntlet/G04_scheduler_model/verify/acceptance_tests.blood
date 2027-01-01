@@ -1,0 +1,8 @@
+namespace schedmodel;
+
+test "bounded scheduler model is proved" {
+    let sp = verify.spec<SchedModel, SchedState, SchedAct>(SchedModel { cap: 2u8 })
+    let found = sp.try_explore(.{ name: "scheduler", deadlock: true })
+    let assert .Proved { stats: .Graph { states, .. } } = found.verdict
+    assert states > 0
+}

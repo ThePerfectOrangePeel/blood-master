@@ -1,0 +1,7 @@
+{
+  "harness_kind": "REAL_LLM",
+  "status": "NOT_RUN_NO_API_KEY",
+  "metric_kind": "NOT_RUN_NO_API_KEY",
+  "generated_at": "2027-01-01T16:39:37+00:00",
+  "note": "Run with EVAL_BASE_URL, EVAL_API_KEY, EVAL_MODEL to collect REAL_LLM metrics."
+}

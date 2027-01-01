@@ -1,0 +1,6 @@
+namespace secretsign;
+
+priv fn tag_matches(key: [u8], msg: [u8], tag: [u8; 32]) -> bool needs { crypto.Crypto } {
+    let want: [u8; 32] = crypto.hmac.sha256(key, msg) ?? [0u8; 32]
+    std.crypto.ct_eq(want, tag)
+}

@@ -1,0 +1,13 @@
+namespace effectflow;
+
+pub struct KeyError {
+    pub key: str
+}
+
+pub service Store {
+    fn load(key: str) -> u64 fails { KeyError };
+}
+
+pub service Clock {
+    fn now_ms() -> u64;
+}

@@ -1,0 +1,8 @@
+namespace astarena;
+
+@derive(Copy)
+priv enum Expr {
+    Lit { value: u64 }
+    Add { left: u32, right: u32 }
+    Mul { left: u32, right: u32 }
+}

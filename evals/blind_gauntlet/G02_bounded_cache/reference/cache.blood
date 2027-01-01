@@ -1,0 +1,13 @@
+namespace boundedcache;
+
+priv fn put(mut map: std.SecureMap<str, u64>, cap: u64, key: str, value: u64) {
+    let present: bool = map.contains_str(key)
+    if present || map.len() < cap {
+        map.insert(key.clone(), value)
+    }
+}
+
+@budget(max_heap_allocs: 0, max_buffer_copies: 0)
+priv fn cached(map: std.SecureMap<str, u64>, key: view str) -> bool {
+    map.contains_str(key)
+}

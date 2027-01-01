@@ -1,0 +1,5 @@
+namespace apidiscover;
+
+priv fn hex_digit(v: u8) -> u8 {
+    std.enc.hex_digit_lower(v.to_u64())
+}

@@ -1,0 +1,17 @@
+namespace boundedcache;
+
+test "bounded cache enforces cap and updates existing keys" {
+    provide { std.sys.Random.Live } {
+        let map: std.SecureMap<str, u64> = std.SecureMap.new<str, u64>()?
+        put(mut map, 2, "alpha", 10)
+        put(mut map, 2, "beta", 20)
+        put(mut map, 2, "gamma", 30)
+        assert map.len() == 2
+        assert cached(map, "alpha")
+        assert cached(map, "beta")
+        assert !cached(map, "gamma")
+        put(mut map, 2, "alpha", 11)
+        assert map.len() == 2
+        assert map.get_cloned_str("alpha") == .Some(11)
+    }
+}

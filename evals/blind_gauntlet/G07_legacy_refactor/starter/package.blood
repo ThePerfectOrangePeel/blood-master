@@ -1,0 +1,9 @@
+Package {
+    name: "legacyrefactor"
+    deps: [Dep { name: "abi", source: .Blood }]
+    ffi: Ffi {
+        symbols: ["legacy_mix"]
+        common: Link { libs: ["m"] }
+        linux: Link { libs: ["m"] }
+    }
+}

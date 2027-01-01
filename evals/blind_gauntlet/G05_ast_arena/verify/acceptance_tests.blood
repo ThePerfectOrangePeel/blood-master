@@ -1,0 +1,13 @@
+namespace astarena;
+
+test "arena evaluator handles nested expression" {
+    let nodes: Vec<Expr> = [
+        Expr.Lit { value: 2 },
+        Expr.Lit { value: 3 },
+        Expr.Add { left: 0, right: 1 },
+        Expr.Mul { left: 2, right: 1 },
+    ]
+    assert eval_last(nodes, 3) == 15
+    let single: Vec<Expr> = [Expr.Lit { value: 7 }]
+    assert eval_last(single, 0) == 7
+}

@@ -1,0 +1,4 @@
+Package {
+    name: "schedmodel"
+    deps: [Dep { name: "verify", source: .Blood }]
+}

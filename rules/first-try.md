@@ -6,8 +6,36 @@ fresh Blood or fixing a syntax/ownership/effect diagnostic.
 ## 1. Signatures and effects (return type FIRST)
 
 ```blood
-pub fn f(x: T) -> U needs { Service } fails { ErrorType } {
-    // body
+namespace snippet;
+
+pub struct TagError {
+    pub code: u64
+}
+
+priv fn stamp(x: u64) -> u64 fails { TagError } {
+    if x == 0 { fail TagError { code: 1 } }
+    x + 1
+}
+
+test "return-first signature" {
+    assert (stamp(4) ?? 0) == 5
+}
+```
+
+```blood
+// EXPECT_FAIL
+namespace snippet;
+
+pub struct BadError {
+    pub at: u64
+}
+
+pub service Clock {
+    fn now() -> u64;
+}
+
+pub fn bad(x: u64) needs { Clock } fails { BadError } -> u64 {
+    x
 }
 ```
 

@@ -29,10 +29,10 @@ from upstream docs that the harness has not reproduced yet.
 | `untyped_literal` | Give a typed slot (`let x: u64 = 5`) or suffix (`5u64`). |
 | `unhandled_failure` / `undeclared_failure` | Handle with `?`/`??`/`catch` or add the error type to `fails { .. }`. |
 | `linear_not_consumed` | Consume linear values (`Secret.wipe()`, `TempDir.close(move t)`). |
-| `view_escapes` / `moved_read_param` [UNVERIFIED] | Clone out via `Vec.get_cloned(i)`, or take the parameter by `move`. |
-| `dot_call`: `str` has no `push_str` [UNVERIFIED] | Use `s.push(t)` on `str`; `.push_str` is on `std.bytes.Bytes`. |
-| `dot_call`: `.unwrap()` does not exist [UNVERIFIED] | Use `?`, `??`, or `.unwrap_or(default)`. |
-| `duplicate_definition`: test title equals `fn` name [UNVERIFIED] | Give the test a distinct title (spaces) or rename the fn. |
+| `view_escapes` / `moved_read_param` [OBSERVED] | Clone out via `Vec.get_cloned(i)`, or take the parameter by `move`. |
+| `dot_call`: `str` has no `push_str` [OBSERVED] | Use `s.push(t)` on `str`; `.push_str` is on `std.bytes.Bytes`. |
+| `dot_call`: `.unwrap()` does not exist [OBSERVED] | Use `?`, `??`, or `.unwrap_or(default)`. |
+| `duplicate_definition`: test title equals `fn` name [OBSERVED] | Give the test a distinct title (spaces) or rename the fn. |
 | `no_project` (exit 2) [UNVERIFIED] | Run `blood check`/`test` inside a folder with `package.blood`/`workspace.blood`. |
 | `blood test` exit 2 | Zero tests matched — target a test file, fix `-k`, or add a seeded test for `--seeds`. |
 | `callee_facts` cascade: `[access] unsupported construct: callee_facts` [UNVERIFIED] | Fix ONLY the first refused root body (stage `[access]` means an ownership/alias fault in the callee); rerun; never patch callers. |

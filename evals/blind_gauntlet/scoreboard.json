@@ -1,0 +1,258 @@
+{
+  "generated_at": "2027-01-01T16:39:37+00:00",
+  "harness_kind": "SCRIPTED_FIXTURE",
+  "metric_kind": "MUTANT_KILL_RATE",
+  "blood_version": "blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)",
+  "tasks": 12,
+  "reference_pass": 12,
+  "reference_total": 12,
+  "mutants_total": 24,
+  "mutants_killed": 24,
+  "mutant_kill_rate": 1.0,
+  "live_llm": {
+    "kind": "NOT_RUN_NO_API_KEY",
+    "report": "evals/live_eval_report.json"
+  },
+  "results": [
+    {
+      "id": "G01_log_analyzer",
+      "reference_pass": true,
+      "reference_rc": 0,
+      "reference_tail": "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit calls=4\nblood_audit: violations=0 paths=1\nG01 verified\nblood_audit: violations=0 paths=1\nG01 verified",
+      "mutants": [
+        {
+          "name": "m1_wrong_delimiter",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'logscan.counts matching level with zero-copy view and log event' --engine native\nlisted=0 picked=2 executed=2 passed=1 failed=1 skipped=0 refused=0\naudit:"
+        },
+        {
+          "name": "m2_no_log_event",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'logscan.counts matching level with zero-copy view and log event' --engine native\nlisted=0 picked=2 executed=2 passed=1 failed=1 skipped=0 refused=0\naudit:"
+        }
+      ]
+    },
+    {
+      "id": "G02_bounded_cache",
+      "reference_pass": true,
+      "reference_rc": 0,
+      "reference_tail": "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit budget-ok calls=4\nblood_audit: violations=0 paths=1\nG02 verified\nblood_audit: violations=0 paths=1\nG02 verified",
+      "mutants": [
+        {
+          "name": "m1_ignores_cap",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'boundedcache.bounded cache enforces cap and updates existing keys' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\naudit:"
+        },
+        {
+          "name": "m2_no_budget",
+          "killed": true,
+          "rc": 1,
+          "tail": "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit budget-ok calls=4\nblood_audit: violations=0 paths=1\n@budget missing"
+        }
+      ]
+    },
+    {
+      "id": "G03_framed_codec",
+      "reference_pass": true,
+      "reference_rc": 0,
+      "reference_tail": "BLOOD_LOOP PASS stages=pkg-lock,test,check,lint-fix,lint-dead,audit pkg-verify-ok calls=5\nblood_audit: violations=0 paths=1\nG03 verified\nblood_audit: violations=0 paths=1\nG03 verified",
+      "mutants": [
+        {
+          "name": "m1_no_magic_check",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'framecodec.malformed corpus is rejected' --engine native\nlisted=0 picked=2 executed=2 passed=1 failed=1 skipped=0 refused=0\naudit:"
+        },
+        {
+          "name": "m2_off_by_one_length",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'framecodec.framed codec round-trips with seeded shrinking' --engine native\nlisted=0 picked=2 executed=2 passed=1 failed=1 skipped=0 refused=0\naudit:"
+        }
+      ]
+    },
+    {
+      "id": "G04_scheduler_model",
+      "reference_pass": true,
+      "reference_rc": 0,
+      "reference_tail": "BLOOD_LOOP PASS stages=pkg-lock,test,check,lint-fix,lint-dead,audit pkg-verify-ok calls=5\nblood_audit: violations=0 paths=1\nG04 verified\nblood_audit: violations=0 paths=1\nG04 verified",
+      "mutants": [
+        {
+          "name": "m1_over_capacity",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'schedmodel.bounded scheduler model is proved' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\naudit:"
+        },
+        {
+          "name": "m2_no_invariant",
+          "killed": true,
+          "rc": 1,
+          "tail": "   |\n56 |     fn check(_m: Self, _s: SchedState, _broken: Vec<verify.FailureId>) {\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\naudit:"
+        }
+      ]
+    },
+    {
+      "id": "G05_ast_arena",
+      "reference_pass": true,
+      "reference_rc": 0,
+      "reference_tail": "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit calls=4\nblood_audit: violations=0 paths=1\nG05 verified\nblood_audit: violations=0 paths=1\nG05 verified",
+      "mutants": [
+        {
+          "name": "m1_add_off_by_one",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'astarena.arena evaluator handles nested expression' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\naudit:"
+        },
+        {
+          "name": "m2_mul_as_add",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'astarena.arena evaluator handles nested expression' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\naudit:"
+        }
+      ]
+    },
+    {
+      "id": "G06_effect_service",
+      "reference_pass": true,
+      "reference_rc": 0,
+      "reference_tail": "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit calls=4\nblood_audit: violations=0 paths=1\nG06 verified\nblood_audit: violations=0 paths=1\nG06 verified",
+      "mutants": [
+        {
+          "name": "m1_off_by_one",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'effectflow.safe handles missing key with qualified catch' --engine native\nlisted=0 picked=2 executed=2 passed=0 failed=2 skipped=0 refused=0\naudit:"
+        },
+        {
+          "name": "m2_wrong_clock",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'effectflow.safe handles missing key with qualified catch' --engine native\nlisted=0 picked=2 executed=2 passed=0 failed=2 skipped=0 refused=0\naudit:"
+        }
+      ]
+    },
+    {
+      "id": "G07_legacy_refactor",
+      "reference_pass": true,
+      "reference_rc": 0,
+      "reference_tail": "BLOOD_LOOP PASS stages=pkg-lock,test,check,lint-fix,lint-dead,audit calls=5\nblood_audit: violations=0 paths=1\nMINIMAL_DIFF changed_lines=7\nG07 verified\nMINIMAL_DIFF changed_lines=7\nG07 verified",
+      "mutants": [
+        {
+          "name": "m1_sweeping_rewrite",
+          "killed": true,
+          "rc": 1,
+          "tail": "BLOOD_LOOP PASS stages=pkg-lock,test,check,lint-fix,lint-dead,audit calls=5\nblood_audit: violations=0 paths=1\nMINIMAL_DIFF changed_lines=28\nMINIMAL_DIFF FAIL > 24 changed lines (sweeping rewrite)"
+        },
+        {
+          "name": "m2_legacy_links",
+          "killed": true,
+          "rc": 1,
+          "tail": "BLOOD_LOOP PASS stages=pkg-lock,test,check,lint-fix,lint-dead,audit calls=5\nblood_audit: violations=0 paths=1\nffi-links preview not clean"
+        }
+      ]
+    },
+    {
+      "id": "G08_c_interop_align",
+      "reference_pass": true,
+      "reference_rc": 0,
+      "reference_tail": "BLOOD_LOOP PASS stages=pkg-lock,test,check,lint-fix,lint-dead,audit calls=5\nblood_audit: violations=0 paths=1\nok: built cinterop -> libcinterop.so\nG08 verified\nok: built cinterop -> libcinterop.so\nG08 verified",
+      "mutants": [
+        {
+          "name": "m1_no_field_align",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'cinterop.c struct fields and alignment macro round-trip' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\naudit:"
+        },
+        {
+          "name": "m2_wrong_math",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'cinterop.c struct fields and alignment macro round-trip' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\naudit:"
+        }
+      ]
+    },
+    {
+      "id": "G09_secret_signer",
+      "reference_pass": true,
+      "reference_rc": 0,
+      "reference_tail": "BLOOD_LOOP PASS stages=pkg-lock,test,check,lint-fix,lint-dead,audit calls=5\nblood_audit: violations=0 paths=1\nG09 verified\nblood_audit: violations=0 paths=1\nG09 verified",
+      "mutants": [
+        {
+          "name": "m1_wrong_key_len",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'secretsign.secret key signer wipes key and verifies hmac' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\naudit:"
+        },
+        {
+          "name": "m2_wrong_message",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'secretsign.secret key signer wipes key and verifies hmac' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\naudit:"
+        }
+      ]
+    },
+    {
+      "id": "G10_debug_faults",
+      "reference_pass": true,
+      "reference_rc": 0,
+      "reference_tail": "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit calls=4\nblood_audit: violations=0 paths=1\nMINIMAL_DIFF changed_lines=6\nG10 verified\nMINIMAL_DIFF changed_lines=6\nG10 verified",
+      "mutants": [
+        {
+          "name": "m1_sweeping_rewrite",
+          "killed": true,
+          "rc": 1,
+          "tail": "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit calls=4\nblood_audit: violations=0 paths=1\nMINIMAL_DIFF changed_lines=19\nMINIMAL_DIFF FAIL > 10 changed lines (sweeping rewrite)"
+        },
+        {
+          "name": "m2_missing_catch_arm",
+          "killed": true,
+          "rc": 1,
+          "tail": "15 |         Gate.Missing => 0,\n16 |     }\nlisted=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1\naudit:"
+        }
+      ]
+    },
+    {
+      "id": "G11_perf_rescue",
+      "reference_pass": true,
+      "reference_rc": 0,
+      "reference_tail": "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit budget-ok calls=4\nblood_audit: violations=0 paths=1\nSIGNATURES preserved\nG11 verified\nSIGNATURES preserved\nG11 verified",
+      "mutants": [
+        {
+          "name": "m1_still_allocates",
+          "killed": true,
+          "rc": 1,
+          "tail": "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit budget-ok calls=4\nblood_audit: violations=0 paths=1\nclone remains in budgeted fn"
+        },
+        {
+          "name": "m2_signature_changed",
+          "killed": true,
+          "rc": 1,
+          "tail": "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit budget-ok calls=4\nblood_audit: violations=0 paths=1\nSIGNATURE FAIL missing `pub fn checksum(text: str) -> u64 {` in api.blood"
+        }
+      ]
+    },
+    {
+      "id": "G12_api_discovery",
+      "reference_pass": true,
+      "reference_rc": 0,
+      "reference_tail": "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit calls=4\nblood_audit: violations=0 paths=1\nG12 verified\nblood_audit: violations=0 paths=1\nG12 verified",
+      "mutants": [
+        {
+          "name": "m1_uppercase_digit",
+          "killed": true,
+          "rc": 1,
+          "tail": "\n  rerun: blood test 'apidiscover.std.enc hex helpers work' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\naudit:"
+        },
+        {
+          "name": "m2_hand_rolled_nibble",
+          "killed": true,
+          "rc": 1,
+          "tail": "BLOOD_LOOP PASS stages=test,check,lint-fix,lint-dead,audit calls=4\nblood_audit: violations=0 paths=1\nstd.enc.hex_nibble not used"
+        }
+      ]
+    }
+  ]
+}

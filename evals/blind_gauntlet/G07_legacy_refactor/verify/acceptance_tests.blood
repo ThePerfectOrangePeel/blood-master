@@ -1,0 +1,10 @@
+namespace legacyrefactor;
+
+test "sealed trait impl compiles and pair macro exported" {
+    let p = Pair { tag: 3, value: 4 }
+    assert legacy_mix(p) == 7
+    let decl = abi.C.c_decl(Option<Pair>.None)
+    assert decl.contains("BLOOD_ALIGNAS")
+    let t = Tag {}
+    assert t.score() == 9
+}

@@ -1,0 +1,23 @@
+namespace framecodec;
+
+priv fn rejected_frame(raw: Vec<u8>) -> bool {
+    try { decode(raw)?; false } catch { std.Malformed { .. } => true }
+}
+
+test "framed codec round-trips with seeded shrinking" {
+    verify.property(seed: 1337, trials: 128) { mut t =>
+        let raw = t.vec<u8>(16) { mut t => t.draw<u8>() }
+        let b = Blob { data: move raw }
+        let back = decode(encode(b)) ?? Blob { data: Vec.new<u8>() }
+        back.data == b.data
+    }
+}
+
+test "malformed corpus is rejected" {
+    let empty: Vec<u8> = []
+    assert rejected_frame(empty)
+    let bad_magic: Vec<u8> = [0u8, 0u8]
+    assert rejected_frame(bad_magic)
+    let truncated: Vec<u8> = [0xa5u8, 3u8, 1u8]
+    assert rejected_frame(truncated)
+}

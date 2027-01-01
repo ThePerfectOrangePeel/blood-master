@@ -1,0 +1,7 @@
+namespace logscan;
+
+@derive(cli.Command)
+priv struct ScanArgs {
+    @cli.Command(short: "l", help: "level to count", default: "error")
+    pub level: str
+}

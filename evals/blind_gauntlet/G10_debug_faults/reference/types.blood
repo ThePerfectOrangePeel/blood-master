@@ -1,0 +1,9 @@
+namespace debugfaults;
+
+priv fn widen(x: u64) -> u64 {
+    x
+}
+
+priv fn width() -> u64 {
+    widen(4u64)
+}

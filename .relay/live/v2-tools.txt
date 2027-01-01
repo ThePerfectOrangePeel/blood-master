@@ -1,0 +1,7 @@
+| Tool | Verification | Result |
+|---|---|---|
+| `tools/blood_audit.py` | blood_audit self-test: PASS caught=13/13 failures=0 | PASS |
+| `tools/blood_loop.sh` | called by 12/12 gauntlet verify suites; first-root-fault truncation <=40 lines | PASS |
+| `tools/verify_skill.py` | skill blocks=11 failed=0; dead_flags=0; stale_versions=0 | PASS |
+| `tools/extract_traps.py` | TRAPS_MINE candidates=4 verified=4 promoted=0 upstream_files=20 calls_failing=1 | PASS |
+| `tools/wire_agents.sh` | WIRE_IDEMPOTENCY PASS fake_home=/tmp/tmp.efJ5Eh0iZS fails=0 | PASS |

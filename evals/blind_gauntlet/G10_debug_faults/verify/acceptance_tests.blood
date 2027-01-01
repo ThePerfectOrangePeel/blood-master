@@ -1,0 +1,9 @@
+namespace debugfaults;
+
+test "three planted faults fixed" {
+    let xs: Vec<u64> = [1, 2, 3]
+    assert raw(mut xs) == 6
+    assert width() == 4
+    assert safe(0) == 0
+    assert safe(5) == 1
+}

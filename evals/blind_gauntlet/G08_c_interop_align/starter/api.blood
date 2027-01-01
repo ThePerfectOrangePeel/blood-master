@@ -1,0 +1,6 @@
+namespace cinterop;
+
+@export("cinterop_score")
+pub fn cinterop_score(s: ScoreIn) -> u64 {
+    0
+}

@@ -1,0 +1,129 @@
+name: blood-master upstream drift sync
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  BLOOD_CALLS: "1"
+  BLOOD_JOBS: "2"
+  MAX_BUILD_JOBS: "2"
+  BLOOD_TOOLCHAIN: "local"
+  BLOOD_TOOLCHAIN_AUTO: "0"
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Clang, lld, wasm-ld and Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm python3 curl git
+          if ! command -v wasm-ld >/dev/null 2>&1; then
+            ld=$(ls /usr/bin/wasm-ld* 2>/dev/null | head -n 1 || true)
+            [ -n "$ld" ] && sudo ln -sf "$ld" /usr/local/bin/wasm-ld
+          fi
+
+      - name: Check latest anomalyco/blood release vs pin
+        id: release
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re, urllib.request
+          pin = json.load(open(".relay/upstream_pin.json"))
+          pinned = pin.get("version", "0.0.30")
+          req = urllib.request.Request("https://api.github.com/repos/anomalyco/blood/releases/latest",
+                                       headers={"Accept": "application/vnd.github+json", "User-Agent": "blood-master-sync"})
+          rel = json.loads(urllib.request.urlopen(req, timeout=60).read().decode())
+          tag = rel.get("tag_name", "")
+          ver = tag.lstrip("v")
+          def parts(v):
+              return tuple(int(x) for x in re.findall(r"\d+", v)[:3])
+          newer = bool(re.match(r"^\d+\.\d+\.\d+$", ver)) and parts(ver) > parts(pinned)
+          print(f"latest={ver}")
+          print(f"pinned={pinned}")
+          print(f"newer={'true' if newer else 'false'}")
+          print(f"tag={tag}")
+          PY
+          cat "$GITHUB_OUTPUT"
+
+      - name: Install newer Blood toolchain
+        if: steps.release.outputs.newer == 'true'
+        run: |
+          VER="${{ steps.release.outputs.latest }}"
+          curl -fsSL "https://raw.githubusercontent.com/anomalyco/blood/v${VER}/tools/install/install.sh" -o /tmp/blood-install.sh
+          sh /tmp/blood-install.sh --version "${VER}"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+
+      - name: Run drift checks and tests on newer toolchain
+        if: steps.release.outputs.newer == 'true'
+        run: |
+          export PATH="$HOME/.blood/bin:$PATH"
+          mkdir -p .relay/live
+          set +e
+          bash tools/sync_blood.sh > .relay/live/sync-run.txt 2>&1
+          SYNC_RC=$?
+          python3 tools/verify_skill.py > .relay/live/sync-verify-skill.txt 2>&1
+          SKILL_RC=$?
+          python3 evals/smoke_compiler.py --mode both > .relay/live/sync-smoke.txt 2>&1
+          SMOKE_RC=$?
+          python3 evals/blind_gauntlet/grade.py > .relay/live/sync-gauntlet.txt 2>&1
+          GAUNTLET_RC=$?
+          {
+            echo "sync_rc=$SYNC_RC verify_skill_rc=$SKILL_RC smoke_compiler_rc=$SMOKE_RC blind_gauntlet_rc=$GAUNTLET_RC"
+            tail -n 3 .relay/live/sync-verify-skill.txt .relay/live/sync-smoke.txt .relay/live/sync-gauntlet.txt 2>/dev/null
+          } > .relay/live/sync-summary.txt
+          cat .relay/live/sync-summary.txt
+          # Never fail before the draft PR is opened; results are recorded in the PR body.
+          exit 0
+
+      - name: Open draft PR for newer release (never auto-merge)
+        if: steps.release.outputs.newer == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VER="${{ steps.release.outputs.latest }}"
+          BRANCH="blood-sync-v${VER}"
+          git config user.name "blood-master-bot"
+          git config user.email "blood-master-bot@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          # Record proposed pin bump (draft PR only; main is never merged automatically).
+          python3 - "$VER" "${{ steps.release.outputs.tag }}" <<'PY'
+          import datetime, hashlib, json, re, subprocess, sys
+          from pathlib import Path
+          ver, tag = sys.argv[1], sys.argv[2]
+          pinp = Path(".relay/upstream_pin.json")
+          pin = json.loads(pinp.read_text())
+          commit = subprocess.run(["git", "ls-remote", "https://github.com/anomalyco/blood.git", f"refs/tags/{tag}^{{}}"],
+                                  capture_output=True, text=True).stdout.strip().split(" ")[0]
+          if not commit:
+              commit = subprocess.run(["git", "ls-remote", "https://github.com/anomalyco/blood.git", f"refs/tags/{tag}"],
+                                      capture_output=True, text=True).stdout.strip().split(" ")[0]
+          sk = Path.home() / ".blood" / "toolchains" / f"v{ver}" / "share" / "skill" / "SKILL.md"
+          sha = hashlib.sha256(sk.read_bytes()).hexdigest() if sk.exists() else pin.get("official_skill_sha256", "")
+          lines = len(sk.read_text(errors="replace").splitlines()) if sk.exists() else pin.get("official_skill_lines")
+          pin.update({"tag": tag, "version": ver, "commit": commit or pin.get("commit"), "installed_version": ver,
+                      "official_skill_sha256": sha, "official_skill_lines": lines,
+                      "official_skill_path": f"~/.blood/toolchains/v{ver}/share/skill/SKILL.md",
+                      "verified_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")})
+          pinp.write_text(json.dumps(pin, indent=2) + "\n")
+          PY
+          git add .relay/SYNC_DELTA.md .relay/upstream_pin.json .relay/live/sync-summary.txt 2>/dev/null || true
+          git commit -m "chore: upstream blood v${VER} sync delta (draft)" || true
+          git push origin "$BRANCH"
+          if gh pr list --head "$BRANCH" --json number --jq '.[0].number' | grep -q .; then
+            echo "draft PR already exists for $BRANCH"
+          else
+            BODY=$(printf 'Automated upstream sync for anomalyco/blood %s.\n\n%s\n\nDraft only: tests above are recorded verbatim; never auto-merged.\n\n%s' \
+              "$VER" "$(cat .relay/live/sync-summary.txt 2>/dev/null)" "$(head -n 80 .relay/SYNC_DELTA.md 2>/dev/null)")
+            gh pr create --draft --base main --head "$BRANCH" --title "Upstream sync: anomalyco/blood ${VER}" --body "$BODY"
+          fi

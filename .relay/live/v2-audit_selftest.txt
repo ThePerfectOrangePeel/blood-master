@@ -1,0 +1,2 @@
+SELF_TEST examples zero false positives
+blood_audit self-test: PASS caught=13/13 failures=0

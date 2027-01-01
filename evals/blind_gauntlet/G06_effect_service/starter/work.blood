@@ -1,0 +1,9 @@
+namespace effectflow;
+
+priv fn stamp(key: str) -> u64 needs { Store, Clock } fails { KeyError } {
+    0
+}
+
+priv fn safe(key: str) -> u64 needs { Store, Clock } {
+    0
+}

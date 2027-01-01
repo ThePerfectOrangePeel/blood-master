@@ -1,0 +1,18 @@
+namespace logscan;
+
+test "cli arg parsing selects level" {
+    let args = cli.parse<ScanArgs>(["-l", "error"])?
+    assert args.level == "error"
+}
+
+test "counts matching level with zero-copy view and log event" {
+    provide { std.Log.Sim } {
+        let lines: Vec<str> = ["error disk full", "info ok", "error bad read"]
+        let hits = count_level(lines, "error")
+        assert hits == 2
+        let events = std.sim.Log.events()
+        assert events.len() == 1
+        assert events[0].msg == "scan"
+        assert events[0].fields[0] == std.log.OwnedField.uint("hits", 2)
+    }
+}

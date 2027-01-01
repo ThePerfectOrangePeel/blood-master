@@ -1,0 +1,4 @@
+Package {
+    name: "framecodec"
+    test_deps: [Dep { name: "verify", source: .Blood }]
+}
