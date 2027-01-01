@@ -1,0 +1,35 @@
+$ blood check --all-errors (exit 1)
+[access] rejected aliased_loop_source: cannot mutate `xs` while iterating over it (borrowed at expr 4) — collect edits or iterate over a `.clone()` (task:task.raw) at task.blood:7:9 (expr 11)
+ --> task.blood:7:9
+  |
+7 |         xs.push(0)
+ at task.blood:5:18 (expr 4): borrows `xs` here
+ --> task.blood:5:18
+  |
+5 |     for x in mut xs {
+error: 1 definition(s) refused
+
+$ blood check (exit 1)
+[access] rejected aliased_loop_source: cannot mutate `xs` while iterating over it (borrowed at expr 4) — collect edits or iterate over a `.clone()` (task:task.raw) at task.blood:7:9 (expr 11)
+ --> task.blood:7:9
+  |
+7 |         xs.push(0)
+ at task.blood:5:18 (expr 4): borrows `xs` here
+ --> task.blood:5:18
+  |
+5 |     for x in mut xs {
+error: 1 definition(s) refused
+
+$ blood test (exit 2)
+query-v2 test scope=workspace
+task.chain result (depth 0, Direct) unprepared
+refused task.chain result: [access] rejected aliased_loop_source: cannot mutate `xs` while iterating over it (borrowed at expr 4) — collect edits or iterate over a `.clone()` (task:task.raw) at task.blood:7:9 (expr 11)
+ --> task.blood:7:9
+  |
+7 |         xs.push(0)
+ at task.blood:5:18 (expr 4): borrows `xs` here
+ --> task.blood:5:18
+  |
+5 |     for x in mut xs {
+listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1
+

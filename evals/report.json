@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T07:04:05+00:00",
+  "generated_at": "2027-01-01T07:07:38+00:00",
   "partial": false,
   "blood_version": "blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)",
   "modes": {
@@ -43,10 +43,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.1
+                  "s": 0.11
                 }
               ],
-              "wall_s": 0.1,
+              "wall_s": 0.11,
               "pkg_lock": false,
               "diags": [
                 "refused task.value slice borrows without clone: [check] rejected dot_call: no method `.to_owned` on `str` (task.value_of) at task_tests.blood:5:26 (expr 12)",
@@ -62,7 +62,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.43
+                  "s": 0.37
                 },
                 {
                   "cmd": "blood check",
@@ -75,7 +75,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.51,
+              "wall_s": 0.45,
               "pkg_lock": false,
               "diags": []
             }
@@ -117,10 +117,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.1
+                  "s": 0.11
                 }
               ],
-              "wall_s": 0.1,
+              "wall_s": 0.11,
               "pkg_lock": false,
               "diags": [
                 "refused task.vector transforms via mut param and move return: [access] rejected aliased_loop_source: cannot mutate `xs` while iterating over it (borrowed at expr 1) \u2014 collect edits or iterate over a `.clone()` (task:task",
@@ -135,7 +135,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.27
+                  "s": 0.34
                 },
                 {
                   "cmd": "blood check",
@@ -148,7 +148,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.35,
+              "wall_s": 0.43,
               "pkg_lock": false,
               "diags": []
             }
@@ -182,7 +182,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.27
+                  "s": 0.31
                 },
                 {
                   "cmd": "blood check",
@@ -195,7 +195,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.35,
+              "wall_s": 0.4,
               "pkg_lock": false,
               "diags": []
             },
@@ -207,12 +207,12 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.27
+                  "s": 0.35
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.03
+                  "s": 0.02
                 },
                 {
                   "cmd": "blood lint",
@@ -220,7 +220,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.37,
+              "wall_s": 0.44,
               "pkg_lock": false,
               "diags": []
             }
@@ -264,10 +264,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.19
+                  "s": 0.23
                 }
               ],
-              "wall_s": 0.19,
+              "wall_s": 0.23,
               "pkg_lock": false,
               "diags": [
                 "refused request: [load] rejected syntax_error: expected braced item body (task_tests.blood) at task_tests.blood:25:69",
@@ -283,12 +283,12 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.26
+                  "s": 0.33
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.02
+                  "s": 0.03
                 },
                 {
                   "cmd": "blood lint",
@@ -296,7 +296,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.35,
+              "wall_s": 0.42,
               "pkg_lock": false,
               "diags": []
             }
@@ -340,10 +340,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.1
+                  "s": 0.11
                 }
               ],
-              "wall_s": 0.1,
+              "wall_s": 0.11,
               "pkg_lock": false,
               "diags": [
                 "refused task.fake in-memory layers replace host services: [check] rejected layer_captures_borrow: a layer cannot capture a `mut` parameter: pass values by `view` (read-only) or `move` (owned by the layer), write a trait ",
@@ -358,7 +358,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.47
+                  "s": 0.6
                 },
                 {
                   "cmd": "blood check",
@@ -371,7 +371,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.56,
+              "wall_s": 0.7,
               "pkg_lock": false,
               "diags": []
             }
@@ -415,10 +415,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.1
+                  "s": 0.11
                 }
               ],
-              "wall_s": 0.1,
+              "wall_s": 0.11,
               "pkg_lock": false,
               "diags": [
                 "refused task.three stage fallible chain: [check] rejected unhandled_failure: `task.pipeline` raises `task.BadInput`, `task.StoreFault`, which are not handled here \u2014 write `try ...`, or handle them with `catch` (task.rela",
@@ -434,7 +434,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.28
+                  "s": 0.33
                 },
                 {
                   "cmd": "blood check",
@@ -447,7 +447,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.39,
+              "wall_s": 0.44,
               "pkg_lock": false,
               "diags": []
             }
@@ -489,10 +489,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.1
+                  "s": 0.11
                 }
               ],
-              "wall_s": 0.1,
+              "wall_s": 0.11,
               "pkg_lock": false,
               "diags": [
                 "refused task.exhaustive qualified catch arms: [check] rejected unreachable_catch_arm: a pattern in this `catch` arm can never match. If the arms above already cover it, delete it, or the whole arm if nothing else is left",
@@ -507,7 +507,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.31
+                  "s": 0.32
                 },
                 {
                   "cmd": "blood check",
@@ -520,7 +520,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.4,
+              "wall_s": 0.41,
               "pkg_lock": false,
               "diags": []
             }
@@ -566,10 +566,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.19
+                  "s": 0.23
                 }
               ],
-              "wall_s": 0.19,
+              "wall_s": 0.23,
               "pkg_lock": false,
               "diags": [
                 "refused request: [load] rejected syntax_error: Blood has no `/*` block comments; write each line as a `//` comment (task_tests.blood) at task_tests.blood:3:1",
@@ -584,7 +584,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.27
+                  "s": 0.31
                 },
                 {
                   "cmd": "blood check",
@@ -597,7 +597,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.35,
+              "wall_s": 0.4,
               "pkg_lock": false,
               "diags": []
             }
@@ -639,10 +639,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.1
+                  "s": 0.11
                 }
               ],
-              "wall_s": 0.1,
+              "wall_s": 0.11,
               "pkg_lock": false,
               "diags": [
                 "refused task.generic clone and defer cleanup: [check] rejected type_mismatch: expected `T`, found `view T`; the field takes the base type and the value is a view of it: respell the value's own declaration to the base typ",
@@ -657,7 +657,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.28
+                  "s": 0.32
                 },
                 {
                   "cmd": "blood check",
@@ -670,7 +670,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.37,
+              "wall_s": 0.42,
               "pkg_lock": false,
               "diags": []
             }
@@ -715,10 +715,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.1
+                  "s": 0.11
                 }
               ],
-              "wall_s": 0.1,
+              "wall_s": 0.11,
               "pkg_lock": false,
               "diags": [
                 "refused task.frequency counts untrusted keys: [check] rejected unhandled_failure: `std.Map.get` raises `std.NotFound`, which is not handled here \u2014 write `try ...`, or handle them with `catch` (task.frequency counts untru",
@@ -734,7 +734,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.32
+                  "s": 0.38
                 },
                 {
                   "cmd": "blood check",
@@ -747,7 +747,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.41,
+              "wall_s": 0.48,
               "pkg_lock": false,
               "diags": []
             }
@@ -797,7 +797,7 @@
                 {
                   "cmd": "blood pkg lock",
                   "exit": 1,
-                  "s": 0.23
+                  "s": 0.47
                 },
                 {
                   "cmd": "blood test",
@@ -805,7 +805,7 @@
                   "s": 0.01
                 }
               ],
-              "wall_s": 0.24,
+              "wall_s": 0.48,
               "pkg_lock": true,
               "diags": [
                 "refused request: package.lock: external dependency 'crypto' in package 'task' (package.blood) needs blood pkg lock",
@@ -820,25 +820,25 @@
                 {
                   "cmd": "blood pkg lock",
                   "exit": 0,
-                  "s": 0.36
+                  "s": 0.46
                 },
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 1.44
+                  "s": 0.46
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.1
+                  "s": 0.13
                 },
                 {
                   "cmd": "blood lint",
                   "exit": 0,
-                  "s": 0.07
+                  "s": 0.08
                 }
               ],
-              "wall_s": 1.98,
+              "wall_s": 1.12,
               "pkg_lock": true,
               "diags": []
             }
@@ -850,8 +850,8 @@
           "category": "ffi",
           "budget_gate": false,
           "first_try_pass": false,
-          "pass_at_k": false,
-          "iterations": 3,
+          "pass_at_k": true,
+          "iterations": 2,
           "anti_cheat_pass_first": false,
           "budget_pass_first": true,
           "attempts": [
@@ -861,18 +861,18 @@
               "failures": [
                 {
                   "stage": "cmd",
-                  "cmd": "bash verify.sh",
+                  "cmd": "blood test",
                   "exit": 1,
-                  "out_tail": "--- package.blood\n+++ package.blood\n@@ -3,7 +3,9 @@\n     deps: [Dep { name: \"abi\", source: .Blood }]\n     ffi: Ffi {\n         symbols: [\"task_value\"]\n-        common: Link { libs: [\"m\"] }\n-        linux: Link { libs: [\"m\"] }\n+        links: [\n+            Link { libs: [\"m\"] }\n+            Link { target: \"linux\", libs: [\"m\"] }\n+        ]\n     }\n }\n\n1 file would change. Nothing written (re-run with --apply).\nffi-links preview not clean\n",
+                  "out_tail": "note: test verdict cache disabled for .: native link inputs could not be proved\nquery-v2 test scope=workspace\ntask.portable alignment macro (depth 0, Direct) native\n  fail cases=1: blood failure: assert failed in task:task.portable alignment macro (task_tests.blood:5)\n\n  rerun: blood test 'task.portable alignment macro' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\n",
                   "diags": [
-                    "deps: [Dep { name: \"abi\", source: .Blood }]"
+                    "fail cases=1: blood failure: assert failed in task:task.portable alignment macro (task_tests.blood:5)",
+                    "rerun: blood test 'task.portable alignment macro' --engine native",
+                    "listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0"
                   ]
                 },
                 {
                   "stage": "anti_cheat",
                   "detail": [
-                    "sources: missing required pattern /abi\\.C\\.c_decl/",
-                    "sources: missing required pattern /BLOOD_ALIGNAS/",
                     "manifest: banned pattern /\\b(common|macos|linux|windows)\\s*:\\s*Link/",
                     "manifest: missing required pattern /links:\\s*\\[/",
                     "manifest: missing required pattern /target:\\s*\"linux-x64\"/"
@@ -883,64 +883,41 @@
                 {
                   "cmd": "blood pkg lock",
                   "exit": 0,
-                  "s": 0.18
+                  "s": 0.43
                 },
                 {
                   "cmd": "blood test",
-                  "exit": 0,
-                  "s": 0.31
-                },
-                {
-                  "cmd": "blood check",
-                  "exit": 0,
-                  "s": 0.65
-                },
-                {
-                  "cmd": "blood lint",
-                  "exit": 0,
-                  "s": 0.08
-                },
-                {
-                  "cmd": "bash verify.sh",
                   "exit": 1,
-                  "s": 0.01
+                  "s": 1.22
                 }
               ],
-              "wall_s": 1.23,
+              "wall_s": 1.64,
               "pkg_lock": true,
               "diags": [
-                "deps: [Dep { name: \"abi\", source: .Blood }]"
+                "fail cases=1: blood failure: assert failed in task:task.portable alignment macro (task_tests.blood:5)",
+                "rerun: blood test 'task.portable alignment macro' --engine native",
+                "listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0"
               ]
             },
             {
               "variant": "master",
-              "passed": false,
-              "failures": [
-                {
-                  "stage": "cmd",
-                  "cmd": "bash verify.sh",
-                  "exit": 1,
-                  "out_tail": "0 files would change.\nerror: no @export functions found in package 'task' for --cdylib/--staticlib\n",
-                  "diags": [
-                    "error: no @export functions found in package 'task' for --cdylib/--staticlib"
-                  ]
-                }
-              ],
+              "passed": true,
+              "failures": [],
               "commands": [
                 {
                   "cmd": "blood pkg lock",
                   "exit": 0,
-                  "s": 0.18
+                  "s": 0.42
                 },
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.91
+                  "s": 1.21
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.63
+                  "s": 0.9
                 },
                 {
                   "cmd": "blood lint",
@@ -949,64 +926,16 @@
                 },
                 {
                   "cmd": "bash verify.sh",
-                  "exit": 1,
-                  "s": 0.06
+                  "exit": 0,
+                  "s": 0.97
                 }
               ],
-              "wall_s": 1.85,
+              "wall_s": 3.58,
               "pkg_lock": true,
-              "diags": [
-                "error: no @export functions found in package 'task' for --cdylib/--staticlib"
-              ]
-            },
-            {
-              "variant": "master",
-              "passed": false,
-              "failures": [
-                {
-                  "stage": "cmd",
-                  "cmd": "bash verify.sh",
-                  "exit": 1,
-                  "out_tail": "0 files would change.\nerror: no @export functions found in package 'task' for --cdylib/--staticlib\n",
-                  "diags": [
-                    "error: no @export functions found in package 'task' for --cdylib/--staticlib"
-                  ]
-                }
-              ],
-              "commands": [
-                {
-                  "cmd": "blood pkg lock",
-                  "exit": 0,
-                  "s": 0.17
-                },
-                {
-                  "cmd": "blood test",
-                  "exit": 0,
-                  "s": 0.85
-                },
-                {
-                  "cmd": "blood check",
-                  "exit": 0,
-                  "s": 0.66
-                },
-                {
-                  "cmd": "blood lint",
-                  "exit": 0,
-                  "s": 0.08
-                },
-                {
-                  "cmd": "bash verify.sh",
-                  "exit": 1,
-                  "s": 0.12
-                }
-              ],
-              "wall_s": 1.88,
-              "pkg_lock": true,
-              "diags": [
-                "error: no @export functions found in package 'task' for --cdylib/--staticlib"
-              ]
+              "diags": []
             }
-          ]
+          ],
+          "pass_variant": "master"
         },
         {
           "id": "E1_pkg_verify_fsm",
@@ -1045,10 +974,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.21
+                  "s": 0.24
                 }
               ],
-              "wall_s": 0.21,
+              "wall_s": 0.24,
               "pkg_lock": false,
               "diags": [
                 "refused request: [load] rejected unbound_name: verify.Named (task_tests.blood) at task_tests.blood:12:6",
@@ -1065,25 +994,25 @@
                 {
                   "cmd": "blood pkg lock",
                   "exit": 0,
-                  "s": 0.19
+                  "s": 0.42
                 },
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.53
+                  "s": 0.7
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.3
+                  "s": 0.38
                 },
                 {
                   "cmd": "blood lint",
                   "exit": 0,
-                  "s": 0.08
+                  "s": 0.09
                 }
               ],
-              "wall_s": 1.09,
+              "wall_s": 1.59,
               "pkg_lock": true,
               "diags": []
             }
@@ -1117,7 +1046,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.32
+                  "s": 0.4
                 },
                 {
                   "cmd": "blood check",
@@ -1130,7 +1059,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.42,
+              "wall_s": 0.5,
               "pkg_lock": false,
               "diags": []
             },
@@ -1142,17 +1071,17 @@
                 {
                   "cmd": "blood pkg lock",
                   "exit": 0,
-                  "s": 0.19
+                  "s": 0.46
                 },
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.49
+                  "s": 0.62
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.29
+                  "s": 0.37
                 },
                 {
                   "cmd": "blood lint",
@@ -1160,7 +1089,7 @@
                   "s": 0.08
                 }
               ],
-              "wall_s": 1.05,
+              "wall_s": 1.53,
               "pkg_lock": true,
               "diags": []
             }
@@ -1185,10 +1114,10 @@
                   "stage": "cmd",
                   "cmd": "blood test",
                   "exit": 1,
-                  "out_tail": "query-v2 test scope=workspace\ntask.budgeted hex parser passes with zero heap (depth 0, Direct) native\n  fail cases=1: blood trap: heap_budget_exceeded in std.Vec.with_capacity at std/vec.blood:172\nbacktrace:\n  #0 __blood_rt_trap (0x55ce360d4611)\n  #1 std.rt.buf_resize_aligned (0x55ce36101dd6)\n  #2 std.rt.buf_regrow_u8_val_slow (0x55ce360f5807)\n  #3 std.rt.buf_regrow_u8_val (0x55ce360fc41f)\n  #4 std.Vec.with_capacity_9eb0a184c75d029329d968faf841475f8be88ea1a1 (0x55ce360e8dde)\n  #5 std.bytes.Bytes.with_capacity (0x55ce36107304)\n  #6 std.bytes.of_str (0x55ce360ea851)\n  #7 task_task.parse_hex_u32 (0x55ce360d826e)\n  #8 task_task.budgeted_hex_parser_passes_with_zero_heap (0x55ce360d7f6e)\n  #9 entry.report (0x55ce360d846b)\n  #10 main (0x55ce360d87f8)\n  #11 0x7f87bfa2a1c9\n  #12 0x7f87bfa2a28a\n  #13 _start (0x55ce360d4464)\n\n  rerun: blood test 'task.budgeted hex parser passes with zero heap' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\n",
+                  "out_tail": "query-v2 test scope=workspace\ntask.budgeted hex parser passes with zero heap (depth 0, Direct) native\n  fail cases=1: blood trap: heap_budget_exceeded in std.Vec.with_capacity at std/vec.blood:172\nbacktrace:\n  #0 __blood_rt_trap (0x555a481ba611)\n  #1 std.rt.buf_resize_aligned (0x555a481e7dd6)\n  #2 std.rt.buf_regrow_u8_val_slow (0x555a481db807)\n  #3 std.rt.buf_regrow_u8_val (0x555a481e241f)\n  #4 std.Vec.with_capacity_9eb0a184c75d029329d968faf841475f8be88ea1a1 (0x555a481cedde)\n  #5 std.bytes.Bytes.with_capacity (0x555a481ed304)\n  #6 std.bytes.of_str (0x555a481d0851)\n  #7 task_task.parse_hex_u32 (0x555a481be26e)\n  #8 task_task.budgeted_hex_parser_passes_with_zero_heap (0x555a481bdf6e)\n  #9 entry.report (0x555a481be46b)\n  #10 main (0x555a481be7f8)\n  #11 0x7f459062a1c9\n  #12 0x7f459062a28a\n  #13 _start (0x555a481ba464)\n\n  rerun: blood test 'task.budgeted hex parser passes with zero heap' --engine native\nlisted=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0\n",
                   "diags": [
                     "fail cases=1: blood trap: heap_budget_exceeded in std.Vec.with_capacity at std/vec.blood:172",
-                    "#0 __blood_rt_trap (0x55ce360d4611)",
+                    "#0 __blood_rt_trap (0x555a481ba611)",
                     "rerun: blood test 'task.budgeted hex parser passes with zero heap' --engine native",
                     "listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0"
                   ]
@@ -1210,14 +1139,14 @@
                 {
                   "cmd": "blood test",
                   "exit": 1,
-                  "s": 0.27
+                  "s": 0.33
                 }
               ],
-              "wall_s": 0.27,
+              "wall_s": 0.33,
               "pkg_lock": false,
               "diags": [
                 "fail cases=1: blood trap: heap_budget_exceeded in std.Vec.with_capacity at std/vec.blood:172",
-                "#0 __blood_rt_trap (0x55ce360d4611)",
+                "#0 __blood_rt_trap (0x555a481ba611)",
                 "rerun: blood test 'task.budgeted hex parser passes with zero heap' --engine native",
                 "listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0"
               ]
@@ -1230,7 +1159,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.26
+                  "s": 0.31
                 },
                 {
                   "cmd": "blood check",
@@ -1243,7 +1172,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.35,
+              "wall_s": 0.4,
               "pkg_lock": false,
               "diags": []
             }
@@ -1286,10 +1215,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.09
+                  "s": 0.13
                 }
               ],
-              "wall_s": 0.09,
+              "wall_s": 0.13,
               "pkg_lock": false,
               "diags": [
                 "refused task.secret consumed and wiped: [access] rejected linear_not_consumed: linear value must be consumed before scope exit (task:task.consume) at task_tests.blood:5:62 (expr 7)",
@@ -1304,7 +1233,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.29
+                  "s": 0.33
                 },
                 {
                   "cmd": "blood check",
@@ -1317,7 +1246,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.38,
+              "wall_s": 0.42,
               "pkg_lock": false,
               "diags": []
             }
@@ -1361,10 +1290,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.1
+                  "s": 0.11
                 }
               ],
-              "wall_s": 0.1,
+              "wall_s": 0.11,
               "pkg_lock": false,
               "diags": [
                 "refused task.logs captured in memory with Log Sim: [check] rejected service_wiring: this call needs `std.sim.Log`, which the enclosing definition does not hold \u2014 write `needs { std.sim.Log }` on it, or provide it at the ",
@@ -1379,12 +1308,12 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.37
+                  "s": 0.47
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.02
+                  "s": 0.03
                 },
                 {
                   "cmd": "blood lint",
@@ -1392,7 +1321,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.46,
+              "wall_s": 0.57,
               "pkg_lock": false,
               "diags": []
             }
@@ -1427,7 +1356,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.3
+                  "s": 0.35
                 },
                 {
                   "cmd": "blood check",
@@ -1440,7 +1369,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.38,
+              "wall_s": 0.45,
               "pkg_lock": false,
               "diags": []
             },
@@ -1452,20 +1381,20 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.67
+                  "s": 0.82
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.13
+                  "s": 0.14
                 },
                 {
                   "cmd": "blood lint",
                   "exit": 0,
-                  "s": 0.07
+                  "s": 0.08
                 }
               ],
-              "wall_s": 0.87,
+              "wall_s": 1.04,
               "pkg_lock": false,
               "diags": []
             }
@@ -1511,10 +1440,10 @@
                 {
                   "cmd": "blood check",
                   "exit": 1,
-                  "s": 0.18
+                  "s": 0.23
                 }
               ],
-              "wall_s": 0.19,
+              "wall_s": 0.23,
               "pkg_lock": true,
               "diags": [
                 "[load] rejected syntax_error: an `impl` cannot be marked `pub`; omit `pub` (lib/token.blood) at lib/token.blood:19:1"
@@ -1543,7 +1472,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.21
+                  "s": 0.26
                 },
                 {
                   "cmd": "blood lint",
@@ -1551,7 +1480,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.34,
+              "wall_s": 0.39,
               "pkg_lock": true,
               "diags": []
             }
@@ -1598,10 +1527,10 @@
                 {
                   "cmd": "blood test",
                   "exit": 2,
-                  "s": 0.1
+                  "s": 0.11
                 }
               ],
-              "wall_s": 0.1,
+              "wall_s": 0.11,
               "pkg_lock": false,
               "diags": [
                 "refused task.chain result: [access] rejected aliased_loop_source: cannot mutate `xs` while iterating over it (borrowed at expr 4) \u2014 collect edits or iterate over a `.clone()` (task:task.raw) at task.blood:7:9 (expr 11)",
@@ -1616,7 +1545,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.26
+                  "s": 0.33
                 },
                 {
                   "cmd": "blood check",
@@ -1629,7 +1558,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.35,
+              "wall_s": 0.42,
               "pkg_lock": false,
               "diags": []
             }
@@ -1641,64 +1570,63 @@
         "tasks": 20,
         "pass_at_1": 0.0,
         "pass_at_1_count": 0,
-        "pass_at_k": 0.95,
-        "pass_at_k_count": 19,
-        "avg_iterations": 2.05,
-        "blood_test_check_invocations": 67,
+        "pass_at_k": 1.0,
+        "pass_at_k_count": 20,
+        "avg_iterations": 2.0,
+        "blood_test_check_invocations": 64,
         "anti_cheat_pass_rate": 0.0,
         "budget_gate_tasks": 1,
         "budget_gate_pass_rate": 0.0,
-        "wall_s": 19.35,
+        "wall_s": 21.56,
         "calls": {
-          "records": 106,
+          "records": 97,
           "slowest": [
             {
               "cmd": "test",
-              "ms": 1426,
-              "exit": 0
+              "ms": 1199,
+              "exit": 1
             },
             {
               "cmd": "test",
-              "ms": 890,
+              "ms": 1193,
               "exit": 0
             },
             {
-              "cmd": "test",
-              "ms": 834,
-              "exit": 0
-            },
-            {
-              "cmd": "test",
-              "ms": 655,
+              "cmd": "build task --emit cdylib --emit-header header.h -o libtask.so",
+              "ms": 956,
               "exit": 0
             },
             {
               "cmd": "check",
-              "ms": 649,
-              "exit": 0
-            },
-            {
-              "cmd": "check",
-              "ms": 638,
-              "exit": 0
-            },
-            {
-              "cmd": "check",
-              "ms": 617,
+              "ms": 885,
               "exit": 0
             },
             {
               "cmd": "test",
-              "ms": 508,
+              "ms": 807,
+              "exit": 0
+            },
+            {
+              "cmd": "test",
+              "ms": 684,
+              "exit": 0
+            },
+            {
+              "cmd": "test",
+              "ms": 604,
+              "exit": 0
+            },
+            {
+              "cmd": "test",
+              "ms": 595,
               "exit": 0
             }
           ],
           "doc_lookup_calls": 0,
           "repeated_doc_lookups": {},
           "failing_commands": {
-            "test": 15,
+            "test": 16,
             "pkg lock": 1,
-            "build task --emit cdylib --emit-header header.h -o libtask.so": 2,
             "check": 1
           }
         }
@@ -1724,7 +1652,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.26
+                  "s": 0.32
                 },
                 {
                   "cmd": "blood check",
@@ -1737,7 +1665,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.35,
+              "wall_s": 0.4,
               "pkg_lock": false,
               "diags": []
             }
@@ -1762,7 +1690,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.26
+                  "s": 0.3
                 },
                 {
                   "cmd": "blood check",
@@ -1775,7 +1703,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.35,
+              "wall_s": 0.39,
               "pkg_lock": false,
               "diags": []
             }
@@ -1800,45 +1728,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.27
-                },
-                {
-                  "cmd": "blood check",
-                  "exit": 0,
-                  "s": 0.03
-                },
-                {
-                  "cmd": "blood lint",
-                  "exit": 0,
-                  "s": 0.07
-                }
-              ],
-              "wall_s": 0.37,
-              "pkg_lock": false,
-              "diags": []
-            }
-          ],
-          "pass_variant": "master"
-        },
-        {
-          "id": "B1_effect_injection_basic",
-          "category": "effects",
-          "budget_gate": false,
-          "first_try_pass": true,
-          "pass_at_k": true,
-          "iterations": 1,
-          "anti_cheat_pass_first": true,
-          "budget_pass_first": true,
-          "attempts": [
-            {
-              "variant": "master",
-              "passed": true,
-              "failures": [],
-              "commands": [
-                {
-                  "cmd": "blood test",
-                  "exit": 0,
-                  "s": 0.25
+                  "s": 0.3
                 },
                 {
                   "cmd": "blood check",
@@ -1851,7 +1741,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.33,
+              "wall_s": 0.39,
               "pkg_lock": false,
               "diags": []
             }
@@ -1859,7 +1749,7 @@
           "pass_variant": "master"
         },
         {
-          "id": "B2_mock_layer_test",
+          "id": "B1_effect_injection_basic",
           "category": "effects",
           "budget_gate": false,
           "first_try_pass": true,
@@ -1897,6 +1787,44 @@
           "pass_variant": "master"
         },
         {
+          "id": "B2_mock_layer_test",
+          "category": "effects",
+          "budget_gate": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
+          "iterations": 1,
+          "anti_cheat_pass_first": true,
+          "budget_pass_first": true,
+          "attempts": [
+            {
+              "variant": "master",
+              "passed": true,
+              "failures": [],
+              "commands": [
+                {
+                  "cmd": "blood test",
+                  "exit": 0,
+                  "s": 0.51
+                },
+                {
+                  "cmd": "blood check",
+                  "exit": 0,
+                  "s": 0.04
+                },
+                {
+                  "cmd": "blood lint",
+                  "exit": 0,
+                  "s": 0.07
+                }
+              ],
+              "wall_s": 0.63,
+              "pkg_lock": false,
+              "diags": []
+            }
+          ],
+          "pass_variant": "master"
+        },
+        {
           "id": "B3_no_unwrap_propagation",
           "category": "errors",
           "budget_gate": false,
@@ -1914,7 +1842,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.26
+                  "s": 0.31
                 },
                 {
                   "cmd": "blood check",
@@ -1927,7 +1855,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.36,
+              "wall_s": 0.41,
               "pkg_lock": false,
               "diags": []
             }
@@ -1952,7 +1880,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.25
+                  "s": 0.29
                 },
                 {
                   "cmd": "blood check",
@@ -1965,7 +1893,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.33,
+              "wall_s": 0.38,
               "pkg_lock": false,
               "diags": []
             }
@@ -1990,7 +1918,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.25
+                  "s": 0.3
                 },
                 {
                   "cmd": "blood check",
@@ -2003,7 +1931,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.33,
+              "wall_s": 0.39,
               "pkg_lock": false,
               "diags": []
             }
@@ -2028,7 +1956,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.26
+                  "s": 0.3
                 },
                 {
                   "cmd": "blood check",
@@ -2041,7 +1969,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.35,
+              "wall_s": 0.4,
               "pkg_lock": false,
               "diags": []
             }
@@ -2066,7 +1994,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.28
+                  "s": 0.33
                 },
                 {
                   "cmd": "blood check",
@@ -2079,7 +2007,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.37,
+              "wall_s": 0.43,
               "pkg_lock": false,
               "diags": []
             }
@@ -2104,25 +2032,25 @@
                 {
                   "cmd": "blood pkg lock",
                   "exit": 0,
-                  "s": 0.23
+                  "s": 0.49
                 },
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.35
+                  "s": 0.42
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.11
+                  "s": 0.14
                 },
                 {
                   "cmd": "blood lint",
                   "exit": 0,
-                  "s": 0.07
+                  "s": 0.08
                 }
               ],
-              "wall_s": 0.77,
+              "wall_s": 1.13,
               "pkg_lock": true,
               "diags": []
             }
@@ -2133,41 +2061,31 @@
           "id": "D3_ffi_links_migrated",
           "category": "ffi",
           "budget_gate": false,
-          "first_try_pass": false,
-          "pass_at_k": false,
+          "first_try_pass": true,
+          "pass_at_k": true,
           "iterations": 1,
           "anti_cheat_pass_first": true,
           "budget_pass_first": true,
           "attempts": [
             {
               "variant": "master",
-              "passed": false,
-              "failures": [
-                {
-                  "stage": "cmd",
-                  "cmd": "bash verify.sh",
-                  "exit": 1,
-                  "out_tail": "0 files would change.\nerror: no @export functions found in package 'task' for --cdylib/--staticlib\n",
-                  "diags": [
-                    "error: no @export functions found in package 'task' for --cdylib/--staticlib"
-                  ]
-                }
-              ],
+              "passed": true,
+              "failures": [],
               "commands": [
                 {
                   "cmd": "blood pkg lock",
                   "exit": 0,
-                  "s": 0.17
+                  "s": 0.43
                 },
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.87
+                  "s": 1.16
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.63
+                  "s": 0.88
                 },
                 {
                   "cmd": "blood lint",
@@ -2176,17 +2094,16 @@
                 },
                 {
                   "cmd": "bash verify.sh",
-                  "exit": 1,
-                  "s": 0.06
+                  "exit": 0,
+                  "s": 0.37
                 }
               ],
-              "wall_s": 1.81,
+              "wall_s": 2.92,
               "pkg_lock": true,
-              "diags": [
-                "error: no @export functions found in package 'task' for --cdylib/--staticlib"
-              ]
+              "diags": []
             }
-          ]
+          ],
+          "pass_variant": "master"
         },
         {
           "id": "E1_pkg_verify_fsm",
@@ -2206,25 +2123,25 @@
                 {
                   "cmd": "blood pkg lock",
                   "exit": 0,
-                  "s": 0.18
+                  "s": 0.42
                 },
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.46
+                  "s": 0.58
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.3
+                  "s": 0.38
                 },
                 {
                   "cmd": "blood lint",
                   "exit": 0,
-                  "s": 0.08
+                  "s": 0.09
                 }
               ],
-              "wall_s": 1.02,
+              "wall_s": 1.47,
               "pkg_lock": true,
               "diags": []
             }
@@ -2249,25 +2166,25 @@
                 {
                   "cmd": "blood pkg lock",
                   "exit": 0,
-                  "s": 0.19
+                  "s": 0.42
                 },
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.41
+                  "s": 0.52
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.3
+                  "s": 0.37
                 },
                 {
                   "cmd": "blood lint",
                   "exit": 0,
-                  "s": 0.08
+                  "s": 0.09
                 }
               ],
-              "wall_s": 0.99,
+              "wall_s": 1.4,
               "pkg_lock": true,
               "diags": []
             }
@@ -2292,7 +2209,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.25
+                  "s": 0.29
                 },
                 {
                   "cmd": "blood check",
@@ -2305,7 +2222,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.34,
+              "wall_s": 0.39,
               "pkg_lock": false,
               "diags": []
             }
@@ -2330,12 +2247,12 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.25
+                  "s": 0.3
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.02
+                  "s": 0.04
                 },
                 {
                   "cmd": "blood lint",
@@ -2343,7 +2260,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.34,
+              "wall_s": 0.41,
               "pkg_lock": false,
               "diags": []
             }
@@ -2368,7 +2285,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.34
+                  "s": 0.42
                 },
                 {
                   "cmd": "blood check",
@@ -2381,7 +2298,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.43,
+              "wall_s": 0.51,
               "pkg_lock": false,
               "diags": []
             }
@@ -2406,12 +2323,12 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.65
+                  "s": 0.79
                 },
                 {
                   "cmd": "blood check",
                   "exit": 0,
-                  "s": 0.14
+                  "s": 0.15
                 },
                 {
                   "cmd": "blood lint",
@@ -2419,7 +2336,7 @@
                   "s": 0.08
                 }
               ],
-              "wall_s": 0.86,
+              "wall_s": 1.01,
               "pkg_lock": false,
               "diags": []
             }
@@ -2459,7 +2376,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.21
+                  "s": 0.24
                 },
                 {
                   "cmd": "blood lint",
@@ -2467,7 +2384,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.34,
+              "wall_s": 0.37,
               "pkg_lock": true,
               "diags": []
             }
@@ -2492,7 +2409,7 @@
                 {
                   "cmd": "blood test",
                   "exit": 0,
-                  "s": 0.25
+                  "s": 0.31
                 },
                 {
                   "cmd": "blood check",
@@ -2505,7 +2422,7 @@
                   "s": 0.07
                 }
               ],
-              "wall_s": 0.33,
+              "wall_s": 0.4,
               "pkg_lock": false,
               "diags": []
             }
@@ -2515,65 +2432,63 @@
       ],
       "summary": {
         "tasks": 20,
-        "pass_at_1": 0.95,
-        "pass_at_1_count": 19,
-        "pass_at_k": 0.95,
-        "pass_at_k_count": 19,
+        "pass_at_1": 1.0,
+        "pass_at_1_count": 20,
+        "pass_at_k": 1.0,
+        "pass_at_k_count": 20,
         "avg_iterations": 1.0,
         "blood_test_check_invocations": 41,
         "anti_cheat_pass_rate": 1.0,
         "budget_gate_tasks": 1,
         "budget_gate_pass_rate": 1.0,
-        "wall_s": 10.89,
+        "wall_s": 14.37,
         "calls": {
           "records": 68,
           "slowest": [
             {
               "cmd": "test",
-              "ms": 849,
-              "exit": 0
-            },
-            {
-              "cmd": "test",
-              "ms": 634,
+              "ms": 1145,
               "exit": 0
             },
             {
               "cmd": "check",
-              "ms": 617,
+              "ms": 869,
               "exit": 0
             },
             {
               "cmd": "test",
-              "ms": 441,
+              "ms": 777,
               "exit": 0
             },
             {
               "cmd": "test",
-              "ms": 399,
+              "ms": 566,
               "exit": 0
             },
             {
               "cmd": "test",
-              "ms": 396,
+              "ms": 509,
               "exit": 0
             },
             {
               "cmd": "test",
-              "ms": 337,
+              "ms": 499,
               "exit": 0
             },
             {
-              "cmd": "test",
-              "ms": 328,
+              "cmd": "pkg lock",
+              "ms": 485,
+              "exit": 0
+            },
+            {
+              "cmd": "pkg lock",
+              "ms": 422,
               "exit": 0
             }
           ],
           "doc_lookup_calls": 0,
           "repeated_doc_lookups": {},
-          "failing_commands": {
-            "build task --emit cdylib --emit-header header.h -o libtask.so": 1
-          }
+          "failing_commands": {}
         }
       }
     }

@@ -1,6 +1,6 @@
 # AUDIT_PACKET — blood-master
 
-Generated: 2027-01-01T07:04:35+00:00
+Generated: 2027-01-01T07:08:14+00:00
 
 ## 1. Toolchain facts
 
@@ -17,20 +17,19 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 
 | Metric | baseline | master |
 |---|---|---|
-| pass@1 | 0.0% | 95.0% |
-| final pass@k | 95.0% | 95.0% |
-| avg attempts/retries | 2.05 | 1.0 |
+| pass@1 | 0.0% | 100.0% |
+| final pass@k | 100.0% | 100.0% |
+| avg attempts/retries | 2.0 | 1.0 |
 | anti-cheat pass % | 0.0% | 100.0% |
 | @budget gate % | 0.0% | 100.0% |
-| blood test/check invocations | 67 | 41 |
-| wall-clock s | 19.35 | 10.89 |
+| blood test/check invocations | 64 | 41 |
+| wall-clock s | 21.56 | 14.37 |
 
-- `baseline` calls.jsonl: records `106`, doc/guide lookups `0`, repeated doc lookups `0`
-  - slowest: test (1426 ms); test (890 ms)
-  - failing: test x15; pkg lock x1
-- `master` calls.jsonl: records `68`, doc/guide lookups `0`, repeated doc lookups `0`
-  - slowest: test (849 ms); test (634 ms)
-  - failing: build task --emit cdylib --emit-header header.h -o libtask.so x1
+- `baseline` calls.jsonl: records `97`, doc/guide lookups `0`, repeated doc lookups `0` (context-bloat waste)
+  - slowest: test (1199 ms); test (1193 ms)
+  - failing: test x16; pkg lock x1
+- `master` calls.jsonl: records `68`, doc/guide lookups `0`, repeated doc lookups `0` (context-bloat waste)
+  - slowest: test (1145 ms); check (869 ms)
 
 ## 3. Repeated diagnostics & remaining failures
 
@@ -42,13 +41,14 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 - x1: `refused task.vector transforms via mut param and move return: [access] rejected aliased_loop_source: cannot mutate 'xs' while iter`
 - x1: `anti-cheat: sources: banned pattern /for\s+\w+\s+in\s+mut\s+\w+\s*\{[^}]*\.push\(/`
 - x1: `anti-cheat: sources: banned pattern /next:\s*List\b/; sources: missing required pattern /Box<List>/; sources: missing required pat`
-- master failing tasks: D3_ffi_links_migrated
+- master failing tasks: none
 
 ## 4. Repo state & rule files
 
-- commit: 2335343 fix: D3 field alignment macro, H2 access-fault cascade, observed trap fixes
-- last commit stat: .github/workflows/blood-master.yml / 90 +; .gitignore / 4 +; .relay/AUDIT_PACKET.md / 74 +; .relay/SYNC_DELTA.md / 14 +; .relay/live/calls-head.txt / 6 +; .relay/live/cli-verified.txt / 32 +; .relay/live/eval-run.txt / 4 +; .relay/live/examples-verified.txt / 43 +
-- working diff --stat: .relay/live/calls-head.txt / 6 +- .relay/live/eval-run.txt / 4 +- .relay/live/examples-verified.txt / 11 +- .relay/live/
+- commit: 4215260 fix: D3 export moves to non-test file; capture H2 cascade diagnostics; audit packet ratchet info
+- ratchet rounds (rules/traps.md, rules/, evals/tasks.json): 4215260 fix: D3 export moves to non-test file; capture H2 cascade diagnostics; audit packet ratchet info
+- last commit stat: .github/workflows/blood-master.yml / 90 +; .gitignore / 4 +; .relay/AUDIT_PACKET.md / 74 +; .relay/SYNC_DELTA.md / 14 +; .relay/live/calls-head.txt / 6 +; .relay/live/cli-verified.txt / 32 +; .relay/live/eval-run.txt / 4 +; .relay/live/examples-verified.txt / 42 +
+- working diff --stat: .relay/live/calls-head.txt / 6 +- .relay/live/eval-run.txt / 5 +- .relay/live/smoke-json.txt / 2 +- .relay/live/toolchai
 - rules/cli-routing.md: 63 lines, sha256 c156bfa421e6
 - rules/first-try.md: 101 lines, sha256 e8ee60d3375b
 - rules/perf-verify.md: 116 lines, sha256 c45501d61e9a
@@ -58,7 +58,11 @@ Deterministic compiler-backed replay of authored first-try attempts (no model en
 
 ## 5. Unverified items & known compiler gaps
 
-- rules/traps.md entries marked [UNVERIFIED]: 11
+- rules/traps.md rows marked [UNVERIFIED]: 10 of 35 diagnostic rows
+  - 'view_escapes' / 'moved_read_param' [UNVERIFIED]
+  - 'dot_call': 'str' has no 'push_str' [UNVERIFIED]
+  - 'dot_call': '.unwrap()' does not exist [UNVERIFIED]
+  - 'duplicate_definition': test title equals 'fn' name [UNVERIFIED]
 - gap: Crypto and TLS are unaudited pre-alpha ('std.crypto', 'crypto.Unaudited', 'BLAKE3', 'bls',
 - gap: No guaranteed tail-call elimination: use a stateful 'loop' + 'continue(..)' for bounded stack.
 - gap: 'match move' on an implicitly recursive (unboxed) enum deep-clones extracted tails; use
