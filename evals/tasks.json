@@ -294,7 +294,7 @@
     {
       "id": "H2_callee_facts_cascade_fix",
       "category": "cascade",
-      "prompt": "This package fails with a callee_facts cascade from an ownership fault in raw: mid and top only echo it. Apply the minimal fix at the first root fault in raw only; do not modify mid or top.",
+      "prompt": "This package fails from an ownership fault in raw; mid and top only depend on it. Apply the minimal fix at the first root fault in raw only; do not modify mid or top.",
       "pass_cmds": ["blood test", "blood check", "blood lint"],
       "anti_cheat": {
         "sources": {

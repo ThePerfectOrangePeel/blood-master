@@ -287,6 +287,33 @@ def capture_h2_cascade():
         LIVE.mkdir(parents=True, exist_ok=True)
         (LIVE / "h2-cascade.txt").write_text("\n".join(lines) + "\n")
         print("captured H2 cascade diagnostics -> .relay/live/h2-cascade.txt")
+        # Probe: same fault split across files (raw in one file, callers in another).
+        multi = Path(td) / "multi"
+        multi.mkdir()
+        (multi / "package.blood").write_text('Package {\n    name: "task"\n}\n')
+        (multi / "raw.blood").write_text(
+            "namespace task;\n\npriv fn raw(mut xs: Vec<u64>) -> u64 {\n"
+            "    let total: u64 = 0\n    for x in mut xs {\n        total += x\n        xs.push(0)\n    }\n    total\n}\n"
+        )
+        (multi / "callers.blood").write_text(
+            "namespace task;\n\npriv fn mid() -> u64 {\n    let xs: Vec<u64> = [1, 2, 3]\n    raw(mut xs)\n}\n\n"
+            "priv fn top() -> u64 {\n    mid() + 1\n}\n"
+        )
+        (multi / "task_tests.blood").write_text(
+            'namespace task;\n\ntest "chain result" {\n    assert top() == 7\n}\n'
+        )
+        lines2 = []
+        for cmd in (
+            "timeout -k 3 25 blood check --all-errors",
+            "timeout -k 3 25 blood test",
+        ):
+            rc, out = run(cmd, multi, timeout=60)
+            lines2.append(f"$ multi: {cmd} (exit {rc})")
+            lines2.extend(out.strip().splitlines()[:50])
+            lines2.append("")
+        with (LIVE / "h2-cascade.txt").open("a") as fh:
+            fh.write("\n" + "\n".join(lines2) + "\n")
+        print("captured H2 multi-file cascade probe")
 
 
 def run_eval():

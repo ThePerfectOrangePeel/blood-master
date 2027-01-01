@@ -74,3 +74,7 @@ with invented rules):
 - Traps skip `defer` cleanups (documented); a wipe in `defer` does not run after a trap.
 - `blood test` runs tests natively by default; a test file refused at load reports exit 2 and
   zero picked tests, which is not green.
+- Upstream docs describe `[lower] unsupported construct: callee_facts` echoes on callers of a
+  refused callee; on v0.0.30 an ownership fault in a callee produced only the root diagnostic
+  (`error: 1 definition(s) refused`) in `blood check` and `blood test` for single-file packages
+  (`[UNVERIFIED]` echo; see `.relay/live/h2-cascade.txt`).
