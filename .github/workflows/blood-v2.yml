@@ -70,6 +70,7 @@ jobs:
         if: always()
         run: |
           if [ -f .relay/live/v2-summary.txt ]; then cat .relay/live/v2-summary.txt; fi
+          if [ -f .relay/live/v2-failures.txt ]; then echo "--- failures ---"; cat .relay/live/v2-failures.txt; fi
 
       - name: Upload v2 artifacts
         if: always()

@@ -104,10 +104,20 @@ def verify_block(src: str, idx: int, block: str) -> tuple[bool, str]:
             m = re.search(r'name:\s*"([^"]+)"', block)
             name = m.group(1) if m else "snippet"
             (root / "code.blood").write_text(
-                f"namespace {name};\n\npriv fn ok() -> u64 {{ 1 }}\n\ntest \"ok\" {{ assert ok() == 1 }}\n"
+                f"namespace {name};\n\npriv fn ok() -> u64 {{ 1 }}\n\ntest \"smoke ok\" {{ assert ok() == 1 }}\n"
             )
             if re.search(r"\b(deps|test_deps)\s*:", block):
-                run("blood pkg lock", root)
+                lock_rc, lock_out = run("blood pkg lock", root)
+                if lock_rc != 0:
+                    tail = " | ".join(lock_out.strip().splitlines()[-2:])
+                    return False, f"FAIL pkg_lock rc={lock_rc} :: {tail[:220]}"
+        elif re.match(r"^ffi\s*:\s*Ffi\s*\{", stripped):
+            (root / "package.blood").write_text(
+                'Package {\n    name: "snippet"\n    ' + block + "\n}\n"
+            )
+            (root / "code.blood").write_text(
+                'namespace snippet;\n\npriv fn ok() -> u64 { 1 }\n\ntest "smoke ok" { assert ok() == 1 }\n'
+            )
         else:
             m = re.search(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_]*)\s*;", block, re.M)
             name = m.group(1) if m else "snippet"
@@ -116,7 +126,10 @@ def verify_block(src: str, idx: int, block: str) -> tuple[bool, str]:
             (root / "package.blood").write_text(manifest)
             (root / "code.blood").write_text(code)
             if re.search(r'name:\s*"(crypto|abi|verify)', manifest):
-                run("blood pkg lock", root, timeout=300)
+                lock_rc, lock_out = run("blood pkg lock", root, timeout=300)
+                if lock_rc != 0:
+                    tail = " | ".join(lock_out.strip().splitlines()[-2:])
+                    return False, f"FAIL pkg_lock rc={lock_rc} :: {tail[:220]}"
         rc, out = run("blood check", root)
         has_tests = 'test "' in block
         test_rc, test_out = (0, "")

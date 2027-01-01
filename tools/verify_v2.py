@@ -121,6 +121,7 @@ def main() -> int:
         ("wire_idempotency", "bash tools/test_wire_agents.sh"),
         ("live_eval_status", "python3 evals/live_eval.py --status"),
     ]
+    failures: list[str] = []
     for name, cmd in gates:
         rc, out = run(cmd, timeout=3600)
         (LIVE / f"v2-{name}.txt").write_text(out[-20000:])
@@ -129,6 +130,16 @@ def main() -> int:
         if not ok:
             PROBLEMS.append(f"{name} failed rc={rc}")
             tail = " | ".join(out.strip().splitlines()[-3:])[:260]
+            if name == "blind_gauntlet":
+                picked = [l for l in out.splitlines() if re.search(r"GAUNTLET_REF .* FAIL|REFDIAG|SURVIVED|MUTDIAG", l)]
+            elif name == "verify_skill":
+                picked = [l for l in out.splitlines() if re.search(r"BLOCK .* FAIL|SKILL_BLOCKS|DEAD_FLAG|STALE_VERSION|VERIFY_SKILL", l)]
+            else:
+                picked = [l for l in out.splitlines() if re.search(r"FAIL|FAILED|Error|error:|PROBLEM", l)]
+            if not picked:
+                picked = out.strip().splitlines()[-25:]
+            failures.append(f"### {name} (rc={rc})")
+            failures.extend(picked[:60])
         summary.append((name, ok, tail))
         print(f"V2_GATE {name} {'PASS' if ok else 'FAIL'} rc={rc}")
         if not ok:
@@ -184,6 +195,7 @@ def main() -> int:
     for name, ok, tail in summary:
         lines.append(f"V2_GATE {name} {'PASS' if ok else 'FAIL'}" + (f" :: {tail}" if tail else ""))
     (LIVE / "v2-summary.txt").write_text("\n".join(lines) + "\n")
+    (LIVE / "v2-failures.txt").write_text("\n".join(failures[:110]) + ("\n" if failures else "no failures\n"))
     print(f"V2_VERIFY {'PASS' if not PROBLEMS else 'FAIL'} gates={len(summary)} problems={len(PROBLEMS)}")
     for p in PROBLEMS:
         print(f"V2_PROBLEM {p}")

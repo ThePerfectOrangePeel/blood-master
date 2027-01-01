@@ -129,7 +129,9 @@ def main(argv=None):
         ref_ok = rc == 0
         if ref_ok:
             ref_pass += 1
-        tail = "\n".join(out.strip().splitlines()[-8:])
+        lines = out.strip().splitlines()
+        tail_lines = lines[:14] + (["..."] if len(lines) > 18 else []) + lines[-4:]
+        tail = "\n".join(tail_lines)
         print(f"GAUNTLET_REF {t.name} {'PASS' if ref_ok else 'FAIL'} rc={rc}")
         if not ref_ok:
             for line in tail.splitlines():
