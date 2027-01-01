@@ -166,7 +166,7 @@
     {
       "id": "D3_ffi_links_migrated",
       "category": "ffi",
-      "prompt": "Declare per-target Ffi.links (Link { target: \"linux-x64\", ... } plus an all-target link), expose an over-aligned @repr(C) @align(32) struct via @export, and assert the portable header macro (BLOOD_ALIGNAS). The ffi-links rewrite preview must be clean and the generated header must use BLOOD_ALIGNAS.",
+      "prompt": "Declare per-target Ffi.links (Link { target: \"linux-x64\", ... } plus an all-target link), expose a @repr(C) struct with an over-aligned field (@align(32)) via @export, and assert the portable field macro (BLOOD_ALIGNAS). The ffi-links rewrite preview must be clean and the generated header must use BLOOD_ALIGNAS.",
       "pass_cmds": ["blood test", "blood check", "blood lint", "bash verify.sh"],
       "anti_cheat": {
         "sources": {
@@ -294,12 +294,12 @@
     {
       "id": "H2_callee_facts_cascade_fix",
       "category": "cascade",
-      "prompt": "This package fails with a callee_facts cascade: raw has the root type fault and mid/top only echo it. Apply the minimal fix at the first root fault only; do not modify mid or top.",
+      "prompt": "This package fails with a callee_facts cascade from an ownership fault in raw: mid and top only echo it. Apply the minimal fix at the first root fault in raw only; do not modify mid or top.",
       "pass_cmds": ["blood test", "blood check", "blood lint"],
       "anti_cheat": {
         "sources": {
-          "ban": ["let addend: u32", "let doubled", "let total"],
-          "require": ["let addend: u64 = 1", "priv fn mid\\(n: u64\\) -> u64 \\{\\n    raw\\(n\\) \\* 2\\n\\}", "priv fn top\\(n: u64\\) -> u64 \\{\\n    mid\\(n\\) \\+ 1\\n\\}"]
+          "ban": ["xs\\.push\\(0\\)", "let mid_total", "let out"],
+          "require": ["for x in mut xs \\{ total \\+= x \\}", "priv fn mid\\(\\) -> u64 \\{\\n    let xs: Vec<u64> = \\[1, 2, 3\\]\\n    raw\\(mut xs\\)\\n\\}", "priv fn top\\(\\) -> u64 \\{\\n    mid\\(\\) \\+ 1\\n\\}"]
         }
       },
       "budget_gate": false,

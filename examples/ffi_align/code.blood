@@ -1,13 +1,13 @@
 namespace ffialign;
 
 @repr(C)
-@align(32)
 @derive(abi.C, Copy)
-pub struct Aligned32 {
-    pub value: u64
+pub struct AlignedFields {
+    pub tag: u64
+    @align(32) pub value: u64
 }
 
 @export("ffialign_value")
-pub fn ffialign_value(a: Aligned32) -> u64 {
-    a.value
+pub fn ffialign_value(a: AlignedFields) -> u64 {
+    a.value + a.tag
 }

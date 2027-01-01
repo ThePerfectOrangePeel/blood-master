@@ -1,14 +1,19 @@
 namespace task;
 
-priv fn raw(n: u64) -> u64 {
-    let addend: u32 = 1
-    n + addend
+priv fn raw(mut xs: Vec<u64>) -> u64 {
+    let total: u64 = 0
+    for x in mut xs {
+        total += x
+        xs.push(0)
+    }
+    total
 }
 
-priv fn mid(n: u64) -> u64 {
-    raw(n) * 2
+priv fn mid() -> u64 {
+    let xs: Vec<u64> = [1, 2, 3]
+    raw(mut xs)
 }
 
-priv fn top(n: u64) -> u64 {
-    mid(n) + 1
+priv fn top() -> u64 {
+    mid() + 1
 }

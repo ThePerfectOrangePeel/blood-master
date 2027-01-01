@@ -88,17 +88,20 @@ ffi: Ffi {
 ## 4. `BLOOD_ALIGNAS(N)` and headers
 
 `--emit-header` and `@derive(abi.C)` emit guarded `BLOOD_ALIGNAS(N)` (not bare C11
-`_Alignas(N)`) for over-aligned fields and non-native SIMD fallback lanes. `BLOOD_ALIGNAS` and
-`blood_alignas_defined` are reserved names. Check a generated declaration in a test:
+`_Alignas(N)`) for over-aligned fields and non-native SIMD fallback lanes; a struct-level
+`@align(N)` emits `BLOOD_ALIGN(N)` on the C struct specifier. `BLOOD_ALIGNAS` and
+`blood_alignas_defined` are reserved names. Check a field's portable macro in a test:
 
 ```blood
 @repr(C)
-@align(32)
 @derive(abi.C, Copy)
-pub struct Aligned32 { pub value: u64 }
+pub struct AlignedFields {
+    pub tag: u64
+    @align(32) pub value: u64
+}
 
 test "portable alignment macro" {
-    assert abi.C.c_decl(Option<Aligned32>.None).contains("BLOOD_ALIGNAS(32)")
+    assert abi.C.c_decl(Option<AlignedFields>.None).contains("BLOOD_ALIGNAS")
 }
 ```
 
