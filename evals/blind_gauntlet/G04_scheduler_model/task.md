@@ -1,7 +1,7 @@
 # G04 — Bounded scheduler model proof
 
 Implement the bounded scheduler model in `model.blood` for the `schedmodel` package (which already
-depends on `verify` as a test dependency).
+depends on `verify` in its manifest).
 
 Requirements:
 - `SchedState { queued: u8, active: u8 }`, actions `Submit`, `Start`, `Finish`, model cap `u8`.

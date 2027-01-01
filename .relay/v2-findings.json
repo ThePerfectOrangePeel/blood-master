@@ -6,6 +6,8 @@
     "CI caught verify_skill manifest verification smoke test colliding with helper fn name (test \"ok\" vs fn ok -> duplicate_definition) -> renamed test \"smoke ok\"",
     "CI caught bare ```blood `ffi: Ffi` doc block failing as a code unit -> verify_skill now wraps ffi: blocks into a Package manifest and checks them live",
     "CI caught blind gauntlet references with external deps (G03/G04/G07/G08/G09) failing with `needs blood pkg lock` -> blood_loop.sh now auto-runs `blood pkg lock` when a manifest declares deps/test_deps and no lockfile",
+    "CI caught G04 verify.Model impl in production model.blood needing verify in `deps` (not test_deps) -> manifest fixed to deps",
+    "CI caught G07 lint --dead failing on unused sealed trait/struct -> acceptance test now calls Tag.score() and constructs Tag, making them live",
     "v1 wire_agents.sh installed only under ~/.blood/toolchains/v<ver>/ (orphaned by upgrades) -> primary link moved to ~/.blood/skills/blood-master with fake-HOME idempotency test",
     "v1 SKILL.md routed agents through a manual 5-flag checklist; v2 routes through tools/blood_loop.sh with exit-2 failure detection and <=40-line first-root-fault output",
     "verify_skill flag checker skips `--` arg separators and splits `|` alternatives (`--sig|--docs`), live result dead_flags=0 over 42 checked references"

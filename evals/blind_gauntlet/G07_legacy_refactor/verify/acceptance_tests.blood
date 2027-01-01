@@ -5,4 +5,6 @@ test "sealed trait impl compiles and pair macro exported" {
     assert legacy_mix(p) == 7
     let decl = abi.C.c_decl(Option<Pair>.None)
     assert decl.contains("BLOOD_ALIGNAS")
+    let t = Tag {}
+    assert t.score() == 9
 }
