@@ -149,8 +149,11 @@ def main():
                 for attempt in rec.get("attempts", [])[:1]:
                     for f in attempt.get("failures", []):
                         if f.get("stage") == "cmd":
-                            for d in f.get("diags", [])[:2]:
-                                key = clean(d, 130)
+                            for d in f.get("diags", []):
+                                if re.match(r"(listed=|query-v2|rerun:|note:|TIMEOUT)", d):
+                                    continue
+                                base = d.split(" at ")[0] if " at " in d else d
+                                key = clean(base, 130)
                                 diag_counts[key] = diag_counts.get(key, 0) + 1
                         elif f.get("stage") == "anti_cheat":
                             key = clean("anti-cheat: " + "; ".join(f.get("detail", [])), 130)
@@ -179,6 +182,9 @@ def main():
         add(f"- commit: {clean(line, 120)}")
     _, ratchet = sh("git log --oneline -4 -- rules/traps.md evals/tasks.json SKILL.md rules/")
     add("- ratchet rounds (rules/traps.md, rules/, evals/tasks.json): " + clean(" | ".join(ratchet.splitlines()[:3]) or "initial", 180))
+    _, rounds_stat = sh("git diff --stat HEAD~4 HEAD 2>/dev/null")
+    if rounds_stat:
+        add("- rounds diff --stat (HEAD~4..HEAD): " + clean(rounds_stat.splitlines()[-1], 120))
     _, stat = sh("git show --stat --format= HEAD")
     stat_lines = [l for l in stat.splitlines() if l.strip()][:8]
     add("- last commit stat: " + ("; ".join(clean(l, 60) for l in stat_lines) or "n/a"))
@@ -209,7 +215,7 @@ def main():
             break
         if in_gaps and line.strip().startswith("- "):
             gaps.append(line.strip()[2:])
-    for g in gaps[:4]:
+    for g in gaps[:3] + gaps[-2:]:
         add(f"- gap: {clean(g, 140)}")
     cli_fail = [l for l in cli.splitlines() if l.startswith("  expected ") or l.startswith("FAIL")]
     m_fails = re.search(r"fails=(\d+)", cli)
