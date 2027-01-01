@@ -2,8 +2,9 @@
 # Probe the pinned toolchain facts used by the overlay. Writes .relay/live/*.txt only.
 set -uo pipefail
 export PATH="$HOME/.blood/bin:$PATH"
-mkdir -p .relay/live
-L=".relay/live"
+REPO="$PWD"
+L="$REPO/.relay/live"
+mkdir -p "$L"
 
 {
   echo "== toolchain =="
@@ -83,7 +84,7 @@ EOF
   blood test; echo "test_exit=$?"
   blood check; echo "check_exit=$?"
   blood lint; echo "lint_exit=$?"
-} > "$OLDPWD/$L/probe.txt" 2>&1 || true
+} > "$L/probe.txt" 2>&1 || true
 
 mkdir -p ../vprobe
 cd ../vprobe || exit 0
@@ -109,9 +110,9 @@ EOF
   blood pkg lock; echo "lock_exit=$?"
   blood test; echo "test_exit=$?"
   blood check; echo "check_exit=$?"
-} > "$OLDPWD/$L/vprobe.txt" 2>&1 || true
+} > "$L/vprobe.txt" 2>&1 || true
 
-cd "$OLDPWD" || exit 0
+cd "$REPO" || exit 0
 if [ -f "$HOME/.blood/calls.jsonl" ]; then
   head -n 3 "$HOME/.blood/calls.jsonl" > "$L/calls-head.txt"
   wc -l "$HOME/.blood/calls.jsonl" >> "$L/calls-head.txt"
