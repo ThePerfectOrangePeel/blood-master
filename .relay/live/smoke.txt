@@ -1,0 +1,2 @@
+new_exit=2
+--- package.blood

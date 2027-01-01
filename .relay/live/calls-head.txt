@@ -1,0 +1,6 @@
+{"v":2,"ts":"2027-01-01T06:39:34.341Z","trace_id":"b39a64f70513b62e6fd311b09c8129b3","host":"runnervmdxvd2","pid":2993,"cwd":"/home/runner/work/blood-master/blood-master","argv":["guide","list"],"verb":"guide","db":"","branch":"main","compiler":"#01000000","exit":0,"wall_ms":0,"compiler_version":"0.0.30","unaccounted_ms":0}
+{"v":2,"ts":"2027-01-01T06:39:34.347Z","trace_id":"9d2a15ba6b8086628bc4acc21665dce5","host":"runnervmdxvd2","pid":2996,"cwd":"/home/runner/work/blood-master/blood-master","argv":["rewrite","--list"],"verb":"rewrite","db":"","branch":"main","compiler":"#01000000","exit":0,"wall_ms":0,"compiler_version":"0.0.30","unaccounted_ms":0}
+{"v":2,"ts":"2027-01-01T06:39:34.35Z","trace_id":"e93ca92f3a54a5c47b136670a6ea3cec","host":"runnervmdxvd2","pid":2998,"cwd":"/tmp/tmp.Gm2BHxJOrn","argv":["new","_smoke"],"verb":"new","db":"","branch":"main","compiler":"#01000000","exit":2,"wall_ms":0,"faults":{"new_failed":1},"compiler_version":"0.0.30","unaccounted_ms":0}
+9 /home/runner/.blood/calls.jsonl
+/home/runner/.blood/calls.jsonl
+/home/runner/.blood/calls.jsonl.lock
