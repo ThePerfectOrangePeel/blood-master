@@ -1,0 +1,5 @@
+TRAPS_MINE candidates=4 verified=4 promoted=4 upstream_files=20 calls_failing=1
+TRAP unwrap_method verified=True diag=[check] rejected dot_call: no method `.unwrap` on `std.Option<u64>` (probe.pick) at code.blood:4:5 (expr 0)
+TRAP str_push_str verified=True diag=[check] rejected dot_call: no method `.push_str` on `str` (probe.add) at code.blood:5:5 (expr 3)
+TRAP duplicate_test_fn_name verified=True diag=[load] rejected duplicate_definition: probe.foo (first declared at code.blood:3:1, duplicate at code.blood:5:1
+TRAP moved_read_param verified=True diag=[access] rejected moved_read_param: cannot move out of read parameter `xs`; parameter 1 is a read borrow; its 
