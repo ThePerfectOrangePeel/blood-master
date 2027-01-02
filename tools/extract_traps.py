@@ -231,8 +231,9 @@ def main() -> int:
             state["verified"].append(cid)
     state["candidate_results"] = results
     state["promoted_this_run"] = promoted
-    state["callee_facts_unverified_preserved"] = "callee_facts" in TRAPS.read_text() and "[UNVERIFIED]" in next(
-        (l for l in TRAPS.read_text().splitlines() if "callee_facts" in l), ""
+    traps_lines = TRAPS.read_text().splitlines()
+    state["callee_facts_unverified_preserved"] = any(
+        "[UNVERIFIED]" in line for line in traps_lines if "callee_facts" in line
     )
     STATE.write_text(json.dumps(state, indent=2) + "\n")
 

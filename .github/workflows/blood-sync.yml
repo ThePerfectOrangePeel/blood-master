@@ -43,12 +43,21 @@ jobs:
           pinned = pin.get("version", "0.0.30")
           req = urllib.request.Request("https://api.github.com/repos/anomalyco/blood/releases/latest",
                                        headers={"Accept": "application/vnd.github+json", "User-Agent": "blood-master-sync"})
-          rel = json.loads(urllib.request.urlopen(req, timeout=60).read().decode())
+          rel = None
+          try:
+              rel = json.loads(urllib.request.urlopen(req, timeout=60).read().decode())
+          except Exception as exc:
+              print(f"latest={pinned}")
+              print(f"pinned={pinned}")
+              print(f"newer=false")
+              print(f"tag=v{pinned}")
+              print(f"api_error={type(exc).__name__}: {exc}")
+              raise SystemExit(0)
           tag = rel.get("tag_name", "")
-          ver = tag.lstrip("v")
+          ver = tag[1:] if tag.startswith("v") else tag
           def parts(v):
               return tuple(int(x) for x in re.findall(r"\d+", v)[:3])
-          newer = bool(re.match(r"^\d+\.\d+\.\d+$", ver)) and parts(ver) > parts(pinned)
+          newer = bool(re.fullmatch(r"\d+\.\d+\.\d+", ver)) and parts(ver) > parts(pinned)
           print(f"latest={ver}")
           print(f"pinned={pinned}")
           print(f"newer={'true' if newer else 'false'}")
@@ -58,8 +67,10 @@ jobs:
 
       - name: Install newer Blood toolchain
         if: steps.release.outputs.newer == 'true'
+        env:
+          VER: ${{ steps.release.outputs.latest }}
         run: |
-          VER="${{ steps.release.outputs.latest }}"
+          case "$VER" in ""|*[!0-9.]*) exit 0 ;; esac
           curl -fsSL "https://raw.githubusercontent.com/anomalyco/blood/v${VER}/tools/install/install.sh" -o /tmp/blood-install.sh
           sh /tmp/blood-install.sh --version "${VER}"
           echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
@@ -90,14 +101,16 @@ jobs:
         if: steps.release.outputs.newer == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VER: ${{ steps.release.outputs.latest }}
+          UPSTREAM_TAG: ${{ steps.release.outputs.tag }}
         run: |
-          VER="${{ steps.release.outputs.latest }}"
+          case "$VER" in ""|*[!0-9.]*) exit 0 ;; esac
           BRANCH="blood-sync-v${VER}"
           git config user.name "blood-master-bot"
           git config user.email "blood-master-bot@users.noreply.github.com"
           git checkout -b "$BRANCH"
           # Record proposed pin bump (draft PR only; main is never merged automatically).
-          python3 - "$VER" "${{ steps.release.outputs.tag }}" <<'PY'
+          python3 - "$VER" "$UPSTREAM_TAG" <<'PY'
           import datetime, hashlib, json, re, subprocess, sys
           from pathlib import Path
           ver, tag = sys.argv[1], sys.argv[2]

@@ -158,10 +158,12 @@ def audit_blood_file(path: Path, add):
         except OSError:
             mt = ""
         if manifest.is_file():
-            has_ffi = "allow_ffi: true" in mt
-            has_rand = re.search(r"caps:\s*\[[^\]]*\.Random", mt) is not None
+            grants = re.findall(r"\b(?:Dep|Grant)\s*\{[^}]*\}", mt)
+            awslc_grants = [g for g in grants if ".awslc" in g]
+            has_ffi = any("allow_ffi: true" in g for g in awslc_grants)
+            has_rand = any(re.search(r"caps:\s*\[[^\]]*\.Random", g) is not None for g in awslc_grants)
             need_fs = "tls.awslc" in text
-            has_fs = re.search(r"caps:\s*\[[^\]]*\.Fs", mt) is not None
+            has_fs = any(re.search(r"caps:\s*\[[^\]]*\.Fs", g) is not None for g in awslc_grants)
             if not (has_ffi and has_rand and (has_fs or not need_fs)):
                 line = next(
                     (i for i, l in enumerate(text.splitlines(), 1) if "awslc" in l),
@@ -186,7 +188,10 @@ def audit_blood_file(path: Path, add):
         if re.search(r"\.push_str\s*\(", s):
             add(path, lineno, "push-str")
         if not is_test_file and not quarantined:
-            if re.search(r"\b(?:crypto|tls)\.Unaudited\b", s) and not any(stack):
+            unaudited_hit = re.search(r"\b(?:crypto|tls)\.Unaudited\b", s) is not None
+            if not unaudited_hit and path.name in ("package.blood", "workspace.blood"):
+                unaudited_hit = re.search(r"\"(?:crypto|tls)\.Unaudited\"", raw) is not None
+            if unaudited_hit and not any(stack):
                 add(path, lineno, "unaudited")
         if re.search(r"~impl\s*:", raw):
             add(path, lineno, "impl-store-key")

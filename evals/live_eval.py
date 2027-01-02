@@ -38,6 +38,7 @@ COLD = ROOT / "evals" / "COLD_PROMPTS"
 
 def env_blood():
     e = os.environ.copy()
+    e.pop("EVAL_API_KEY", None)
     e["BLOOD_CALLS"] = "1"
     e["BLOOD_JOBS"] = "2"
     e["BLOOD_TOOLCHAIN"] = "local"
@@ -200,8 +201,9 @@ def run_agent(work: Path, task_prompt: str, mode: str, url: str, key: str, model
                     result = "exit=124\n[TIMEOUT]"
             elif name == "write_file":
                 rel = str(args.get("path", "")).lstrip("/")
+                root = work.resolve()
                 target = (work / rel).resolve()
-                if str(target).startswith(str(work.resolve())):
+                if target == root or root in target.parents:
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_text(str(args.get("content", "")))
                     result = "written"
@@ -209,8 +211,9 @@ def run_agent(work: Path, task_prompt: str, mode: str, url: str, key: str, model
                     result = "rejected: path outside workspace"
             elif name == "read_file":
                 rel = str(args.get("path", "")).lstrip("/")
+                root = work.resolve()
                 target = (work / rel).resolve()
-                if target.is_file() and str(target).startswith(str(work.resolve())):
+                if target.is_file() and (target == root or root in target.parents):
                     result = target.read_text(errors="replace")[:6000]
                 else:
                     result = "not found"
@@ -261,7 +264,7 @@ def main(argv=None):
         )
         if not REPORT.exists() or not ready:
             REPORT.write_text(json.dumps({
-                "harness_kind": "REAL_LLM",
+                "harness_kind": "NOT_RUN",
                 "status": status,
                 "metric_kind": "NOT_RUN_NO_API_KEY" if not ready else "REAL_LLM_READY",
                 "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
