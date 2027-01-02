@@ -41,8 +41,7 @@ run_stage() {
   local out="$TMP/$label.out" rc
   timeout 300 "$@" >"$out" 2>&1
   rc=$?
-  eval "rc_$label=$rc"
-  eval "out_$label=\"$out\""
+  printf -v "rc_$label" '%s' "$rc"
   if [ "$label" = "test" ] && [ "$rc" -ne 0 ]; then
     FAILS=$((FAILS + 1)); [ -z "$FAIL_STAGE" ] && FAIL_STAGE="test"
   elif [ "$rc" -ne 0 ]; then
